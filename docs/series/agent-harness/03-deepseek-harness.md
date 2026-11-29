@@ -31,6 +31,89 @@ DSH 构建在 Cordis 元框架之上，设计理念源自北大与 DeepSeek 联�
 
 配置是分层的：bundles（插件包）→ profile 的 `cordis.patch` → 用户级 patch → 命令行参数，每一层都可以针对具体插件 ID 覆盖配置或插入新插件。`dump config` 命令能打印出整棵启动树，每一行都可改写。
 
+## 一张图看懂各角色的关系与流程
+
+用户、Agent Loop、LLM 适配器、工具管线、沙箱、事件日志、Cordis 内核…… 它们在一次任务中如何协作，一张图讲清：
+
+<div style="max-width:640px;margin:24px auto;">
+<svg viewBox="0 0 630 580" width="100%" role="img" aria-label="DeepSeek Harness 角色关系与流程图" font-family="var(--vp-font-family-base)">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5F6368"/>
+    </marker>
+    <marker id="arrD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#80868b"/>
+    </marker>
+  </defs>
+
+  <!-- 插件层容器 -->
+  <rect x="15" y="104" width="600" height="390" rx="12" fill="none" stroke="#9AA0A6" stroke-width="1.2" stroke-dasharray="6 5"/>
+  <text x="38" y="128" font-size="13" fill="#5F6368">插件层 · 一切皆插件，无特权核心</text>
+
+  <!-- 主任务流（实线） -->
+  <line x1="315" y1="76" x2="315" y2="134" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="315" y1="194" x2="315" y2="234" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="315" y1="294" x2="315" y2="324" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- 能力调用与事件写入（虚线） -->
+  <line x1="405" y1="167" x2="431" y2="167" stroke="#80868b" stroke-width="1.5" stroke-dasharray="5 4" marker-start="url(#arrD)" marker-end="url(#arrD)"/>
+  <line x1="405" y1="186" x2="495" y2="236" stroke="#80868b" stroke-width="1.5" stroke-dasharray="5 4" marker-start="url(#arrD)" marker-end="url(#arrD)"/>
+  <line x1="225" y1="167" x2="94" y2="167" stroke="#80868b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrD)"/>
+  <line x1="165" y1="267" x2="94" y2="267" stroke="#80868b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrD)"/>
+  <line x1="225" y1="357" x2="94" y2="357" stroke="#80868b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrD)"/>
+  <line x1="350" y1="508" x2="350" y2="498" stroke="#80868b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrD)"/>
+
+  <!-- 用户 -->
+  <rect x="225" y="20" width="180" height="54" rx="10" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.5"/>
+  <text x="315" y="43" text-anchor="middle" font-size="16" font-weight="600" fill="#1a1a1a">👤 用户</text>
+  <text x="315" y="62" text-anchor="middle" font-size="13" fill="#3c4043">Web UI / 桌面 / Python SDK</text>
+
+  <!-- Agent Loop -->
+  <rect x="225" y="140" width="180" height="54" rx="10" fill="#F3E8FD" stroke="#9333EA" stroke-width="1.5"/>
+  <text x="315" y="163" text-anchor="middle" font-size="16" font-weight="600" fill="#1a1a1a">🧠 Agent Loop</text>
+  <text x="315" y="182" text-anchor="middle" font-size="13" fill="#3c4043">主循环本身也是插件</text>
+
+  <!-- 工具执行管线 -->
+  <rect x="165" y="240" width="300" height="54" rx="10" fill="#E6F4EA" stroke="#188038" stroke-width="1.5"/>
+  <text x="315" y="263" text-anchor="middle" font-size="16" font-weight="600" fill="#1a1a1a">🛡️ 工具执行管线</text>
+  <text x="315" y="282" text-anchor="middle" font-size="13" fill="#3c4043">策略检查 → 执行 → 结果处理</text>
+
+  <!-- 沙箱 -->
+  <rect x="225" y="330" width="180" height="54" rx="10" fill="#F1F3F4" stroke="#5F6368" stroke-width="1.2"/>
+  <text x="315" y="353" text-anchor="middle" font-size="16" font-weight="600" fill="#1a1a1a">🧪 沙箱 / 文件系统</text>
+  <text x="315" y="372" text-anchor="middle" font-size="13" fill="#3c4043">在哪执行 · 以什么权限</text>
+
+  <!-- LLM 适配器 -->
+  <rect x="435" y="140" width="150" height="54" rx="8" fill="#F1F3F4" stroke="#5F6368" stroke-width="1.2"/>
+  <text x="510" y="163" text-anchor="middle" font-size="16" font-weight="600" fill="#1a1a1a">🧬 LLM 适配器</text>
+  <text x="510" y="182" text-anchor="middle" font-size="13" fill="#3c4043">多家模型 · 可替换</text>
+
+  <!-- Sub-Agent -->
+  <rect x="435" y="240" width="150" height="54" rx="8" fill="#F1F3F4" stroke="#5F6368" stroke-width="1.2"/>
+  <text x="510" y="263" text-anchor="middle" font-size="16" font-weight="600" fill="#1a1a1a">🤖 Sub-Agent</text>
+  <text x="510" y="282" text-anchor="middle" font-size="13" fill="#3c4043">并行 · 上下文隔离</text>
+
+  <!-- 会话事件日志 -->
+  <rect x="30" y="150" width="60" height="320" rx="10" fill="#FEF7E0" stroke="#E8710A" stroke-width="1.5"/>
+  <text x="70" y="310" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a" transform="rotate(-90 70 310)">📜 会话事件日志 · append-only</text>
+  <text x="46" y="310" text-anchor="middle" font-size="12" fill="#3c4043" transform="rotate(-90 46 310)">Resume · Fork · Replay</text>
+
+  <!-- Cordis 内核 -->
+  <rect x="115" y="514" width="470" height="44" rx="10" fill="#3C4043"/>
+  <text x="350" y="541" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">🧩 Cordis 内核：加载 · 卸载 · 依赖解析</text>
+
+  <!-- 流程标号 -->
+  <g font-size="13.5" fill="#3c4043" style="paint-order:stroke;stroke:var(--vp-c-bg,#fff);stroke-width:4px;stroke-linejoin:round;">
+    <text x="327" y="112">① 下达任务</text>
+    <text x="327" y="227">② 请求工具</text>
+    <text x="327" y="317">③ 受控执行</text>
+    <text x="155" y="159" text-anchor="middle">④ 全量事件写入</text>
+  </g>
+</svg>
+</div>
+
+**读图要点**：中间一条竖线是任务的生命周期（用户 → Agent Loop → 工具管线 → 沙箱）；右侧是模型与子代理，左侧橙色竖条是事件日志，底部深色条是 Cordis 内核。实线是任务流，虚线是能力调用与事件写入。四个最容易忽略的事实：**①** 驱动 Agent 的主循环本身也是插件，可以被替换成别的实现；**②** 模型只能「按名字请求」工具，必须经过策略检查才能执行——安全约束在执行层，不在提示词层；**③** 一切皆事件——任何发给模型的内容都能从事件日志重建，Resume / Fork / Replay 全靠它；**④** Cordis 内核只做加载、卸载、依赖解析三件事，没有任何特权逻辑。
+
 ## 四种运行模式
 
 模式 = 不同的插件包组合，回答「这次会话该暴露多少运行时能力」：
