@@ -45,6 +45,100 @@ flowchart TB
 | Standard | 4 | Gateway 与 LangGraph 分离 | 生产环境、需要 LangGraph Platform |
 | Gateway | 3 | Gateway 内嵌 Agent 运行时 | 资源敏感、启动更快 |
 
+## 一张图看懂各角色的关系与流程
+
+用户、Lead Agent、子代理、技能、MCP、LLM…… 它们在一次任务中如何协作，一张图讲清（除你列举的角色外，补上了架构中同样关键的**记忆系统**、**沙箱**和**交付物**）：
+
+<div style="max-width:640px;margin:24px auto;">
+<svg viewBox="0 0 630 500" width="100%" role="img" aria-label="DeerFlow 角色关系与流程图" font-family="var(--vp-font-family-base)">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5F6368"/>
+    </marker>
+    <marker id="arrD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#80868b"/>
+    </marker>
+  </defs>
+
+  <!-- 主任务流（实线） -->
+  <line x1="300" y1="76" x2="300" y2="114" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="300" y1="176" x2="300" y2="214" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="285" y1="276" x2="285" y2="314" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="315" y1="314" x2="315" y2="276" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="300" y1="376" x2="300" y2="414" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arr)"/>
+  <path d="M392,447 H600 Q616,447 616,431 V65 Q616,49 600,49 H396" fill="none" stroke="#80868b" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrD)"/>
+
+  <!-- 能力调用（虚线）：技能 / MCP 对 Lead Agent 与 Sub-Agent 双向可用 -->
+  <line x1="147" y1="244" x2="204" y2="244" stroke="#80868b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrD)"/>
+  <line x1="396" y1="244" x2="449" y2="244" stroke="#80868b" stroke-width="1.5" stroke-dasharray="5 4" marker-start="url(#arrD)" marker-end="url(#arrD)"/>
+  <line x1="147" y1="302" x2="206" y2="264" stroke="#80868b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrD)"/>
+  <line x1="147" y1="322" x2="206" y2="344" stroke="#80868b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrD)"/>
+  <line x1="453" y1="302" x2="394" y2="264" stroke="#80868b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrD)"/>
+  <line x1="453" y1="322" x2="394" y2="344" stroke="#80868b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrD)"/>
+  <line x1="147" y1="382" x2="206" y2="361" stroke="#80868b" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrD)"/>
+
+  <!-- 主脊梁节点 -->
+  <rect x="210" y="22" width="180" height="54" rx="10" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.5"/>
+  <text x="300" y="45" text-anchor="middle" font-size="16" font-weight="600" fill="#1a1a1a">👤 用户</text>
+  <text x="300" y="64" text-anchor="middle" font-size="13" fill="#3c4043">Web 前端 / IM 渠道</text>
+
+  <rect x="210" y="122" width="180" height="54" rx="10" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.5"/>
+  <text x="300" y="145" text-anchor="middle" font-size="16" font-weight="600" fill="#1a1a1a">🚪 Gateway</text>
+  <text x="300" y="164" text-anchor="middle" font-size="13" fill="#3c4043">统一入口 · 能力管理</text>
+
+  <rect x="210" y="222" width="180" height="54" rx="10" fill="#F3E8FD" stroke="#9333EA" stroke-width="1.5"/>
+  <text x="300" y="245" text-anchor="middle" font-size="16" font-weight="600" fill="#1a1a1a">🧠 Lead Agent</text>
+  <text x="300" y="264" text-anchor="middle" font-size="13" fill="#3c4043">理解 · 拆解 · 汇总</text>
+
+  <rect x="210" y="322" width="180" height="54" rx="10" fill="#E6F4EA" stroke="#188038" stroke-width="1.5"/>
+  <text x="300" y="345" text-anchor="middle" font-size="16" font-weight="600" fill="#1a1a1a">🤖 Sub-Agent × N</text>
+  <text x="300" y="364" text-anchor="middle" font-size="13" fill="#3c4043">并行执行 · 上下文隔离</text>
+
+  <rect x="210" y="422" width="180" height="54" rx="10" fill="#FEF7E0" stroke="#E8710A" stroke-width="1.5"/>
+  <text x="300" y="445" text-anchor="middle" font-size="16" font-weight="600" fill="#1a1a1a">📄 交付物</text>
+  <text x="300" y="464" text-anchor="middle" font-size="13" fill="#3c4043">报告 / PPT / 播客 / 看板</text>
+
+  <!-- 支撑能力节点 -->
+  <rect x="15" y="224" width="130" height="40" rx="8" fill="#F1F3F4" stroke="#5F6368" stroke-width="1.2"/>
+  <text x="80" y="249" text-anchor="middle" font-size="13.5" fill="#1a1a1a">🧬 LLM 多模型</text>
+
+  <rect x="455" y="224" width="130" height="40" rx="8" fill="#F1F3F4" stroke="#5F6368" stroke-width="1.2"/>
+  <text x="520" y="249" text-anchor="middle" font-size="13.5" fill="#1a1a1a">🧷 记忆系统</text>
+
+  <rect x="15" y="292" width="130" height="40" rx="8" fill="#F1F3F4" stroke="#5F6368" stroke-width="1.2"/>
+  <text x="80" y="317" text-anchor="middle" font-size="13.5" fill="#1a1a1a">📦 Skills 技能包</text>
+
+  <rect x="455" y="292" width="130" height="40" rx="8" fill="#F1F3F4" stroke="#5F6368" stroke-width="1.2"/>
+  <text x="520" y="317" text-anchor="middle" font-size="13.5" fill="#1a1a1a">🔌 MCP 服务器</text>
+
+  <rect x="15" y="368" width="130" height="40" rx="8" fill="#F1F3F4" stroke="#5F6368" stroke-width="1.2"/>
+  <text x="80" y="393" text-anchor="middle" font-size="13.5" fill="#1a1a1a">🧪 沙箱 Sandbox</text>
+
+  <!-- 流程标号与连线标签 -->
+  <g font-size="13.5" fill="#3c4043" style="paint-order:stroke;stroke:var(--vp-c-bg,#fff);stroke-width:4px;stroke-linejoin:round;">
+    <text x="312" y="101">① 下达任务</text>
+    <text x="277" y="301" text-anchor="end">② 并行派发</text>
+    <text x="323" y="301">③ 结果回传</text>
+    <text x="312" y="401">④ 产出交付</text>
+    <text x="508" y="38" text-anchor="middle">⑤ 送达用户</text>
+    <text x="175" y="236" text-anchor="middle">推理</text>
+    <text x="423" y="236" text-anchor="middle">读写</text>
+  </g>
+</svg>
+</div>
+
+**读图要点**：中间一条竖线是任务的生命周期（用户 → Gateway → Lead Agent ⇄ Sub-Agent → 交付物 → 回到用户）；两侧灰色的支撑能力贯穿全程，实线箭头是任务流，虚线是能力调用。注意三个容易画错的事实：**①** 交付物由 Lead Agent 再做一轮 LLM 推理汇总产出，子代理不直接交付；**②** MCP 工具直接被 Agent 调用，不需要经过 Skills——Skills 只是渐进加载的「方法论说明书」；**③** Skills 和 MCP 对 Lead Agent 同样可用（它构建时就挂了全量工具集）——简单任务 Lead Agent 自己就干了，只有可并行的重活才派出 Sub-Agent。每个 Sub-Agent 也有独立的 LLM 推理与隔离上下文，但不读写长期记忆。
+
+**流程走一遍**（对应图中 ①—⑤）：
+
+1. **① 下达任务**：用户从 **Web 前端或 IM 渠道** 提交需求，经 **Gateway** 统一入口进入系统
+2. **② 并行派发**：**Lead Agent** 借助 **LLM** 推理与**记忆系统**中的长期上下文理解需求，把任务拆解后并行派给多个 **Sub-Agent**（彼此上下文隔离）
+3. **③ 结果回传**：每个 Sub-Agent 按需加载 **Skills**、通过 **MCP** 调外部工具、在**沙箱**里安全执行生成的代码，完成后把结果回传 Lead Agent 汇总校验
+4. **④ 产出交付**：Lead Agent 汇总各子代理结果，**再做一轮 LLM 推理**（写作、排版、校验）后产出**交付物**（报告 / PPT / 播客 / 看板）——子代理不直接交付
+5. **⑤ 送达用户**：交付物经 Gateway 送回用户；过程中的新经验同时写入记忆系统，供下次任务使用
+
+**设计精髓在三个隔离**：子代理之间**上下文隔离**（互不干扰、可并行）、代码在**沙箱隔离**（执行不危及宿主）、技能**渐进加载**（不一次性撑爆上下文）。
+
 ## 核心机制拆解
 
 ### 子代理编排
