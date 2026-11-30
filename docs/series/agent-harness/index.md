@@ -35,6 +35,11 @@
   <div class="toc-title">落地实战：政务一张图智能门户选型评估</div>
   <div class="toc-desc">真实需求演练：政务外网 + 智能体生态要求下，DeerFlow / AgentX Server / Dify / 自研四条路线怎么选。</div>
 </a>
+<a class="toc-card" href="./07-agent-ops-center">
+  <div class="toc-order">第 07 篇 · <span class="badge badge-done">已发布</span></div>
+  <div class="toc-title">智能体运营中心设计</div>
+  <div class="toc-desc">上架、审批、计量、审计：让智能体像应用一样流通——包格式标准、六环生命周期与成熟机制对照。</div>
+</a>
 </div>
 
-> ✅ 本系列 01–05 篇于 2026-11-24 首发完成；第 06 篇为 2026-11-30 新增的落地实战评估。第 02、03 篇涉及具体产品细节，将随版本迭代定期刷新。
+> ✅ 本系列 01–05 篇于 2026-11-24 首发完成；06–07 篇为 2026-11-30 新增的落地实战与运营设计。第 02、03 篇涉及具体产品细节，将随版本迭代定期刷新。

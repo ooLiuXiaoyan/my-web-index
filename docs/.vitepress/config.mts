@@ -129,6 +129,7 @@ export default withMermaid(defineConfig({
             { text: '04 · 两条路线之争', link: '/series/agent-harness/04-two-philosophies' },
             { text: '05 · Harness 设计的关键取舍', link: '/series/agent-harness/05-design-tradeoffs' },
             { text: '06 · 政务一张图门户选型评估', link: '/series/agent-harness/06-gov-one-map-portal' },
+            { text: '07 · 智能体运营中心设计', link: '/series/agent-harness/07-agent-ops-center' },
           ],
         },
       ],
