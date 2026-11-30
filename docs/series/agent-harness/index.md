@@ -30,6 +30,11 @@
   <div class="toc-title">Harness 设计的关键取舍</div>
   <div class="toc-desc">状态管理、沙箱与审批、固定核心 vs 无特权核心——藏在架构背后的工程哲学。</div>
 </a>
+<a class="toc-card" href="./06-gov-one-map-portal">
+  <div class="toc-order">第 06 篇 · <span class="badge badge-done">已发布</span></div>
+  <div class="toc-title">落地实战：政务一张图智能门户选型评估</div>
+  <div class="toc-desc">真实需求演练：政务外网 + 智能体生态要求下，DeerFlow / AgentX Server / Dify / 自研四条路线怎么选。</div>
+</a>
 </div>
 
-> ✅ 本系列 5 篇于 2026-11-24 全部首发完成。第 02、03 篇涉及具体产品细节，将随版本迭代定期刷新。
+> ✅ 本系列 01–05 篇于 2026-11-24 首发完成；第 06 篇为 2026-11-30 新增的落地实战评估。第 02、03 篇涉及具体产品细节，将随版本迭代定期刷新。
