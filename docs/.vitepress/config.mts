@@ -32,7 +32,8 @@ export default withMermaid(defineConfig({
   },
 
   head: [
-    ['link', { rel: 'icon', href: 'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧪</text></svg>' }],
+    ['link', { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32.png' }],
+    ['link', { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' }],
   ],
 
   themeConfig: {
@@ -145,6 +146,7 @@ export default withMermaid(defineConfig({
             { text: '05 · Coze 深度', link: '/series/knowledge-base/05-coze' },
             { text: '06 · 横评与选型', link: '/series/knowledge-base/06-landscape' },
             { text: '07 · 知识库质量工程', link: '/series/knowledge-base/07-quality-engineering' },
+            { text: '08 · 政策法规 RAG 一张图实践', link: '/series/knowledge-base/08-gov-policy-rag' },
           ],
         },
       ],

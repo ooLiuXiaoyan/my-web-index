@@ -40,6 +40,11 @@
   <div class="toc-title">知识库质量工程</div>
   <div class="toc-desc">切分策略、混合检索与重排、知识治理（过期清理、权限、未命中查询复盘）的工程化解法。</div>
 </a>
+<a class="toc-card" href="./08-gov-policy-rag">
+  <div class="toc-order">第 08 篇 · <span class="badge badge-done">已发布</span></div>
+  <div class="toc-title">政策法规知识库 RAG：一张图门户实践</div>
+  <div class="toc-desc">政务知识库的三个特殊性、条款级切分、回答三纪律（原文引用 / 效力提示 / 库外拒答）与双通道协同。</div>
+</a>
 </div>
 
-> ✅ 本系列 7 篇于 2026-11-27 全部首发完成。第 03–06 篇涉及产品细节，将随版本迭代定期刷新。
+> ✅ 本系列 01–07 篇于 2026-11-27 首发完成；第 08 篇为 2026-11-30 新增的政务场景实践。第 03–06 篇涉及产品细节，将随版本迭代定期刷新。
