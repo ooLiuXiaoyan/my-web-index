@@ -5,7 +5,7 @@
 调整结构：改 BANDS 数据后重跑本脚本即可。
 """
 
-W = 1300                 # 画布宽
+W = 1400                 # 画布宽
 BAND_PAD_X = 24          # 色带内左右留白
 BAND_TITLE_H = 40        # 色带标题区高
 GROUP_GAP = 16
@@ -22,6 +22,7 @@ BOTTOM_PAD = 24
 BANDS = [
     {
         "name": "🔷 基础设施层 · Infrastructure",
+        "rows": 2,
         "fill": "#e3f2fd", "stroke": "#1976d2", "item_fill": "#ffffff",
         "arrow_label": "提供算力与运行环境",
         "groups": [
@@ -41,6 +42,7 @@ BANDS = [
     },
     {
         "name": "🟢 平台软件层 · Platform",
+        "rows": 2,
         "fill": "#e8f5e9", "stroke": "#388e3c", "item_fill": "#ffffff",
         "arrow_label": "提供数据存储与中间件",
         "groups": [
@@ -60,6 +62,7 @@ BANDS = [
     },
     {
         "name": "🟡 AI / 大模型层 · AI Models",
+        "rows": 3,
         "fill": "#fff8e1", "stroke": "#f57c00", "item_fill": "#ffffff",
         "arrow_label": "提供模型与检索能力",
         "groups": [
@@ -80,6 +83,7 @@ BANDS = [
     },
     {
         "name": "🟣 服务层 · Services",
+        "rows": 3,
         "fill": "#f3e5f5", "stroke": "#7b1fa2", "item_fill": "#ffffff",
         "arrow_label": "提供业务与搜索服务",
         "groups": [
@@ -101,6 +105,7 @@ BANDS = [
     },
     {
         "name": "🟠 接入层 · Access",
+        "rows": 3,
         "fill": "#fbe9e7", "stroke": "#e64a19", "item_fill": "#ffffff",
         "arrow_label": "承接用户请求",
         "groups": [
@@ -117,6 +122,7 @@ BANDS = [
     },
     {
         "name": "🔴 应用层 · Applications",
+        "rows": 4,
         "fill": "#ffebee", "stroke": "#c62828", "item_fill": "#ffffff",
         "arrow_label": None,  # 最顶层，无向上箭头
         "groups": [
@@ -140,16 +146,22 @@ def esc(s: str) -> str:
 
 
 def band_height(band) -> int:
-    max_items = max(len(items) for _, items in band["groups"])
+    rows = band["rows"]
     return (
         BAND_TITLE_H
         + GROUP_PAD
         + GROUP_TITLE_H
-        + max_items * ITEM_H
-        + (max_items - 1) * ITEM_GAP
+        + rows * ITEM_H
+        + (rows - 1) * ITEM_GAP
         + GROUP_PAD
         + BAND_BOTTOM_PAD
     )
+
+
+def group_cols(band):
+    """每个组按色带行数分栏：ceil(条目数 / 行数) 列"""
+    rows = band["rows"]
+    return [max(1, -(-len(items) // rows)) for _, items in band["groups"]]
 
 
 def render() -> str:
@@ -157,7 +169,7 @@ def render() -> str:
     total_h = TOP_PAD + sum(heights) + ARROW_GAP * (len(BANDS) - 1) + BOTTOM_PAD
 
     parts = [
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {total_h}" '
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{total_h}" viewBox="0 0 {W} {total_h}" '
         f'role="img" aria-label="智能体基础设施六层架构图，自下而上：基础设施层、平台软件层、AI大模型层、服务层、接入层、应用层" '
         f'style="max-width:100%;height:auto">',
         '<defs><marker id="arch-arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" '
@@ -191,14 +203,18 @@ def render() -> str:
             f'fill="{stroke}" font-family="inherit">{esc(band["name"])}</text>'
         )
 
-        # 组框
+        # 组框：按行数分栏，条目列优先（先填满一列再换列），消除组内空白
         groups = band["groups"]
+        rows = band["rows"]
+        cols_list = group_cols(band)
         n = len(groups)
-        gw = (inner_w - GROUP_GAP * (n - 1)) / n
+        total_cols = sum(cols_list)
+        item_w = (inner_w - GROUP_GAP * (n - 1) - 2 * GROUP_PAD * n) / total_cols
         gx = BAND_PAD_X
         gy = top + BAND_TITLE_H
         gh = h - BAND_TITLE_H - BAND_BOTTOM_PAD
-        for title, items in groups:
+        for (title, items), ncols in zip(groups, cols_list):
+            gw = ncols * item_w + 2 * GROUP_PAD
             parts.append(
                 f'<rect x="{gx:.1f}" y="{gy}" width="{gw:.1f}" height="{gh}" rx="10" '
                 f'fill="rgba(255,255,255,0.55)" stroke="{stroke}" stroke-width="1.2" stroke-opacity="0.45"/>'
@@ -207,19 +223,20 @@ def render() -> str:
                 f'<text x="{gx + GROUP_PAD:.1f}" y="{gy + 21}" font-size="13.5" font-weight="700" '
                 f'fill="#334155" font-family="inherit">{esc(title)}</text>'
             )
-            iy = gy + GROUP_TITLE_H + 2
-            iw = gw - 2 * GROUP_PAD
-            for emoji, label in items:
+            for idx, (emoji, label) in enumerate(items):
+                col = idx // rows
+                row = idx % rows
+                ix = gx + GROUP_PAD + col * item_w
+                iy = gy + GROUP_TITLE_H + 2 + row * (ITEM_H + ITEM_GAP)
                 parts.append(
-                    f'<rect x="{gx + GROUP_PAD:.1f}" y="{iy}" width="{iw:.1f}" height="{ITEM_H}" rx="8" '
+                    f'<rect x="{ix:.1f}" y="{iy}" width="{item_w:.1f}" height="{ITEM_H}" rx="8" '
                     f'fill="{band["item_fill"]}" stroke="{stroke}" stroke-width="1" stroke-opacity="0.35"/>'
                 )
                 parts.append(
-                    f'<text x="{gx + GROUP_PAD + 12:.1f}" y="{iy + ITEM_H / 2 + 1:.1f}" '
+                    f'<text x="{ix + 12:.1f}" y="{iy + ITEM_H / 2 + 1:.1f}" '
                     f'font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">'
                     f'{esc(emoji)}&#160;{esc(label)}</text>'
                 )
-                iy += ITEM_H + ITEM_GAP
             gx += gw + GROUP_GAP
 
         # 色带之间的向上箭头（除最顶层）

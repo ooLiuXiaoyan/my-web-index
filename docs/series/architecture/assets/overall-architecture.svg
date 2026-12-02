@@ -1,213 +1,213 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 2816" role="img" aria-label="智能体基础设施六层架构图，自下而上：基础设施层、平台软件层、AI大模型层、服务层、接入层、应用层" style="max-width:100%;height:auto">
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1898" viewBox="0 0 1400 1898" role="img" aria-label="智能体基础设施六层架构图，自下而上：基础设施层、平台软件层、AI大模型层、服务层、接入层、应用层" style="max-width:100%;height:auto">
 <defs><marker id="arch-arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L7,3 L0,6 Z" fill="#64748b"/></marker></defs>
-<rect x="0" y="0" width="1300" height="2816" rx="16" fill="#ffffff"/>
-<rect x="16" y="2474" width="1268" height="318" rx="14" fill="#e3f2fd" stroke="#1976d2" stroke-width="2.5"/>
-<text x="32" y="2501" font-size="17" font-weight="700" fill="#1976d2" font-family="inherit">🔷 基础设施层 · Infrastructure</text>
-<rect x="24.0" y="2514" width="406.7" height="262" rx="10" fill="rgba(255,255,255,0.55)" stroke="#1976d2" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="36.0" y="2535" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">⚙️ 虚拟化层</text>
-<rect x="36.0" y="2546" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#1976d2" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="2570.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🐳&#160;Docker · 容器运行时</text>
-<rect x="36.0" y="2600" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#1976d2" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="2624.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">☸️&#160;Kubernetes · 容器编排</text>
-<rect x="36.0" y="2654" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#1976d2" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="2678.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🏗️&#160;Istio · 服务网格</text>
-<rect x="36.0" y="2708" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#1976d2" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="2732.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">📊&#160;Prometheus · 监控集群</text>
-<rect x="446.7" y="2514" width="406.7" height="262" rx="10" fill="rgba(255,255,255,0.55)" stroke="#1976d2" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="458.7" y="2535" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">🌐 网络基础设施</text>
-<rect x="458.7" y="2546" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#1976d2" stroke-width="1" stroke-opacity="0.35"/>
-<text x="470.7" y="2570.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔄&#160;负载均衡 LB / SLB</text>
-<rect x="458.7" y="2600" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#1976d2" stroke-width="1" stroke-opacity="0.35"/>
-<text x="470.7" y="2624.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔒&#160;防火墙 Firewall / WAF</text>
-<rect x="458.7" y="2654" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#1976d2" stroke-width="1" stroke-opacity="0.35"/>
-<text x="470.7" y="2678.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🌐&#160;CDN · 边缘节点</text>
-<rect x="458.7" y="2708" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#1976d2" stroke-width="1" stroke-opacity="0.35"/>
-<text x="470.7" y="2732.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔗&#160;专线 / VPN 专用网络</text>
-<rect x="869.3" y="2514" width="406.7" height="262" rx="10" fill="rgba(255,255,255,0.55)" stroke="#1976d2" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="881.3" y="2535" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">🖥️ 硬件资源</text>
-<rect x="881.3" y="2546" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#1976d2" stroke-width="1" stroke-opacity="0.35"/>
-<text x="893.3" y="2570.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🖥️&#160;物理服务器 Bare Metal</text>
-<rect x="881.3" y="2600" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#1976d2" stroke-width="1" stroke-opacity="0.35"/>
-<text x="893.3" y="2624.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">☁️&#160;云服务器 ECS / GCP / Azure</text>
-<rect x="881.3" y="2654" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#1976d2" stroke-width="1" stroke-opacity="0.35"/>
-<text x="893.3" y="2678.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">📦&#160;容器节点 K8s Nodes</text>
-<rect x="881.3" y="2708" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#1976d2" stroke-width="1" stroke-opacity="0.35"/>
-<text x="893.3" y="2732.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">💾&#160;存储阵列 NAS / SAN / SSD</text>
-<line x1="650.0" y1="2420" x2="650.0" y2="2464" stroke="#64748b" stroke-width="2.5" marker-end="url(#arch-arrow)"/>
-<rect x="579.5" y="2430.0" width="141" height="24" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="650.0" y="2443.0" font-size="12" fill="#475569" text-anchor="middle" dominant-baseline="middle" font-family="inherit">提供算力与运行环境</text>
-<rect x="16" y="2092" width="1268" height="318" rx="14" fill="#e8f5e9" stroke="#388e3c" stroke-width="2.5"/>
-<text x="32" y="2119" font-size="17" font-weight="700" fill="#388e3c" font-family="inherit">🟢 平台软件层 · Platform</text>
-<rect x="24.0" y="2132" width="406.7" height="262" rx="10" fill="rgba(255,255,255,0.55)" stroke="#388e3c" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="36.0" y="2153" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">🗄️ 数据存储</text>
-<rect x="36.0" y="2164" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#388e3c" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="2188.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🐘&#160;PostgreSQL · 关系型</text>
-<rect x="36.0" y="2218" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#388e3c" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="2242.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🍃&#160;MongoDB · 文档库</text>
-<rect x="36.0" y="2272" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#388e3c" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="2296.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">⚡&#160;Redis · 缓存 / MQ</text>
-<rect x="36.0" y="2326" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#388e3c" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="2350.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔍&#160;Elasticsearch · 搜索</text>
-<rect x="446.7" y="2132" width="406.7" height="262" rx="10" fill="rgba(255,255,255,0.55)" stroke="#388e3c" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="458.7" y="2153" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">🔧 中间件</text>
-<rect x="458.7" y="2164" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#388e3c" stroke-width="1" stroke-opacity="0.35"/>
-<text x="470.7" y="2188.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">📨&#160;RabbitMQ · 消息队列</text>
-<rect x="458.7" y="2218" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#388e3c" stroke-width="1" stroke-opacity="0.35"/>
-<text x="470.7" y="2242.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🌊&#160;Kafka · 流处理</text>
-<rect x="458.7" y="2272" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#388e3c" stroke-width="1" stroke-opacity="0.35"/>
-<text x="470.7" y="2296.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">⚙️&#160;etcd · 配置中心</text>
-<rect x="458.7" y="2326" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#388e3c" stroke-width="1" stroke-opacity="0.35"/>
-<text x="470.7" y="2350.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔄&#160;Nginx · 反向代理</text>
-<rect x="869.3" y="2132" width="406.7" height="262" rx="10" fill="rgba(255,255,255,0.55)" stroke="#388e3c" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="881.3" y="2153" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">🚀 DevOps 工具链</text>
-<rect x="881.3" y="2164" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#388e3c" stroke-width="1" stroke-opacity="0.35"/>
-<text x="893.3" y="2188.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔀&#160;GitLab CI · 持续集成</text>
-<rect x="881.3" y="2218" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#388e3c" stroke-width="1" stroke-opacity="0.35"/>
-<text x="893.3" y="2242.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">📦&#160;Harbor · 镜像仓库</text>
-<rect x="881.3" y="2272" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#388e3c" stroke-width="1" stroke-opacity="0.35"/>
-<text x="893.3" y="2296.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">📋&#160;ArgoCD · GitOps 部署</text>
-<rect x="881.3" y="2326" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#388e3c" stroke-width="1" stroke-opacity="0.35"/>
-<text x="893.3" y="2350.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔍&#160;Grafana · 可观测性</text>
-<line x1="650.0" y1="2038" x2="650.0" y2="2082" stroke="#64748b" stroke-width="2.5" marker-end="url(#arch-arrow)"/>
-<rect x="573.0" y="2048.0" width="154" height="24" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="650.0" y="2061.0" font-size="12" fill="#475569" text-anchor="middle" dominant-baseline="middle" font-family="inherit">提供数据存储与中间件</text>
-<rect x="16" y="1602" width="1268" height="426" rx="14" fill="#fff8e1" stroke="#f57c00" stroke-width="2.5"/>
-<text x="32" y="1629" font-size="17" font-weight="700" fill="#f57c00" font-family="inherit">🟡 AI / 大模型层 · AI Models</text>
-<rect x="24.0" y="1642" width="406.7" height="370" rx="10" fill="rgba(255,255,255,0.55)" stroke="#f57c00" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="36.0" y="1663" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">🧠 大模型提供商</text>
-<rect x="36.0" y="1674" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#f57c00" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="1698.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🤖&#160;Claude · Anthropic</text>
-<rect x="36.0" y="1728" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#f57c00" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="1752.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">⭐&#160;GPT · OpenAI</text>
-<rect x="36.0" y="1782" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#f57c00" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="1806.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🌙&#160;Gemini · Google</text>
-<rect x="36.0" y="1836" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#f57c00" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="1860.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🦙&#160;LLaMA · Meta</text>
-<rect x="36.0" y="1890" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#f57c00" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="1914.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">💎&#160;DeepSeek · 深度求索</text>
-<rect x="36.0" y="1944" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#f57c00" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="1968.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔥&#160;Qwen · 阿里通义</text>
-<rect x="446.7" y="1642" width="406.7" height="370" rx="10" fill="rgba(255,255,255,0.55)" stroke="#f57c00" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="458.7" y="1663" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">⚡ 模型基础设施</text>
-<rect x="458.7" y="1674" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#f57c00" stroke-width="1" stroke-opacity="0.35"/>
-<text x="470.7" y="1698.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🎮&#160;AI 加速计算 GPU 集群</text>
-<rect x="458.7" y="1728" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#f57c00" stroke-width="1" stroke-opacity="0.35"/>
-<text x="470.7" y="1752.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">⚙️&#160;vLLM · 推理引擎</text>
-<rect x="458.7" y="1782" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#f57c00" stroke-width="1" stroke-opacity="0.35"/>
-<text x="470.7" y="1806.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔧&#160;Triton · 模型服务</text>
-<rect x="458.7" y="1836" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#f57c00" stroke-width="1" stroke-opacity="0.35"/>
-<text x="470.7" y="1860.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">📊&#160;MLflow · 模型管理</text>
-<rect x="869.3" y="1642" width="406.7" height="370" rx="10" fill="rgba(255,255,255,0.55)" stroke="#f57c00" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="881.3" y="1663" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">📐 向量数据库</text>
-<rect x="881.3" y="1674" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#f57c00" stroke-width="1" stroke-opacity="0.35"/>
-<text x="893.3" y="1698.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔍&#160;Pinecone · 向量检索</text>
-<rect x="881.3" y="1728" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#f57c00" stroke-width="1" stroke-opacity="0.35"/>
-<text x="893.3" y="1752.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🐍&#160;Milvus · 开源向量 DB</text>
-<rect x="881.3" y="1782" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#f57c00" stroke-width="1" stroke-opacity="0.35"/>
-<text x="893.3" y="1806.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">⚡&#160;pgvector · PG 扩展</text>
-<rect x="881.3" y="1836" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#f57c00" stroke-width="1" stroke-opacity="0.35"/>
-<text x="893.3" y="1860.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🏠&#160;Weaviate · AI 原生</text>
-<line x1="650.0" y1="1548" x2="650.0" y2="1592" stroke="#64748b" stroke-width="2.5" marker-end="url(#arch-arrow)"/>
-<rect x="579.5" y="1558.0" width="141" height="24" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="650.0" y="1571.0" font-size="12" fill="#475569" text-anchor="middle" dominant-baseline="middle" font-family="inherit">提供模型与检索能力</text>
-<rect x="16" y="1112" width="1268" height="426" rx="14" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2.5"/>
-<text x="32" y="1139" font-size="17" font-weight="700" fill="#7b1fa2" font-family="inherit">🟣 服务层 · Services</text>
-<rect x="24.0" y="1152" width="406.7" height="370" rx="10" fill="rgba(255,255,255,0.55)" stroke="#7b1fa2" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="36.0" y="1173" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">🔍 搜索服务 Search</text>
-<rect x="36.0" y="1184" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="1208.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🌐&#160;Google Search · 谷歌</text>
-<rect x="36.0" y="1238" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="1262.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔎&#160;Bing Search · 必应</text>
-<rect x="36.0" y="1292" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="1316.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🤝&#160;SerpAPI · 聚合搜索</text>
-<rect x="36.0" y="1346" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="1370.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">📚&#160;Tavily · AI 搜索</text>
-<rect x="36.0" y="1400" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="1424.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔬&#160;Brave Search · 隐私</text>
-<rect x="36.0" y="1454" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="1478.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🏢&#160;Exa · 神经网络搜索</text>
-<rect x="446.7" y="1152" width="406.7" height="370" rx="10" fill="rgba(255,255,255,0.55)" stroke="#7b1fa2" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="458.7" y="1173" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">🚪 API 网关</text>
-<rect x="458.7" y="1184" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
-<text x="470.7" y="1208.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">⚡&#160;Kong · 开源网关</text>
-<rect x="458.7" y="1238" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
-<text x="470.7" y="1262.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">☁️&#160;AWS API Gateway</text>
-<rect x="458.7" y="1292" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
-<text x="470.7" y="1316.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🌐&#160;Nginx Plus · 企业版</text>
-<rect x="458.7" y="1346" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
-<text x="470.7" y="1370.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔗&#160;GraphQL · 联邦网关</text>
-<rect x="869.3" y="1152" width="406.7" height="370" rx="10" fill="rgba(255,255,255,0.55)" stroke="#7b1fa2" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="881.3" y="1173" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">🔩 微服务</text>
-<rect x="881.3" y="1184" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
-<text x="893.3" y="1208.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">👤&#160;用户服务 User</text>
-<rect x="881.3" y="1238" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
-<text x="893.3" y="1262.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔐&#160;认证服务 Auth</text>
-<rect x="881.3" y="1292" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
-<text x="893.3" y="1316.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">💬&#160;对话服务 Chat</text>
-<rect x="881.3" y="1346" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
-<text x="893.3" y="1370.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">📄&#160;文档服务 Doc</text>
-<rect x="881.3" y="1400" width="382.7" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
-<text x="893.3" y="1424.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔔&#160;通知服务 Notification</text>
-<line x1="650.0" y1="1058" x2="650.0" y2="1102" stroke="#64748b" stroke-width="2.5" marker-end="url(#arch-arrow)"/>
-<rect x="579.5" y="1068.0" width="141" height="24" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="650.0" y="1081.0" font-size="12" fill="#475569" text-anchor="middle" dominant-baseline="middle" font-family="inherit">提供业务与搜索服务</text>
-<rect x="16" y="622" width="1268" height="426" rx="14" fill="#fbe9e7" stroke="#e64a19" stroke-width="2.5"/>
-<text x="32" y="649" font-size="17" font-weight="700" fill="#e64a19" font-family="inherit">🟠 接入层 · Access</text>
-<rect x="24.0" y="662" width="618.0" height="370" rx="10" fill="rgba(255,255,255,0.55)" stroke="#e64a19" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="36.0" y="683" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">📱 渠道 Channels</text>
-<rect x="36.0" y="694" width="594.0" height="46" rx="8" fill="#ffffff" stroke="#e64a19" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="718.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">💻&#160;Web 端 React / Vue</text>
-<rect x="36.0" y="748" width="594.0" height="46" rx="8" fill="#ffffff" stroke="#e64a19" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="772.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">📱&#160;移动端 iOS / Android</text>
-<rect x="36.0" y="802" width="594.0" height="46" rx="8" fill="#ffffff" stroke="#e64a19" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="826.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">💬&#160;微信生态 小程序 / 公众号</text>
-<rect x="36.0" y="856" width="594.0" height="46" rx="8" fill="#ffffff" stroke="#e64a19" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="880.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🤖&#160;Slack · 工作区集成</text>
-<rect x="36.0" y="910" width="594.0" height="46" rx="8" fill="#ffffff" stroke="#e64a19" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="934.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">📧&#160;Email · 邮件渠道</text>
-<rect x="36.0" y="964" width="594.0" height="46" rx="8" fill="#ffffff" stroke="#e64a19" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="988.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔌&#160;WebSocket · 实时通信</text>
-<rect x="658.0" y="662" width="618.0" height="370" rx="10" fill="rgba(255,255,255,0.55)" stroke="#e64a19" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="670.0" y="683" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">🌉 网关 Gateway</text>
-<rect x="670.0" y="694" width="594.0" height="46" rx="8" fill="#ffffff" stroke="#e64a19" stroke-width="1" stroke-opacity="0.35"/>
-<text x="682.0" y="718.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🛡️&#160;WAF · Web 应用防火墙</text>
-<rect x="670.0" y="748" width="594.0" height="46" rx="8" fill="#ffffff" stroke="#e64a19" stroke-width="1" stroke-opacity="0.35"/>
-<text x="682.0" y="772.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">⚖️&#160;Rate Limiter · 限流器</text>
-<rect x="670.0" y="802" width="594.0" height="46" rx="8" fill="#ffffff" stroke="#e64a19" stroke-width="1" stroke-opacity="0.35"/>
-<text x="682.0" y="826.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔑&#160;Auth Gateway · 认证网关</text>
-<rect x="670.0" y="856" width="594.0" height="46" rx="8" fill="#ffffff" stroke="#e64a19" stroke-width="1" stroke-opacity="0.35"/>
-<text x="682.0" y="880.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">📡&#160;WebSocket GW · 长连接</text>
-<line x1="650.0" y1="568" x2="650.0" y2="612" stroke="#64748b" stroke-width="2.5" marker-end="url(#arch-arrow)"/>
-<rect x="599.0" y="578.0" width="102" height="24" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
-<text x="650.0" y="591.0" font-size="12" fill="#475569" text-anchor="middle" dominant-baseline="middle" font-family="inherit">承接用户请求</text>
-<rect x="16" y="24" width="1268" height="534" rx="14" fill="#ffebee" stroke="#c62828" stroke-width="2.5"/>
+<rect x="0" y="0" width="1400" height="1898" rx="16" fill="#ffffff"/>
+<rect x="16" y="1664" width="1368" height="210" rx="14" fill="#e3f2fd" stroke="#1976d2" stroke-width="2.5"/>
+<text x="32" y="1691" font-size="17" font-weight="700" fill="#1976d2" font-family="inherit">🔷 基础设施层 · Infrastructure</text>
+<rect x="24.0" y="1704" width="440.0" height="154" rx="10" fill="rgba(255,255,255,0.55)" stroke="#1976d2" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="36.0" y="1725" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">⚙️ 虚拟化层</text>
+<rect x="36.0" y="1736" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#1976d2" stroke-width="1" stroke-opacity="0.35"/>
+<text x="48.0" y="1760.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🐳&#160;Docker · 容器运行时</text>
+<rect x="36.0" y="1790" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#1976d2" stroke-width="1" stroke-opacity="0.35"/>
+<text x="48.0" y="1814.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">☸️&#160;Kubernetes · 容器编排</text>
+<rect x="244.0" y="1736" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#1976d2" stroke-width="1" stroke-opacity="0.35"/>
+<text x="256.0" y="1760.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🏗️&#160;Istio · 服务网格</text>
+<rect x="244.0" y="1790" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#1976d2" stroke-width="1" stroke-opacity="0.35"/>
+<text x="256.0" y="1814.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">📊&#160;Prometheus · 监控集群</text>
+<rect x="480.0" y="1704" width="440.0" height="154" rx="10" fill="rgba(255,255,255,0.55)" stroke="#1976d2" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="492.0" y="1725" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">🌐 网络基础设施</text>
+<rect x="492.0" y="1736" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#1976d2" stroke-width="1" stroke-opacity="0.35"/>
+<text x="504.0" y="1760.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔄&#160;负载均衡 LB / SLB</text>
+<rect x="492.0" y="1790" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#1976d2" stroke-width="1" stroke-opacity="0.35"/>
+<text x="504.0" y="1814.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔒&#160;防火墙 Firewall / WAF</text>
+<rect x="700.0" y="1736" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#1976d2" stroke-width="1" stroke-opacity="0.35"/>
+<text x="712.0" y="1760.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🌐&#160;CDN · 边缘节点</text>
+<rect x="700.0" y="1790" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#1976d2" stroke-width="1" stroke-opacity="0.35"/>
+<text x="712.0" y="1814.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔗&#160;专线 / VPN 专用网络</text>
+<rect x="936.0" y="1704" width="440.0" height="154" rx="10" fill="rgba(255,255,255,0.55)" stroke="#1976d2" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="948.0" y="1725" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">🖥️ 硬件资源</text>
+<rect x="948.0" y="1736" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#1976d2" stroke-width="1" stroke-opacity="0.35"/>
+<text x="960.0" y="1760.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🖥️&#160;物理服务器 Bare Metal</text>
+<rect x="948.0" y="1790" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#1976d2" stroke-width="1" stroke-opacity="0.35"/>
+<text x="960.0" y="1814.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">☁️&#160;云服务器 ECS / GCP / Azure</text>
+<rect x="1156.0" y="1736" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#1976d2" stroke-width="1" stroke-opacity="0.35"/>
+<text x="1168.0" y="1760.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">📦&#160;容器节点 K8s Nodes</text>
+<rect x="1156.0" y="1790" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#1976d2" stroke-width="1" stroke-opacity="0.35"/>
+<text x="1168.0" y="1814.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">💾&#160;存储阵列 NAS / SAN / SSD</text>
+<line x1="700.0" y1="1610" x2="700.0" y2="1654" stroke="#64748b" stroke-width="2.5" marker-end="url(#arch-arrow)"/>
+<rect x="629.5" y="1620.0" width="141" height="24" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="700.0" y="1633.0" font-size="12" fill="#475569" text-anchor="middle" dominant-baseline="middle" font-family="inherit">提供算力与运行环境</text>
+<rect x="16" y="1390" width="1368" height="210" rx="14" fill="#e8f5e9" stroke="#388e3c" stroke-width="2.5"/>
+<text x="32" y="1417" font-size="17" font-weight="700" fill="#388e3c" font-family="inherit">🟢 平台软件层 · Platform</text>
+<rect x="24.0" y="1430" width="440.0" height="154" rx="10" fill="rgba(255,255,255,0.55)" stroke="#388e3c" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="36.0" y="1451" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">🗄️ 数据存储</text>
+<rect x="36.0" y="1462" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#388e3c" stroke-width="1" stroke-opacity="0.35"/>
+<text x="48.0" y="1486.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🐘&#160;PostgreSQL · 关系型</text>
+<rect x="36.0" y="1516" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#388e3c" stroke-width="1" stroke-opacity="0.35"/>
+<text x="48.0" y="1540.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🍃&#160;MongoDB · 文档库</text>
+<rect x="244.0" y="1462" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#388e3c" stroke-width="1" stroke-opacity="0.35"/>
+<text x="256.0" y="1486.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">⚡&#160;Redis · 缓存 / MQ</text>
+<rect x="244.0" y="1516" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#388e3c" stroke-width="1" stroke-opacity="0.35"/>
+<text x="256.0" y="1540.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔍&#160;Elasticsearch · 搜索</text>
+<rect x="480.0" y="1430" width="440.0" height="154" rx="10" fill="rgba(255,255,255,0.55)" stroke="#388e3c" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="492.0" y="1451" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">🔧 中间件</text>
+<rect x="492.0" y="1462" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#388e3c" stroke-width="1" stroke-opacity="0.35"/>
+<text x="504.0" y="1486.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">📨&#160;RabbitMQ · 消息队列</text>
+<rect x="492.0" y="1516" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#388e3c" stroke-width="1" stroke-opacity="0.35"/>
+<text x="504.0" y="1540.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🌊&#160;Kafka · 流处理</text>
+<rect x="700.0" y="1462" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#388e3c" stroke-width="1" stroke-opacity="0.35"/>
+<text x="712.0" y="1486.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">⚙️&#160;etcd · 配置中心</text>
+<rect x="700.0" y="1516" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#388e3c" stroke-width="1" stroke-opacity="0.35"/>
+<text x="712.0" y="1540.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔄&#160;Nginx · 反向代理</text>
+<rect x="936.0" y="1430" width="440.0" height="154" rx="10" fill="rgba(255,255,255,0.55)" stroke="#388e3c" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="948.0" y="1451" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">🚀 DevOps 工具链</text>
+<rect x="948.0" y="1462" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#388e3c" stroke-width="1" stroke-opacity="0.35"/>
+<text x="960.0" y="1486.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔀&#160;GitLab CI · 持续集成</text>
+<rect x="948.0" y="1516" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#388e3c" stroke-width="1" stroke-opacity="0.35"/>
+<text x="960.0" y="1540.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">📦&#160;Harbor · 镜像仓库</text>
+<rect x="1156.0" y="1462" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#388e3c" stroke-width="1" stroke-opacity="0.35"/>
+<text x="1168.0" y="1486.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">📋&#160;ArgoCD · GitOps 部署</text>
+<rect x="1156.0" y="1516" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#388e3c" stroke-width="1" stroke-opacity="0.35"/>
+<text x="1168.0" y="1540.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔍&#160;Grafana · 可观测性</text>
+<line x1="700.0" y1="1336" x2="700.0" y2="1380" stroke="#64748b" stroke-width="2.5" marker-end="url(#arch-arrow)"/>
+<rect x="623.0" y="1346.0" width="154" height="24" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="700.0" y="1359.0" font-size="12" fill="#475569" text-anchor="middle" dominant-baseline="middle" font-family="inherit">提供数据存储与中间件</text>
+<rect x="16" y="1062" width="1368" height="264" rx="14" fill="#fff8e1" stroke="#f57c00" stroke-width="2.5"/>
+<text x="32" y="1089" font-size="17" font-weight="700" fill="#f57c00" font-family="inherit">🟡 AI / 大模型层 · AI Models</text>
+<rect x="24.0" y="1102" width="440.0" height="208" rx="10" fill="rgba(255,255,255,0.55)" stroke="#f57c00" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="36.0" y="1123" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">🧠 大模型提供商</text>
+<rect x="36.0" y="1134" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#f57c00" stroke-width="1" stroke-opacity="0.35"/>
+<text x="48.0" y="1158.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🤖&#160;Claude · Anthropic</text>
+<rect x="36.0" y="1188" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#f57c00" stroke-width="1" stroke-opacity="0.35"/>
+<text x="48.0" y="1212.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">⭐&#160;GPT · OpenAI</text>
+<rect x="36.0" y="1242" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#f57c00" stroke-width="1" stroke-opacity="0.35"/>
+<text x="48.0" y="1266.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🌙&#160;Gemini · Google</text>
+<rect x="244.0" y="1134" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#f57c00" stroke-width="1" stroke-opacity="0.35"/>
+<text x="256.0" y="1158.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🦙&#160;LLaMA · Meta</text>
+<rect x="244.0" y="1188" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#f57c00" stroke-width="1" stroke-opacity="0.35"/>
+<text x="256.0" y="1212.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">💎&#160;DeepSeek · 深度求索</text>
+<rect x="244.0" y="1242" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#f57c00" stroke-width="1" stroke-opacity="0.35"/>
+<text x="256.0" y="1266.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔥&#160;Qwen · 阿里通义</text>
+<rect x="480.0" y="1102" width="440.0" height="208" rx="10" fill="rgba(255,255,255,0.55)" stroke="#f57c00" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="492.0" y="1123" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">⚡ 模型基础设施</text>
+<rect x="492.0" y="1134" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#f57c00" stroke-width="1" stroke-opacity="0.35"/>
+<text x="504.0" y="1158.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🎮&#160;AI 加速计算 GPU 集群</text>
+<rect x="492.0" y="1188" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#f57c00" stroke-width="1" stroke-opacity="0.35"/>
+<text x="504.0" y="1212.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">⚙️&#160;vLLM · 推理引擎</text>
+<rect x="492.0" y="1242" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#f57c00" stroke-width="1" stroke-opacity="0.35"/>
+<text x="504.0" y="1266.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔧&#160;Triton · 模型服务</text>
+<rect x="700.0" y="1134" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#f57c00" stroke-width="1" stroke-opacity="0.35"/>
+<text x="712.0" y="1158.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">📊&#160;MLflow · 模型管理</text>
+<rect x="936.0" y="1102" width="440.0" height="208" rx="10" fill="rgba(255,255,255,0.55)" stroke="#f57c00" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="948.0" y="1123" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">📐 向量数据库</text>
+<rect x="948.0" y="1134" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#f57c00" stroke-width="1" stroke-opacity="0.35"/>
+<text x="960.0" y="1158.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔍&#160;Pinecone · 向量检索</text>
+<rect x="948.0" y="1188" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#f57c00" stroke-width="1" stroke-opacity="0.35"/>
+<text x="960.0" y="1212.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🐍&#160;Milvus · 开源向量 DB</text>
+<rect x="948.0" y="1242" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#f57c00" stroke-width="1" stroke-opacity="0.35"/>
+<text x="960.0" y="1266.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">⚡&#160;pgvector · PG 扩展</text>
+<rect x="1156.0" y="1134" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#f57c00" stroke-width="1" stroke-opacity="0.35"/>
+<text x="1168.0" y="1158.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🏠&#160;Weaviate · AI 原生</text>
+<line x1="700.0" y1="1008" x2="700.0" y2="1052" stroke="#64748b" stroke-width="2.5" marker-end="url(#arch-arrow)"/>
+<rect x="629.5" y="1018.0" width="141" height="24" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="700.0" y="1031.0" font-size="12" fill="#475569" text-anchor="middle" dominant-baseline="middle" font-family="inherit">提供模型与检索能力</text>
+<rect x="16" y="734" width="1368" height="264" rx="14" fill="#f3e5f5" stroke="#7b1fa2" stroke-width="2.5"/>
+<text x="32" y="761" font-size="17" font-weight="700" fill="#7b1fa2" font-family="inherit">🟣 服务层 · Services</text>
+<rect x="24.0" y="774" width="440.0" height="208" rx="10" fill="rgba(255,255,255,0.55)" stroke="#7b1fa2" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="36.0" y="795" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">🔍 搜索服务 Search</text>
+<rect x="36.0" y="806" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
+<text x="48.0" y="830.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🌐&#160;Google Search · 谷歌</text>
+<rect x="36.0" y="860" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
+<text x="48.0" y="884.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔎&#160;Bing Search · 必应</text>
+<rect x="36.0" y="914" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
+<text x="48.0" y="938.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🤝&#160;SerpAPI · 聚合搜索</text>
+<rect x="244.0" y="806" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
+<text x="256.0" y="830.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">📚&#160;Tavily · AI 搜索</text>
+<rect x="244.0" y="860" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
+<text x="256.0" y="884.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔬&#160;Brave Search · 隐私</text>
+<rect x="244.0" y="914" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
+<text x="256.0" y="938.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🏢&#160;Exa · 神经网络搜索</text>
+<rect x="480.0" y="774" width="440.0" height="208" rx="10" fill="rgba(255,255,255,0.55)" stroke="#7b1fa2" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="492.0" y="795" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">🚪 API 网关</text>
+<rect x="492.0" y="806" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
+<text x="504.0" y="830.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">⚡&#160;Kong · 开源网关</text>
+<rect x="492.0" y="860" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
+<text x="504.0" y="884.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">☁️&#160;AWS API Gateway</text>
+<rect x="492.0" y="914" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
+<text x="504.0" y="938.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🌐&#160;Nginx Plus · 企业版</text>
+<rect x="700.0" y="806" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
+<text x="712.0" y="830.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔗&#160;GraphQL · 联邦网关</text>
+<rect x="936.0" y="774" width="440.0" height="208" rx="10" fill="rgba(255,255,255,0.55)" stroke="#7b1fa2" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="948.0" y="795" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">🔩 微服务</text>
+<rect x="948.0" y="806" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
+<text x="960.0" y="830.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">👤&#160;用户服务 User</text>
+<rect x="948.0" y="860" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
+<text x="960.0" y="884.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔐&#160;认证服务 Auth</text>
+<rect x="948.0" y="914" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
+<text x="960.0" y="938.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">💬&#160;对话服务 Chat</text>
+<rect x="1156.0" y="806" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
+<text x="1168.0" y="830.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">📄&#160;文档服务 Doc</text>
+<rect x="1156.0" y="860" width="208.0" height="46" rx="8" fill="#ffffff" stroke="#7b1fa2" stroke-width="1" stroke-opacity="0.35"/>
+<text x="1168.0" y="884.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔔&#160;通知服务 Notification</text>
+<line x1="700.0" y1="680" x2="700.0" y2="724" stroke="#64748b" stroke-width="2.5" marker-end="url(#arch-arrow)"/>
+<rect x="629.5" y="690.0" width="141" height="24" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="700.0" y="703.0" font-size="12" fill="#475569" text-anchor="middle" dominant-baseline="middle" font-family="inherit">提供业务与搜索服务</text>
+<rect x="16" y="406" width="1368" height="264" rx="14" fill="#fbe9e7" stroke="#e64a19" stroke-width="2.5"/>
+<text x="32" y="433" font-size="17" font-weight="700" fill="#e64a19" font-family="inherit">🟠 接入层 · Access</text>
+<rect x="24.0" y="446" width="668.0" height="208" rx="10" fill="rgba(255,255,255,0.55)" stroke="#e64a19" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="36.0" y="467" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">📱 渠道 Channels</text>
+<rect x="36.0" y="478" width="322.0" height="46" rx="8" fill="#ffffff" stroke="#e64a19" stroke-width="1" stroke-opacity="0.35"/>
+<text x="48.0" y="502.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">💻&#160;Web 端 React / Vue</text>
+<rect x="36.0" y="532" width="322.0" height="46" rx="8" fill="#ffffff" stroke="#e64a19" stroke-width="1" stroke-opacity="0.35"/>
+<text x="48.0" y="556.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">📱&#160;移动端 iOS / Android</text>
+<rect x="36.0" y="586" width="322.0" height="46" rx="8" fill="#ffffff" stroke="#e64a19" stroke-width="1" stroke-opacity="0.35"/>
+<text x="48.0" y="610.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">💬&#160;微信生态 小程序 / 公众号</text>
+<rect x="358.0" y="478" width="322.0" height="46" rx="8" fill="#ffffff" stroke="#e64a19" stroke-width="1" stroke-opacity="0.35"/>
+<text x="370.0" y="502.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🤖&#160;Slack · 工作区集成</text>
+<rect x="358.0" y="532" width="322.0" height="46" rx="8" fill="#ffffff" stroke="#e64a19" stroke-width="1" stroke-opacity="0.35"/>
+<text x="370.0" y="556.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">📧&#160;Email · 邮件渠道</text>
+<rect x="358.0" y="586" width="322.0" height="46" rx="8" fill="#ffffff" stroke="#e64a19" stroke-width="1" stroke-opacity="0.35"/>
+<text x="370.0" y="610.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔌&#160;WebSocket · 实时通信</text>
+<rect x="708.0" y="446" width="668.0" height="208" rx="10" fill="rgba(255,255,255,0.55)" stroke="#e64a19" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="720.0" y="467" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">🌉 网关 Gateway</text>
+<rect x="720.0" y="478" width="322.0" height="46" rx="8" fill="#ffffff" stroke="#e64a19" stroke-width="1" stroke-opacity="0.35"/>
+<text x="732.0" y="502.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🛡️&#160;WAF · Web 应用防火墙</text>
+<rect x="720.0" y="532" width="322.0" height="46" rx="8" fill="#ffffff" stroke="#e64a19" stroke-width="1" stroke-opacity="0.35"/>
+<text x="732.0" y="556.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">⚖️&#160;Rate Limiter · 限流器</text>
+<rect x="720.0" y="586" width="322.0" height="46" rx="8" fill="#ffffff" stroke="#e64a19" stroke-width="1" stroke-opacity="0.35"/>
+<text x="732.0" y="610.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔑&#160;Auth Gateway · 认证网关</text>
+<rect x="1042.0" y="478" width="322.0" height="46" rx="8" fill="#ffffff" stroke="#e64a19" stroke-width="1" stroke-opacity="0.35"/>
+<text x="1054.0" y="502.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">📡&#160;WebSocket GW · 长连接</text>
+<line x1="700.0" y1="352" x2="700.0" y2="396" stroke="#64748b" stroke-width="2.5" marker-end="url(#arch-arrow)"/>
+<rect x="649.0" y="362.0" width="102" height="24" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="700.0" y="375.0" font-size="12" fill="#475569" text-anchor="middle" dominant-baseline="middle" font-family="inherit">承接用户请求</text>
+<rect x="16" y="24" width="1368" height="318" rx="14" fill="#ffebee" stroke="#c62828" stroke-width="2.5"/>
 <text x="32" y="51" font-size="17" font-weight="700" fill="#c62828" font-family="inherit">🔴 应用层 · Applications</text>
-<rect x="24.0" y="64" width="618.0" height="478" rx="10" fill="rgba(255,255,255,0.55)" stroke="#c62828" stroke-width="1.2" stroke-opacity="0.45"/>
+<rect x="24.0" y="64" width="882.7" height="262" rx="10" fill="rgba(255,255,255,0.55)" stroke="#c62828" stroke-width="1.2" stroke-opacity="0.45"/>
 <text x="36.0" y="85" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">🎯 Skills 技能</text>
-<rect x="36.0" y="96" width="594.0" height="46" rx="8" fill="#ffffff" stroke="#c62828" stroke-width="1" stroke-opacity="0.35"/>
+<rect x="36.0" y="96" width="429.3" height="46" rx="8" fill="#ffffff" stroke="#c62828" stroke-width="1" stroke-opacity="0.35"/>
 <text x="48.0" y="120.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">📝&#160;代码生成 Code Generation</text>
-<rect x="36.0" y="150" width="594.0" height="46" rx="8" fill="#ffffff" stroke="#c62828" stroke-width="1" stroke-opacity="0.35"/>
+<rect x="36.0" y="150" width="429.3" height="46" rx="8" fill="#ffffff" stroke="#c62828" stroke-width="1" stroke-opacity="0.35"/>
 <text x="48.0" y="174.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔍&#160;代码审查 Code Review</text>
-<rect x="36.0" y="204" width="594.0" height="46" rx="8" fill="#ffffff" stroke="#c62828" stroke-width="1" stroke-opacity="0.35"/>
+<rect x="36.0" y="204" width="429.3" height="46" rx="8" fill="#ffffff" stroke="#c62828" stroke-width="1" stroke-opacity="0.35"/>
 <text x="48.0" y="228.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🧪&#160;测试生成 Test Generation</text>
-<rect x="36.0" y="258" width="594.0" height="46" rx="8" fill="#ffffff" stroke="#c62828" stroke-width="1" stroke-opacity="0.35"/>
+<rect x="36.0" y="258" width="429.3" height="46" rx="8" fill="#ffffff" stroke="#c62828" stroke-width="1" stroke-opacity="0.35"/>
 <text x="48.0" y="282.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">📊&#160;数据分析 Data Analysis</text>
-<rect x="36.0" y="312" width="594.0" height="46" rx="8" fill="#ffffff" stroke="#c62828" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="336.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🌐&#160;网络搜索 Web Search</text>
-<rect x="36.0" y="366" width="594.0" height="46" rx="8" fill="#ffffff" stroke="#c62828" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="390.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">📄&#160;文档问答 Doc Q&amp;A</text>
-<rect x="36.0" y="420" width="594.0" height="46" rx="8" fill="#ffffff" stroke="#c62828" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="444.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔧&#160;运维技能 DevOps</text>
-<rect x="36.0" y="474" width="594.0" height="46" rx="8" fill="#ffffff" stroke="#c62828" stroke-width="1" stroke-opacity="0.35"/>
-<text x="48.0" y="498.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🎨&#160;设计辅助 UI Design</text>
-<rect x="658.0" y="64" width="618.0" height="478" rx="10" fill="rgba(255,255,255,0.55)" stroke="#c62828" stroke-width="1.2" stroke-opacity="0.45"/>
-<text x="670.0" y="85" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">🤖 Agents 智能体</text>
-<rect x="670.0" y="96" width="594.0" height="46" rx="8" fill="#ffffff" stroke="#c62828" stroke-width="1" stroke-opacity="0.35"/>
-<text x="682.0" y="120.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">👨‍💻&#160;编程助手 Coding Agent</text>
-<rect x="670.0" y="150" width="594.0" height="46" rx="8" fill="#ffffff" stroke="#c62828" stroke-width="1" stroke-opacity="0.35"/>
-<text x="682.0" y="174.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔬&#160;研究助手 Research Agent</text>
-<rect x="670.0" y="204" width="594.0" height="46" rx="8" fill="#ffffff" stroke="#c62828" stroke-width="1" stroke-opacity="0.35"/>
-<text x="682.0" y="228.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">📈&#160;分析助手 Analysis Agent</text>
-<rect x="670.0" y="258" width="594.0" height="46" rx="8" fill="#ffffff" stroke="#c62828" stroke-width="1" stroke-opacity="0.35"/>
-<text x="682.0" y="282.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🎓&#160;教学助手 Tutor Agent</text>
+<rect x="465.3" y="96" width="429.3" height="46" rx="8" fill="#ffffff" stroke="#c62828" stroke-width="1" stroke-opacity="0.35"/>
+<text x="477.3" y="120.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🌐&#160;网络搜索 Web Search</text>
+<rect x="465.3" y="150" width="429.3" height="46" rx="8" fill="#ffffff" stroke="#c62828" stroke-width="1" stroke-opacity="0.35"/>
+<text x="477.3" y="174.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">📄&#160;文档问答 Doc Q&amp;A</text>
+<rect x="465.3" y="204" width="429.3" height="46" rx="8" fill="#ffffff" stroke="#c62828" stroke-width="1" stroke-opacity="0.35"/>
+<text x="477.3" y="228.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔧&#160;运维技能 DevOps</text>
+<rect x="465.3" y="258" width="429.3" height="46" rx="8" fill="#ffffff" stroke="#c62828" stroke-width="1" stroke-opacity="0.35"/>
+<text x="477.3" y="282.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🎨&#160;设计辅助 UI Design</text>
+<rect x="922.7" y="64" width="453.3" height="262" rx="10" fill="rgba(255,255,255,0.55)" stroke="#c62828" stroke-width="1.2" stroke-opacity="0.45"/>
+<text x="934.7" y="85" font-size="13.5" font-weight="700" fill="#334155" font-family="inherit">🤖 Agents 智能体</text>
+<rect x="934.7" y="96" width="429.3" height="46" rx="8" fill="#ffffff" stroke="#c62828" stroke-width="1" stroke-opacity="0.35"/>
+<text x="946.7" y="120.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">👨‍💻&#160;编程助手 Coding Agent</text>
+<rect x="934.7" y="150" width="429.3" height="46" rx="8" fill="#ffffff" stroke="#c62828" stroke-width="1" stroke-opacity="0.35"/>
+<text x="946.7" y="174.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🔬&#160;研究助手 Research Agent</text>
+<rect x="934.7" y="204" width="429.3" height="46" rx="8" fill="#ffffff" stroke="#c62828" stroke-width="1" stroke-opacity="0.35"/>
+<text x="946.7" y="228.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">📈&#160;分析助手 Analysis Agent</text>
+<rect x="934.7" y="258" width="429.3" height="46" rx="8" fill="#ffffff" stroke="#c62828" stroke-width="1" stroke-opacity="0.35"/>
+<text x="946.7" y="282.0" font-size="13" fill="#1e293b" dominant-baseline="middle" font-family="inherit">🎓&#160;教学助手 Tutor Agent</text>
 </svg>

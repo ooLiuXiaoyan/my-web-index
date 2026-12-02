@@ -165,25 +165,68 @@
   position: fixed;
   inset: 0;
   z-index: 300;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
+  overflow: auto;
   background: rgba(0, 0, 0, 0.82);
   cursor: zoom-out;
 }
-.img-lightbox img {
-  max-width: 94vw;
-  max-height: 92vh;
+.img-lightbox-wrap {
+  display: block;
+  min-height: 100%;
+  padding: 48px 24px;
+  box-sizing: border-box;
+}
+.img-lightbox img,
+.img-lightbox svg {
+  display: block;
+  margin: 0 auto;
   border-radius: 8px;
   box-shadow: 0 8px 40px rgba(0, 0, 0, 0.45);
 }
 .img-lightbox svg {
-  width: min(1100px, 92vw);
-  height: auto;
-  max-height: 92vh;
   background: var(--vp-c-bg);
   border-radius: 12px;
   padding: 16px;
-  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.45);
+  box-sizing: content-box;
 }
+.img-lightbox-hint {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 12px;
+  line-height: 1.5;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* ---------- 访客统计 ---------- */
+.page-pv {
+  margin-top: 32px;
+  text-align: right;
+  font-size: 13px;
+  color: var(--vp-c-text-3);
+}
+.page-pv b {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+.site-stats {
+  padding: 20px 24px 28px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--vp-c-text-3);
+  border-top: 1px solid var(--vp-c-divider);
+}
+.site-stats b {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+.site-stats .sep {
+  margin: 0 10px;
+  opacity: 0.5;
+}
+
