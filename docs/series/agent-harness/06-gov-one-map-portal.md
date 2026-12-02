@@ -64,6 +64,69 @@ status: 已发布
 
 **DeepSeek Harness 出局。** 它是面向开发者的 Agent 运行时（CLI / 仓库工作 / 模型基准测试），无多租户、无门户服务、无市场机制、无政务案例（详见 [第 03 篇](./03-deepseek-harness)）。但两个设计值得抄进架构：**会话即事件日志**（天然满足审计留痕）和**一切皆插件**（地市扩展能力的理想形态）。
 
+## 生态成熟度：公开案例盘点（2026-12 补充）
+
+选型不能只看能力清单，还要看**别人用它做成了什么**。对 DeerFlow 公开案例做了一次系统盘点，结论值得冷静看待：
+
+**官方示范（字节/火山引擎）**
+
+- 火山引擎官方用 DeerFlow 2.0 + 方舟 Coding Plan 完成长程任务示范：一次对话产出深度调研报告、科普配图、PPT、介绍视频，展示跨数十轮对话不「忘目标」的能力
+- 官网 deerflow.tech 设 Case Studies 案例墙（只读 showcase），官网产品体验本身即建在 DeerFlow 技术栈上
+- 入驻火山引擎 FaaS 应用中心支持一键部署——这是分发渠道，不是客户案例
+
+**社区实践（教程/试点性质，均非规模化生产）**
+
+| 方向 | 公开案例 | 性质 |
+| --- | --- | --- |
+| 企业长任务平台 | 用 DeerFlow 构建「企业自己的 Manus」，含市场研究、内容、研发三条团队工作流 | 教程+方案 |
+| 合规审核 | 数据安全审核智能体：需求拆解→法规知识库→审核报告五步自动化 | 试点实践 |
+| 流程评审 | 华为 LTC / IPD 流程评审智能体设计（知识锚定 + 三层校验） | 设计稿 |
+| 内容生产 | 新闻摘要自动生成、多 Agent 应试答题系统 | 试点实践 |
+
+**生态信号**：GitHub 46k+ stars、发布即登顶 Trending、MIT 可商用；生态集成开始出现（如 Tessl 注册中心的 Claude Code ↔ DeerFlow 技能）。但生产化警告同样明确：社区评估一致指出权限、沙箱、审计需自行补齐，Gateway 默认单 worker 影响任务取消与断连重连，不建议直接暴露公网。
+
+**对我们的关键启示**：公开案例里**没有一家**拿 DeerFlow 做过「多租户智能体流通平台」——大家都在做单点长任务，没人把它当智能体市场底座。这意味着两件事：
+
+1. 本文「自研运营中心」的判断被印证——这一层在公开世界**没有现成参照**，是项目真正的差异化增量，也是工作量所在
+2. DeerFlow 适合做**执行引擎**（单点长任务已被反复验证），而不是直接当平台——用它要接受「平台能力自己建」的前提
+
+## 分层视角：引擎、底座、市场（2026-12 补充）
+
+上面「DeerFlow 为什么不是平台」的疑问，本质是**分层问题**。智能体平台从下到上是三层：
+
+| 层 | 职责 | 代表 |
+| --- | --- | --- |
+| **市场层** | 上架 / 审批 / 订阅 / 计量 / 审计 | 扣子商店、Salesforce AgentExchange、openJiuwen Agentic Hub |
+| **底座层** | 多租户 / 权限 / 沙箱 / 网关 / 资产库 | Dify、openJiuwen AgentOS、腾讯 ClawPro |
+| **引擎层** | 接任务 → 拆解 → 调工具 → 出结果 | DeerFlow、DeepSeek Harness、LangGraph |
+
+DeerFlow 的全部设计（Lead Agent + Sub Agent + Skills + MCP）都围绕**单次任务执行**，它没有也不打算有：多租户隔离、智能体生命周期管理、资产注册中心、计量计费、终端用户门户。拿它类比：是一台好发动机，但「市场底座」是整车厂的生产线加 4S 店体系。
+
+**那市场上有没有现成的「市场底座」？** 盘了一遍，按可用性分三档：
+
+**国际 SaaS 市场（参考价值最高，政务外网用不了）**
+
+| 平台 | 市场能力 | 关键局限 |
+| --- | --- | --- |
+| Salesforce AgentExchange | 最成熟：1.36 万+ 资产、含 MCP 工具类目、完整购买/激活/管理流程 | 只跑在 Agentforce 内，强绑 CRM |
+| Microsoft Agent Store | IT 管控路线：企业审批、Entra ID 权限、Purview 审计，3000+ 应用 | 需 M365 Copilot 许可证，云依赖 |
+| AWS Marketplace AI Agents | 部署到买家自己的 AWS 账号，支持 MCP/A2A，有私有 Agent Registry | 绑 AWS 基础设施 |
+| OpenAI GPT Store | 流量最大但治理最弱，经济模型残酷（中位月收入 47 美元） | 纯 SaaS，无企业治理 |
+
+共同规律：**每家市场卖的智能体只能跑在自家平台，且全部依赖公有云**——政务外网场景直接出局，但它们的「上架审核 + 计量计费 + 权限治理」产品设计是最好的参照系。
+
+**国内公有云平台（有市场形态，私有化是短板）**：字节扣子生态最大（300 万注册开发者、模板/技能双商店），腾讯元器、百度千帆 AppBuilder、阿里云百炼均有智能体广场和企业版——但**市场是平台方运营的**，客户不能在自己的私有环境里开市场。
+
+**可私有化部署的底座（离本场景最近）**
+
+| 底座 | 市场/共享能力 | 评估 |
+| --- | --- | --- |
+| **openJiuwen AgentOS**（开源 Apache-2.0） | **Agentic Hub**：技能/连接器/插件/专家五类资产可发布、获取、共享；多租户隔离、安全沙箱、权限管理原生内置；小时级私有化部署 | 公开世界里最接近「可自建智能体市场」的开源底座，2026 华为全联接大会发布，**值得实测** |
+| **Dify**（开源） | 插件市场 + 团队空间，应用可导出 DSL 分享 | 是开发平台不是市场；「上架、审批、跨省申请」流通流程要自己造 |
+| **腾讯 ClawPro** | 信通院首批企业级智能体平台认证，专有云交付 | 商业产品，政务渠道成熟，但市场是腾讯的不是你的 |
+
+**结论：分层组合，各选各的。** 引擎层选 DeerFlow/超图 AgentX（按 GIS 底座定）；底座层把 openJiuwen AgentOS 加入短名单实测（重点验证资产发布/订阅流程能否映射成「地市场上架、省厅审批、跨省申请」）；市场层的审批流、计量、审计、门户集成——**无论选哪个底座，这一层都注定自研**。这与下文「自研运营中心」的判断互相咬合，并不矛盾。
+
 ## 生态需求的关键原则：智能体移动，数据不动
 
 「地市上架、跨省申请」的本质是**智能体注册与分发中心**。有一条红线原则：
@@ -147,6 +210,13 @@ status: 已发布
 
 - [自然资源部、国家发改委《关于"人工智能+自然资源"的实施意见》报道（IT之家）](https://www.ithome.com/1/025/575.htm)
 - [打通数据壁垒，自然资源"一张图"建设赋能国土空间治理（北京日报网）](https://news.bjd.com.cn/2026/08/12/11912455.shtml)
+- [DeerFlow 2.0 开源升级：依托 Harness，让 Agent 不再"半途而废"（火山引擎开发者社区）](https://developer.volcengine.com/articles/7622159746254307391)
+- [Harness 平台实战：用 DeerFlow 构建企业自己的 Manus 平台（博客园）](https://www.cnblogs.com/crazymakercircle/p/19954805)
+- [DeerFlow 实践：基于数据安全的审核智能体（CSDN）](https://blog.csdn.net/Peter_Changyb/article/details/151609303)
+- [bytedance/deer-flow（GitHub）](https://github.com/bytedance/deer-flow)
 - [DeerFlow 官方仓库与安全声明（GitHub）](https://github.com/bytedance/deer-flow)
 - [SuperMap 地理空间 AI 技术体系与 AgentX Server（超图官网）](https://www.supermap.com/zh-cn/a/product/gis-tec-4-2026.html)
 - [地理信息数据合规要点解读（中伦律师事务所）](https://www.zhonglun.com/research/articles/53364.html)
+- [openJiuwen 开源企业级 AgentOS：多智能体协同加自演进底座（量子位）](https://www.qbitai.com/2026/10/502106.html)
+- [AI Agent Marketplace Comparison of AWS, Google, Microsoft, Salesforce and ServiceNow](https://agentmarketplace.ai/ai-agent-marketplaces)
+- [2026 年 Agent 商店生态全景：五大市场模型的竞争格局（CSDN）](https://blog.csdn.net/Ai_easygo/article/details/163247801)
