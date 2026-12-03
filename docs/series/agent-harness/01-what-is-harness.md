@@ -36,7 +36,7 @@ DeepSeek 的表述最干脆：
 | 沙箱与权限 | 控制执行边界，隔离风险 | Docker 沙箱、审批节点、权限分级 |
 | 编排与循环 | 驱动「感知-规划-执行-校验」循环 | Agent Loop、子代理编排 |
 
-换个角度看本站的已有内容：[OpenClaw 实战](../openclaw/) 里的 Gateway、渠道、Agent 运行时，[Hermes 框架](../hermes/) 的组件体系，其实都是 Harness——只是 2026 年之前，大家还没有统一用这个词。
+换个角度看本站的已有内容：[OpenClaw 实战](../tools/) 里的 Gateway、渠道、Agent 运行时，[Hermes 框架](../tools/) 的组件体系，其实都是 Harness——只是 2026 年之前，大家还没有统一用这个词。
 
 ## 为什么 2026 年所有人都在抢 Harness
 

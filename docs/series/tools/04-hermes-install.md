@@ -1,5 +1,5 @@
 ---
-title: 01 · Hermes 安装指南
+title: 04 · Hermes 安装指南
 status: 已发布
 source: hermes-install-guide.html
 ---

@@ -57,7 +57,7 @@ source: openclaw-deploy.html
 ## Type 2：云端部署
 
 - **自托管云服务器或容器平台**：可选择 VPS、AWS ECS / Fargate、Azure Container Apps、Google Cloud Run 等，仍需负责 OpenClaw 配置与升级
-- **托管服务**：由平台承担实例和接入配置，例如[飞书妙搭 OpenClaw](./03-feishu-deploy)（我们目前餐饮 AI 使用的平台），但应核对模型选择、额度和数据规则
+- **托管服务**：由平台承担实例和接入配置，例如[飞书妙搭 OpenClaw](./03-openclaw-feishu)（我们目前餐饮 AI 使用的平台），但应核对模型选择、额度和数据规则
 - **通过认证入口开放访问**：按需配置 TLS、限流、日志和监控，避免直接暴露无认证的 Gateway
 
 云端部署可减少本地维护并获得更好的在线能力，但会增加第三方依赖和可变成本。敏感数据应做好最小化发送、加密、访问控制与审计。

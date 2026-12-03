@@ -27,7 +27,7 @@ status: 已发布
 | 系统级 | Windows 任务计划、cron | 稳定的后台脚本 |
 | CI/CD | GitHub Actions 定时工作流 | 有仓库依托的内容/数据任务 |
 
-别小看第三条：本站 [AI 厂商图谱](../ai-vendors/)系列的维护就是真实案例——一个 GitHub Actions 工作流每 3 天自动创建「信息更新提醒」Issue，零成本、有日志、永不忘事。**不是所有定时任务都需要 AI，可靠优先。**
+别小看第三条：本站 [AI 厂商图谱](../ai-general/02-vendors)系列的维护就是真实案例——一个 GitHub Actions 工作流每 3 天自动创建「信息更新提醒」Issue，零成本、有日志、永不忘事。**不是所有定时任务都需要 AI，可靠优先。**
 
 ## 积木二：技能与技能包
 
@@ -40,7 +40,7 @@ status: 已发布
 
 ## 积木三：MCP 连接一切
 
-技能解决「怎么做」，MCP 解决「连到哪」（详见本站 [MCP 详解](../mcp/01-mcp-detail)）：
+技能解决「怎么做」，MCP 解决「连到哪」（详见本站 [MCP 详解](../ai-general/04-mcp)）：
 
 - 官方/社区已有大量现成 MCP 服务：文件系统、数据库、浏览器、各类 SaaS
 - 私有系统（公司内部平台、自建服务）可以自己包一层 MCP，让任何兼容 Agent 直接调用
@@ -63,7 +63,7 @@ status: 已发布
 ```
 每 3 天 GitHub Actions 定时触发
   → 创建「AI 厂商信息更新」提醒 Issue（清单式待办）
-  → 人工/Agent 按 Issue 更新 docs/series/ai-vendors/ 下的文章
+  → 人工/Agent 按 Issue 更新 docs/series/ai-general/ 下的文章
   → git push 触发 Pages 工作流：VitePress 构建 → 部署上线
 ```
 
@@ -71,7 +71,7 @@ status: 已发布
 
 ### 示例三：本地智能体组合
 
-进阶玩法：用 [OpenClaw](../openclaw/) 或 [Hermes](../hermes/) 这类开源框架做本地 Agent 运行时，自己接模型（多家 API 可切换），用 MCP 挂私有数据源，技能全部自己掌控。成本是要维护，收益是完全自主——适合有开发能力、对数据和灵活性都有要求的玩家。
+进阶玩法：用 [OpenClaw](../tools/) 或 [Hermes](../tools/) 这类开源框架做本地 Agent 运行时，自己接模型（多家 API 可切换），用 MCP 挂私有数据源，技能全部自己掌控。成本是要维护，收益是完全自主——适合有开发能力、对数据和灵活性都有要求的玩家。
 
 ## 系列总结与展望
 

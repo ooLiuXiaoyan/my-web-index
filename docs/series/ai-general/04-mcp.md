@@ -1,5 +1,5 @@
 ---
-title: 01 · MCP 详解
+title: 04 · MCP 详解
 status: 已发布
 source: mcp-detail.html
 ---

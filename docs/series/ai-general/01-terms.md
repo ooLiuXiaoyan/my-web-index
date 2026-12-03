@@ -119,7 +119,7 @@ MCP 采用**客户端-服务器架构**，基于 JSON-RPC 2.0 协议，定义了
 
 2025–2026 年 MCP 迅速成为行业标准：Claude、ChatGPT、VS Code Copilot、Cursor 等主流 AI 产品均已原生支持，生态覆盖数百个 MCP Server 实现。
 
-`🔥 AI 基础设施标准` —— 📖 [查看 MCP 深度解读](../mcp/01-mcp-detail)
+`🔥 AI 基础设施标准` —— 📖 [查看 MCP 深度解读](./04-mcp)
 
 ---
 

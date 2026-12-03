@@ -1,5 +1,5 @@
 ---
-title: 02 · Google 产品图谱
+title: 03 · Google 产品图谱
 status: 已发布
 source: vendor-detail-google.html
 ---

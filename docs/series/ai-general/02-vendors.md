@@ -1,5 +1,5 @@
 ---
-title: 01 · AI 厂商全景
+title: 02 · AI 厂商全景
 status: 已发布
 source: ai-vendors.html
 ---
@@ -38,7 +38,7 @@ GPT 系列和 ChatGPT 的开发者，产品覆盖通用助手、编程 Agent、�
 - Gemini Omni 面向多模态理解与视频创作
 - Genie 4 用于可交互世界模拟，Antigravity 面向 Agent-first 开发
 
-→ [官方模型页](https://deepmind.google/models/) ｜ 📖 [展开讲讲：Google 产品图谱](./02-google)
+→ [官方模型页](https://deepmind.google/models/) ｜ 📖 [展开讲讲：Google 产品图谱](./03-google)
 
 ### Anthropic `美国`
 

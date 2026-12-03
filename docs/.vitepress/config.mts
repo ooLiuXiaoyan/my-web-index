@@ -3,15 +3,11 @@ import { withMermaid } from 'vitepress-plugin-mermaid'
 
 // 系列专栏注册表：新增系列时在这里补充导航与侧边栏
 const seriesNav = [
-  { text: '🤖 OpenClaw 实战', link: '/series/openclaw/' },
-  { text: '🧠 Hermes 框架', link: '/series/hermes/' },
-  { text: '🌐 AI 厂商图谱', link: '/series/ai-vendors/' },
-  { text: '💡 AI 概念词典', link: '/series/ai-concepts/' },
-  { text: '🔌 MCP 协议', link: '/series/mcp/' },
-  { text: '🏗️ 架构随笔', link: '/series/architecture/' },
-  { text: '🖥️ AI 桌面办公助手', link: '/series/desktop-ai/' },
   { text: '🧩 Agent Harness 研究', link: '/series/agent-harness/' },
   { text: '📚 AI 知识库实战', link: '/series/knowledge-base/' },
+  { text: '🖥️ AI 桌面办公助手', link: '/series/desktop-ai/' },
+  { text: '💡 AI 通识图谱', link: '/series/ai-general/' },
+  { text: '🛠️ 工具实战', link: '/series/tools/' },
 ]
 
 export default withMermaid(defineConfig({
@@ -40,66 +36,34 @@ export default withMermaid(defineConfig({
     nav: [
       { text: '首页', link: '/' },
       { text: '系列专栏', items: seriesNav },
+      { text: '🗺️ 博客地图', link: '/map' },
       { text: '更新日志', link: '/changelog' },
       { text: '关于', link: '/about' },
     ],
 
     sidebar: {
-      '/series/openclaw/': [
+      '/series/ai-general/': [
         {
-          text: '🤖 OpenClaw 实战',
+          text: '💡 AI 通识图谱',
           items: [
-            { text: '系列导览', link: '/series/openclaw/' },
-            { text: '01 · 如何使用 OpenClaw', link: '/series/openclaw/01-how-to-use' },
-            { text: '02 · 部署指南', link: '/series/openclaw/02-deploy' },
-            { text: '03 · 飞书妙搭部署', link: '/series/openclaw/03-feishu-deploy' },
+            { text: '系列导览', link: '/series/ai-general/' },
+            { text: '01 · AI 新概念速览', link: '/series/ai-general/01-terms' },
+            { text: '02 · AI 厂商全景', link: '/series/ai-general/02-vendors' },
+            { text: '03 · Google 产品图谱', link: '/series/ai-general/03-google' },
+            { text: '04 · MCP 协议详解', link: '/series/ai-general/04-mcp' },
           ],
         },
       ],
-      '/series/hermes/': [
+      '/series/tools/': [
         {
-          text: '🧠 Hermes 框架',
+          text: '🛠️ 工具实战',
           items: [
-            { text: '系列导览', link: '/series/hermes/' },
-            { text: '01 · 安装指南', link: '/series/hermes/01-install' },
-            { text: '02 · 使用指南', link: '/series/hermes/02-usage' },
-          ],
-        },
-      ],
-      '/series/ai-vendors/': [
-        {
-          text: '🌐 AI 厂商图谱',
-          items: [
-            { text: '系列导览', link: '/series/ai-vendors/' },
-            { text: '01 · 厂商全景', link: '/series/ai-vendors/01-overview' },
-            { text: '02 · Google 产品图谱', link: '/series/ai-vendors/02-google' },
-          ],
-        },
-      ],
-      '/series/ai-concepts/': [
-        {
-          text: '💡 AI 概念词典',
-          items: [
-            { text: '系列导览', link: '/series/ai-concepts/' },
-            { text: '01 · 新概念速览', link: '/series/ai-concepts/01-terms' },
-          ],
-        },
-      ],
-      '/series/mcp/': [
-        {
-          text: '🔌 MCP 协议',
-          items: [
-            { text: '系列导览', link: '/series/mcp/' },
-            { text: '01 · MCP 详解', link: '/series/mcp/01-mcp-detail' },
-          ],
-        },
-      ],
-      '/series/architecture/': [
-        {
-          text: '🏗️ 架构随笔',
-          items: [
-            { text: '系列导览', link: '/series/architecture/' },
-            { text: '01 · 智能体基础设施架构', link: '/series/architecture/01-infrastructure' },
+            { text: '系列导览', link: '/series/tools/' },
+            { text: '01 · 如何使用 OpenClaw', link: '/series/tools/01-openclaw-use' },
+            { text: '02 · OpenClaw 部署指南', link: '/series/tools/02-openclaw-deploy' },
+            { text: '03 · 飞书妙搭部署 OpenClaw', link: '/series/tools/03-openclaw-feishu' },
+            { text: '04 · Hermes 安装指南', link: '/series/tools/04-hermes-install' },
+            { text: '05 · Hermes 使用指南', link: '/series/tools/05-hermes-usage' },
           ],
         },
       ],

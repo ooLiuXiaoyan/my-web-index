@@ -32,8 +32,8 @@ status: 已发布
 | --- | --- | --- | --- | --- |
 | **DeerFlow** | LangGraph 固定核心 | 多模型 | 子代理编排最强 | 开源社区（MIT） |
 | **DSH** | 无特权核心 | 模型中立 | 插件化工作流 | 开源 + 征集插件生态（MIT） |
-| **OpenClaw** | Gateway 中枢 | 多模型 | 渠道 + 技能驱动 | 开源，技能包生态（联动 [OpenClaw 实战](../openclaw/)） |
-| **Hermes** | 跨平台框架 | 多模型 | 场景化智能体 | 开源（联动 [Hermes 框架](../hermes/)） |
+| **OpenClaw** | Gateway 中枢 | 多模型 | 渠道 + 技能驱动 | 开源，技能包生态（联动 [OpenClaw 实战](../tools/)） |
+| **Hermes** | 跨平台框架 | 多模型 | 场景化智能体 | 开源（联动 [Hermes 框架](../tools/)） |
 | **Claude Code** | 固定内置 Loop | 仅 Claude | skills/hooks/MCP/Agent SDK 扩展 | 闭源核心，体验绑定模型 |
 | **Codex** | 固定核心（CLI 开源） | 仅 OpenAI | 文档化扩展点 | 云端 + 终端，绑定模型 |
 

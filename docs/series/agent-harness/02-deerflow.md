@@ -155,11 +155,11 @@ Agent 生成的代码在隔离沙箱里跑：支持 Docker、Kubernetes、本地
 
 ### 技能系统（Markdown Skills）
 
-技能用 Markdown 文件定义，**渐进加载**——Agent 只在需要时读入对应技能的完整说明，避免一次性把所有技能塞进上下文。这个设计与 Claude 的 Skills、OpenClaw 的技能包思路一致（联动 [OpenClaw 实战](../openclaw/)）。
+技能用 Markdown 文件定义，**渐进加载**——Agent 只在需要时读入对应技能的完整说明，避免一次性把所有技能塞进上下文。这个设计与 Claude 的 Skills、OpenClaw 的技能包思路一致（联动 [OpenClaw 实战](../tools/)）。
 
 ### MCP 与生态
 
-DeerFlow 是 MCP Host，可通过 MCP 接入私域搜索、知识库、Browser Use 等能力（联动 [MCP 详解](../mcp/01-mcp-detail)）。同时提供 `DeerFlowClient`，可以作为 Python 库嵌入你自己的系统。
+DeerFlow 是 MCP Host，可通过 MCP 接入私域搜索、知识库、Browser Use 等能力（联动 [MCP 详解](../ai-general/04-mcp)）。同时提供 `DeerFlowClient`，可以作为 Python 库嵌入你自己的系统。
 
 ## 部署上手
 

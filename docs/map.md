@@ -1,5 +1,5 @@
 ---
-title: 01 · 智能体基础设施架构
+title: 智能体基础设施架构：全站知识地图
 status: 已发布
 source: infrastructure-architecture.md
 ---
@@ -20,7 +20,7 @@ source: infrastructure-architecture.md
 
 **核心问题**：算力、网络、容器环境从哪来——以及更根本的，**数据能不能出域**。
 
-**实战取舍**（详见[政务一张图选型评估](../agent-harness/06-gov-one-map-portal)）：
+**实战取舍**（详见[政务一张图选型评估](/series/agent-harness/06-gov-one-map-portal)）：
 
 - 政务外网是个物理事实：**够不到公网 API**。所以模型私有化不是「合规偏好」，是唯一解——Qwen / DeepSeek 本地部署
 - 信创适配（鲲鹏/昇腾 + 国产 OS）必须在 POC 阶段就验证 Python / Node / Docker 技术栈，别等上线前踩坑
@@ -30,7 +30,7 @@ source: infrastructure-architecture.md
 
 **核心问题**：结构化和非结构化数据怎么存，应用怎么发布运维。
 
-**实战取舍**（详见[知识库实战手记](../knowledge-base/02-my-practice)）：
+**实战取舍**（详见[知识库实战手记](/series/knowledge-base/02-my-practice)）：
 
 - PostgreSQL 走得很远：关系数据、全文检索、甚至向量（pgvector）都能扛，中小规模别急着上专用组件
 - 涉密内网私有化时，Dify 一套 Docker Compose 就能落地，比想象中轻
@@ -43,16 +43,16 @@ source: infrastructure-architecture.md
 **实战取舍**：
 
 - 政务场景答案被约束锁死：私有化 Qwen / DeepSeek，剩下的问题是推理资源规划，不是选型纠结
-- 向量库别迷信专用产品：pgvector 在我们的政策 RAG 里完全够用（见[政策法规 RAG](../knowledge-base/08-gov-policy-rag)）
+- 向量库别迷信专用产品：pgvector 在我们的政策 RAG 里完全够用（见[政策法规 RAG](/series/knowledge-base/08-gov-policy-rag)）
 - 真正的硬骨头不在模型层本身：自然语言 → 空间查询（Text2GeoSQL）、行业语义层和指标体系，才是「一张图问答」准确率的生死线
 
 ## 🟣 服务层：能力怎么组织？
 
 **核心问题**：Agent 编排框架选哪条路线，工具生态怎么接。
 
-**实战取舍**（详见 [Agent Harness 系列](../agent-harness/)）：
+**实战取舍**（详见 [Agent Harness 系列](/series/agent-harness/)）：
 
-- 长程复杂任务（多步调研、分析报告）→ Harness 路线：[DeerFlow 深度解析](../agent-harness/02-deerflow)、[DeepSeek Harness 拆解](../agent-harness/03-deepseek-harness)
+- 长程复杂任务（多步调研、分析报告）→ Harness 路线：[DeerFlow 深度解析](/series/agent-harness/02-deerflow)、[DeepSeek Harness 拆解](/series/agent-harness/03-deepseek-harness)
 - 问答 / RAG 为主 → Dify 这类应用平台更省力
 - 四条路线对比的结论：**选型关键往往不是框架，而是底座**（GIS 项目看 GIS 平台，纯问答看 RAG 平台）
 - 框架自带的聊天 UI ≠ 产品 UI：地图联动的门户前端必须自研，这笔工作量别漏算
@@ -71,7 +71,7 @@ source: infrastructure-architecture.md
 
 **核心问题**：从「做一个智能体」到「运营一个生态」。
 
-**实战取舍**（详见[智能体运营中心设计](../agent-harness/07-agent-ops-center)）：
+**实战取舍**（详见[智能体运营中心设计](/series/agent-harness/07-agent-ops-center)）：
 
 - 当需求变成「各地市自行上架、跨省申请使用」，系统要回答的问题完全变了：谁可以上架？要不要审？版本升级怎么感知？用量怎么计量？
 - 第一原则：**智能体移动，数据不动**——共享的是智能体定义（技能包/工作流/提示词），不是数据。这条红线决定运营中心的全部设计
@@ -88,17 +88,17 @@ source: infrastructure-architecture.md
 ## 继续阅读
 
 <div class="series-toc">
-<a class="toc-card" href="../agent-harness/">
+<a class="toc-card" href="/series/agent-harness/">
   <div class="toc-order">系列</div>
   <div class="toc-title">🧩 Agent Harness 研究</div>
   <div class="toc-desc">服务层的两条路线：DeerFlow / DeepSeek Harness 拆解，政务一张图选型实战，智能体运营中心设计。</div>
 </a>
-<a class="toc-card" href="../knowledge-base/">
+<a class="toc-card" href="/series/knowledge-base/">
   <div class="toc-order">系列</div>
   <div class="toc-title">📚 知识库实战</div>
   <div class="toc-desc">平台软件层与模型层的纵深：从 SaaS 验证到涉密内网私有化，政策 RAG 双通道实践。</div>
 </a>
-<a class="toc-card" href="../desktop-ai/">
+<a class="toc-card" href="/series/desktop-ai/">
   <div class="toc-order">系列</div>
   <div class="toc-title">🖥️ AI 桌面办公助手</div>
   <div class="toc-desc">应用层的产品化视角：从 Chat 到 Agent，能力边界、WorkBuddy 产品观察与安全隐私。</div>
