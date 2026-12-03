@@ -40,6 +40,11 @@
   <div class="toc-title">智能体运营中心设计</div>
   <div class="toc-desc">上架、审批、计量、审计：让智能体像应用一样流通——包格式标准、六环生命周期与成熟机制对照。</div>
 </a>
+<a class="toc-card" href="./08-openjiuwen-agentos">
+  <div class="toc-order">第 08 篇 · <span class="badge badge-done">已发布</span></div>
+  <div class="toc-title">openJiuwen AgentOS：仓库走读与部署预演</div>
+  <div class="toc-desc">华为系开源 AgentOS 实测第一步：仓群地图、Agentic Hub 五类资产、政务需求逐条映射，附实机 POC 清单。</div>
+</a>
 </div>
 
-> ✅ 本系列 01–05 篇于 2026-11-24 首发完成；06–07 篇为 2026-11-30 新增的落地实战与运营设计。第 02、03 篇涉及具体产品细节，将随版本迭代定期刷新。
+> ✅ 本系列 01–05 篇于 2026-11-24 首发完成；06–07 篇为 2026-11-30 新增的落地实战与运营设计；08 篇为 2026-12-02 新增的开源底座走读。第 02、03、08 篇涉及具体产品细节，将随版本迭代定期刷新。
