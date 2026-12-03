@@ -75,16 +75,16 @@ status: 已发布
 
   <rect x="250" y="60" width="170" height="64" rx="10" fill="#FEF7E0" stroke="#E8710A" stroke-width="1.5"/>
   <text x="335" y="87" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">② 🛡️ 上架审核</text>
-  <text x="335" y="108" text-anchor="middle" font-size="12" fill="#3c4043">安全扫描 · 权限审查</text>
+  <text x="335" y="108" text-anchor="middle" font-size="13" fill="#3c4043">安全扫描·权限审查</text>
 
   <rect x="460" y="60" width="170" height="64" rx="10" fill="#FEF7E0" stroke="#E8710A" stroke-width="1.5"/>
   <text x="545" y="87" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">③ 🏪 市场中台</text>
-  <text x="545" y="108" text-anchor="middle" font-size="12" fill="#3c4043">注册 · 版本 · 检索 · 评价</text>
+  <text x="545" y="108" text-anchor="middle" font-size="13" fill="#3c4043">注册·版本·检索·评价</text>
 
   <!-- 第二行（右向左） -->
   <rect x="460" y="200" width="170" height="64" rx="10" fill="#F3E8FD" stroke="#9333EA" stroke-width="1.5"/>
   <text x="545" y="227" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">④ 📋 申请审批</text>
-  <text x="545" y="248" text-anchor="middle" font-size="12" fill="#3c4043">数据边界校验 · 责任确认</text>
+  <text x="545" y="248" text-anchor="middle" font-size="13" fill="#3c4043">数据边界校验·责任确认</text>
 
   <rect x="250" y="200" width="170" height="64" rx="10" fill="#E6F4EA" stroke="#188038" stroke-width="1.5"/>
   <text x="335" y="227" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">⑤ 🚀 下发部署</text>
@@ -92,7 +92,7 @@ status: 已发布
 
   <rect x="40" y="200" width="170" height="64" rx="10" fill="#F1F3F4" stroke="#5F6368" stroke-width="1.2"/>
   <text x="125" y="227" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">⑥ 📊 运行管控</text>
-  <text x="125" y="248" text-anchor="middle" font-size="12" fill="#3c4043">计量 · 监控 · 熔断 · 审计</text>
+  <text x="125" y="248" text-anchor="middle" font-size="13" fill="#3c4043">计量·监控·熔断·审计</text>
 
   <!-- 回路标签 -->
   <text x="30" y="186" text-anchor="middle" font-size="12.5" fill="#3c4043" transform="rotate(-90 30 186)" style="paint-order:stroke;stroke:var(--vp-c-bg,#fff);stroke-width:4px;stroke-linejoin:round;">版本迭代</text>
@@ -118,6 +118,81 @@ status: 已发布
 
 **双闸门：这张图和 App Store 的本质区别。** 对照互联网范式：App Store 是单闸门（上架要审、下载不审，因为应用拿走的是用户自己的数据），npm 是无闸门（纯社区信誉）。本图是**双闸门**——② 管「能不能进市场」，④ 管「能不能被你用」。为什么必须有第二道闸门？因为智能体不是普通代码包，它运行时要读数据：A 省申请 B 省的智能体，本质是「B 省的方法论」要碰「A 省的数据」。② 审包的安全性，④ 审数据边界——这正是「智能体移动、数据不动」红线在流程上的投影。④ 单独标紫也是故意的：它的审批主体不是平台方，而是数据主管单位，责任链条和 ② 完全不同。
 
+把「谁在什么时候做什么」铺开，就是下面这张角色泳道图——四类主体四条泳道，两道闸门竖线把流程切成三段：
+
+<div style="max-width:720px;margin:24px auto;">
+<svg viewBox="0 0 1240 600" width="100%" role="img" aria-label="智能体运营中心角色泳道图：四类主体、六环节、双闸门" font-family="var(--vp-font-family-base)">
+  <defs>
+    <marker id="arrS" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5F6368"/>
+    </marker>
+    <marker id="arrSD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#80868b"/>
+    </marker>
+  </defs>
+
+  <!-- 泳道底色 -->
+  <rect x="10" y="40" width="1220" height="120" rx="12" fill="#F4F8FE"/>
+  <rect x="10" y="170" width="1220" height="120" rx="12" fill="#FFFBF0"/>
+  <rect x="10" y="300" width="1220" height="120" rx="12" fill="#FBF5FE"/>
+  <rect x="10" y="430" width="1220" height="120" rx="12" fill="#F3FAF5"/>
+
+  <!-- 泳道标签 -->
+  <text x="78" y="94" text-anchor="middle" font-size="18" font-weight="700" fill="#1A73E8">生产者</text>
+  <text x="78" y="116" text-anchor="middle" font-size="13.5" fill="#3c4043">地市开发者</text>
+  <text x="78" y="224" text-anchor="middle" font-size="18" font-weight="700" fill="#E8710A">平台运营方</text>
+  <text x="78" y="246" text-anchor="middle" font-size="13.5" fill="#3c4043">省厅 / 运营团队</text>
+  <text x="78" y="354" text-anchor="middle" font-size="18" font-weight="700" fill="#9333EA">数据主管方</text>
+  <text x="78" y="376" text-anchor="middle" font-size="13.5" fill="#3c4043">数据主管单位</text>
+  <text x="78" y="484" text-anchor="middle" font-size="18" font-weight="700" fill="#188038">消费省</text>
+  <text x="78" y="506" text-anchor="middle" font-size="13.5" fill="#3c4043">使用方运维</text>
+
+  <!-- 版本迭代回路（顶部虚线） -->
+  <path d="M1140,196 V24 H240 V64" fill="none" stroke="#80868b" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrSD)"/>
+  <text x="690" y="16" text-anchor="middle" font-size="15" fill="#3c4043">版本迭代回路：大版本重审 · 小版本增量审</text>
+
+  <!-- 主流转箭头 -->
+  <line x1="318" y1="120" x2="344" y2="192" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrS)"/>
+  <line x1="502" y1="230" x2="518" y2="230" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrS)"/>
+  <line x1="676" y1="254" x2="702" y2="322" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrS)"/>
+  <line x1="856" y1="384" x2="884" y2="452" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrS)"/>
+  <line x1="1036" y1="456" x2="1110" y2="268" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrS)"/>
+
+  <!-- 闸门竖线 -->
+  <line x1="330" y1="46" x2="330" y2="544" stroke="#E8710A" stroke-width="1.6" stroke-dasharray="6 5"/>
+  <line x1="690" y1="46" x2="690" y2="544" stroke="#9333EA" stroke-width="1.6" stroke-dasharray="6 5"/>
+  <text x="330" y="582" text-anchor="middle" font-size="15" font-weight="600" fill="#E8710A">🛡️ 闸门一 · 包能不能进市场</text>
+  <text x="690" y="582" text-anchor="middle" font-size="15" font-weight="600" fill="#9333EA">📋 闸门二 · 数据能不能给</text>
+
+  <!-- 环节方块 -->
+  <rect x="160" y="68" width="160" height="64" rx="10" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.5"/>
+  <text x="240" y="95" text-anchor="middle" font-size="17" font-weight="600" fill="#1a1a1a">① 开发打包</text>
+  <text x="240" y="116" text-anchor="middle" font-size="13" fill="#3c4043">技能+工具+Schema</text>
+
+  <rect x="340" y="198" width="160" height="64" rx="10" fill="#FEF7E0" stroke="#E8710A" stroke-width="1.5"/>
+  <text x="420" y="225" text-anchor="middle" font-size="17" font-weight="600" fill="#1a1a1a">② 上架审核</text>
+  <text x="420" y="246" text-anchor="middle" font-size="13" fill="#3c4043">安全扫描·权限审查</text>
+
+  <rect x="520" y="198" width="160" height="64" rx="10" fill="#FEF7E0" stroke="#E8710A" stroke-width="1.5"/>
+  <text x="600" y="225" text-anchor="middle" font-size="17" font-weight="600" fill="#1a1a1a">③ 市场中台</text>
+  <text x="600" y="246" text-anchor="middle" font-size="13" fill="#3c4043">注册·版本·检索·评价</text>
+
+  <rect x="700" y="328" width="160" height="64" rx="10" fill="#F3E8FD" stroke="#9333EA" stroke-width="1.5"/>
+  <text x="780" y="355" text-anchor="middle" font-size="17" font-weight="600" fill="#1a1a1a">④ 申请审批</text>
+  <text x="780" y="376" text-anchor="middle" font-size="13" fill="#3c4043">数据边界校验·责任确认</text>
+
+  <rect x="880" y="458" width="160" height="64" rx="10" fill="#E6F4EA" stroke="#188038" stroke-width="1.5"/>
+  <text x="960" y="485" text-anchor="middle" font-size="17" font-weight="600" fill="#1a1a1a">⑤ 下发部署</text>
+  <text x="960" y="506" text-anchor="middle" font-size="13" fill="#3c4043">本省环境·灰度发布</text>
+
+  <rect x="1060" y="198" width="160" height="64" rx="10" fill="#FEF7E0" stroke="#E8710A" stroke-width="1.5"/>
+  <text x="1140" y="225" text-anchor="middle" font-size="17" font-weight="600" fill="#1a1a1a">⑥ 运行管控</text>
+  <text x="1140" y="246" text-anchor="middle" font-size="13" fill="#3c4043">计量·监控·熔断·审计</text>
+</svg>
+</div>
+
+读法提示：方块落在哪条泳道，这件事就归谁负责——**⑥ 运行管控落在平台方泳道**，说明计量审计是平台的持续职责，数据则来自各省运行环境；两道闸门竖线之间的③是「市场内」，左侧是「供给侧」，右侧两道闸门之外才是「生产环境」。
+
 **虚线回路与 ⑥ 的特殊性。** 回路（⑥ → ①）是生态的「心率」：没有它，市场就是一锤子买卖，版本停在 1.0，生态一年内死掉。注意回路直接回到 ① 跳过了 ②——这隐含一个必须明确的规则：**大版本（工具清单 / 数据需求变化）必须重走上架审核，小版本（提示词调优）走增量审核**，否则要么升级通道堵死，要么有人用「小版本」偷渡权限变更。另外，⑥ 是图上唯一没有出箭头的环节（回路除外）——它不是流程的一步，而是覆盖智能体整个运行期的持续状态，计量、监控、熔断、审计是一直亮着的仪表。
 
 **图上看不到的三个隐藏维度**，落地时必须补齐：
@@ -125,6 +200,83 @@ status: 已发布
 1. **时间维度**：每个闸门的 SLA 决定生态体验——上架审核 3 天还是 3 周，直接决定地市上架意愿（互联网参照系：App Store 审核中位数 24-48 小时）
 2. **角色泳道**：四类主体（生产者 / 平台方 / 消费者 / 数据主管方）在各环节的交互关系，实施阶段建议补画泳道图
 3. **状态机**：一个智能体包的真实状态迁移是「草稿 → 审核中 → 已上架 → 灰度中 → 全量 → 已下线 / 已驳回」——流程图管流转，状态机管异常分支（驳回、熔断、下线），两者互补
+
+状态机展开如下——实线是主流程，虚线是必须提前设计的异常与迭代分支：
+
+<div style="max-width:720px;margin:24px auto;">
+<svg viewBox="0 0 1240 430" width="100%" role="img" aria-label="智能体包状态机：主流程与异常分支" font-family="var(--vp-font-family-base)">
+  <defs>
+    <marker id="arrM" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5F6368"/>
+    </marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#E8710A"/>
+    </marker>
+    <marker id="arrG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#80868b"/>
+    </marker>
+  </defs>
+
+  <!-- 版本迭代（顶部虚线回路） -->
+  <path d="M940,126 V52 H340 V124" fill="none" stroke="#80868b" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrG)"/>
+  <text x="640" y="40" text-anchor="middle" font-size="14" fill="#3c4043">版本迭代：大版本重走审核 · 小版本增量审核</text>
+
+  <!-- 主流程箭头与标签（标签在方框上方留白区） -->
+  <line x1="217" y1="158" x2="261" y2="158" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrM)"/>
+  <line x1="417" y1="158" x2="461" y2="158" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrM)"/>
+  <line x1="617" y1="158" x2="661" y2="158" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrM)"/>
+  <line x1="817" y1="158" x2="861" y2="158" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrM)"/>
+  <line x1="1017" y1="158" x2="1061" y2="158" stroke="#5F6368" stroke-width="1.8" marker-end="url(#arrM)"/>
+  <text x="239" y="118" text-anchor="middle" font-size="13" fill="#3c4043">提交审核</text>
+  <text x="439" y="118" text-anchor="middle" font-size="13" fill="#3c4043">审核通过</text>
+  <text x="639" y="118" text-anchor="middle" font-size="13" fill="#3c4043">获批·灰度</text>
+  <text x="839" y="118" text-anchor="middle" font-size="13" fill="#3c4043">验收·全量</text>
+  <text x="1039" y="118" text-anchor="middle" font-size="13" fill="#3c4043">下架/强审</text>
+
+  <!-- 状态方块 -->
+  <rect x="65" y="130" width="150" height="56" rx="10" fill="#F1F3F4" stroke="#5F6368" stroke-width="1.3"/>
+  <text x="140" y="154" text-anchor="middle" font-size="17" font-weight="600" fill="#1a1a1a">草稿</text>
+  <text x="140" y="173" text-anchor="middle" font-size="12.5" fill="#3c4043">本地开发打包</text>
+
+  <rect x="265" y="130" width="150" height="56" rx="10" fill="#FEF7E0" stroke="#E8710A" stroke-width="1.5"/>
+  <text x="340" y="154" text-anchor="middle" font-size="17" font-weight="600" fill="#1a1a1a">审核中</text>
+  <text x="340" y="173" text-anchor="middle" font-size="12.5" fill="#3c4043">安全扫描+人工复核</text>
+
+  <rect x="465" y="130" width="150" height="56" rx="10" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.5"/>
+  <text x="540" y="154" text-anchor="middle" font-size="17" font-weight="600" fill="#1a1a1a">已上架</text>
+  <text x="540" y="173" text-anchor="middle" font-size="12.5" fill="#3c4043">市场可见·可申请</text>
+
+  <rect x="665" y="130" width="150" height="56" rx="10" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.5"/>
+  <text x="740" y="154" text-anchor="middle" font-size="17" font-weight="600" fill="#1a1a1a">灰度中</text>
+  <text x="740" y="173" text-anchor="middle" font-size="12.5" fill="#3c4043">小范围试用验证</text>
+
+  <rect x="865" y="130" width="150" height="56" rx="10" fill="#E6F4EA" stroke="#188038" stroke-width="1.5"/>
+  <text x="940" y="154" text-anchor="middle" font-size="17" font-weight="600" fill="#1a1a1a">全量运行</text>
+  <text x="940" y="173" text-anchor="middle" font-size="12.5" fill="#3c4043">正式服务·计量审计</text>
+
+  <rect x="1065" y="130" width="150" height="56" rx="10" fill="#F1F3F4" stroke="#5F6368" stroke-width="1.3"/>
+  <text x="1140" y="154" text-anchor="middle" font-size="17" font-weight="600" fill="#1a1a1a">已下线</text>
+  <text x="1140" y="173" text-anchor="middle" font-size="12.5" fill="#3c4043">停止服务·留档</text>
+
+  <!-- 异常分支（橙色虚线，标签在线条下方留白区） -->
+  <path d="M340,188 V248 H142 V192" fill="none" stroke="#E8710A" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrO)"/>
+  <text x="241" y="272" text-anchor="middle" font-size="13.5" fill="#E8710A">审核驳回·回炉修改</text>
+
+  <path d="M740,188 V298 H542 V192" fill="none" stroke="#E8710A" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrO)"/>
+  <text x="641" y="322" text-anchor="middle" font-size="13.5" fill="#E8710A">灰度异常·回退上架</text>
+
+  <path d="M940,188 V348 H742 V192" fill="none" stroke="#E8710A" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrO)"/>
+  <text x="841" y="372" text-anchor="middle" font-size="13.5" fill="#E8710A">运行熔断·降级灰度</text>
+
+  <!-- 图例 -->
+  <line x1="70" y1="404" x2="110" y2="404" stroke="#5F6368" stroke-width="1.8"/>
+  <text x="118" y="408" font-size="13" fill="#3c4043">主流程</text>
+  <line x1="190" y1="404" x2="230" y2="404" stroke="#E8710A" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="238" y="408" font-size="13" fill="#3c4043">异常回退</text>
+  <line x1="330" y1="404" x2="370" y2="404" stroke="#80868b" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text x="378" y="408" font-size="13" fill="#3c4043">版本迭代</text>
+</svg>
+</div>
 
 一句话总结这张图：**蛇形拓扑分供给与消费、双色闸门卡安全与数据、虚线回路保生态活性**。② 是应用商店就有的，④ 才是这套设计真正的灵魂。
 

@@ -1,21 +1,27 @@
 <script setup lang="ts">
 import DefaultTheme from 'vitepress/theme'
 import { useRoute } from 'vitepress'
-import { onMounted, watch } from 'vue'
+import { nextTick, onMounted, watch } from 'vue'
 import { refreshVisitorCounts } from './visitor'
+import BookmarkPanel from './BookmarkPanel.vue'
+import { bmInit, highlightPage } from './bookmarks'
 
 const { Layout } = DefaultTheme
 const route = useRoute()
 
 onMounted(() => {
   refreshVisitorCounts()
+  bmInit()
+  nextTick(() => highlightPage(route.path))
 })
 
-// SPA 路由切换时刷新计数（每页 PV）
+// SPA 路由切换时刷新计数（每页 PV）并重绘书签高亮
 watch(
   () => route.path,
-  () => {
+  async (p) => {
     refreshVisitorCounts()
+    await nextTick()
+    setTimeout(() => highlightPage(p), 50)
   },
 )
 </script>
@@ -36,4 +42,7 @@ watch(
       </footer>
     </template>
   </Layout>
+
+  <!-- 书签标注系统：悬浮球 + 抽屉面板 + 选文标注 -->
+  <BookmarkPanel />
 </template>
