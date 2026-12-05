@@ -36,7 +36,7 @@ features:
     linkText: 进入系列
   - icon: 🛠️
     title: 工具实战
-    details: OpenClaw 与 Hermes 上手实录：从安装部署到真实业务落地，只记录能复现的操作路径。
+    details: 开源 Harness 上手实录：OpenClaw 与 Hermes，从安装部署到真实业务落地，只记录能复现的操作路径。
     link: /series/tools/
     linkText: 进入系列
   - icon: 🗺️

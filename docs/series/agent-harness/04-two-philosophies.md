@@ -7,7 +7,7 @@ status: 已发布
 
 <span class="badge badge-done">已发布</span>
 
-前两篇分别拆解了 DeerFlow 2.0 和 DeepSeek Harness。这篇把它们放到同一张桌子上正面对比，再把视野拉宽——拉入 OpenClaw、Hermes、Claude Code、Codex，画一张 Harness 全景坐标系。
+前两篇分别拆解了 DeerFlow 2.0 和 DeepSeek Harness。这篇把它们放到同一张桌子上正面对比，再把视野拉宽——按完整度分三个梯队，把 OpenClaw、Hermes、Claude Code、Codex、LangGraph、CrewAI、Dify 等主流选手全部画进一张 2026 Harness 全景地图。
 
 ## 正面对比：DeerFlow × DeepSeek Harness
 
@@ -24,20 +24,34 @@ status: 已发布
 
 一句话总结分歧：**DeerFlow 赌「大多数人要的是开箱即用」，DSH 赌「总有一群人要拆开发动机」**。两个赌注都成立——它们服务的是同一枚硬币的两面。
 
-## 拉通坐标系：六款 Harness 全景
+## 拉通坐标系：2026 Harness 全景地图
 
-以「核心是否可替换」和「模型开放性」为轴：
+先按「完整度」分梯队——完整度指第 01 篇的五大组成件（模型适配 / 工具技能 / 会话状态 / 沙箱权限 / 编排循环）自带几层。梯队之间没有高下，只有「开箱即用」与「自由组装」的取向差异：
 
-| Harness | 核心架构 | 模型开放性 | 编排能力 | 生态策略 |
-| --- | --- | --- | --- | --- |
-| **DeerFlow** | LangGraph 固定核心 | 多模型 | 子代理编排最强 | 开源社区（MIT） |
-| **DSH** | 无特权核心 | 模型中立 | 插件化工作流 | 开源 + 征集插件生态（MIT） |
-| **OpenClaw** | Gateway 中枢 | 多模型 | 渠道 + 技能驱动 | 开源，技能包生态（联动 [OpenClaw 实战](../tools/)） |
-| **Hermes** | 跨平台框架 | 多模型 | 场景化智能体 | 开源（联动 [Hermes 框架](../tools/)） |
-| **Claude Code** | 固定内置 Loop | 仅 Claude | skills/hooks/MCP/Agent SDK 扩展 | 闭源核心，体验绑定模型 |
-| **Codex** | 固定核心（CLI 开源） | 仅 OpenAI | 文档化扩展点 | 云端 + 终端，绑定模型 |
+**第一梯队 · 完整产品级 Harness**（五层基本全包，开箱即用）
 
-可以看到清晰的阵营划分：
+| Harness | 核心架构 | 模型开放性 | 擅长方向 | 生态策略 | 本站覆盖 |
+| --- | --- | --- | --- | --- | --- |
+| **DeerFlow** | LangGraph 固定核心 | 多模型 | 长程任务编排、子代理并行 | 开源社区（MIT） | [第 02 篇](./02-deerflow)深拆 |
+| **DSH** | 无特权核心 | 模型中立 | 极致可定制、可审计 | 开源 + 征集插件生态（MIT） | [第 03 篇](./03-deepseek-harness)深拆 |
+| **OpenClaw** | Gateway 中枢 | 多模型 | IM 渠道接入 + 技能包生态 | 开源，技能包生态 | [工具实战](../tools/)3 篇 |
+| **Claude Code** | 固定内置 Loop | 仅 Claude | 编程 Agent 体验天花板 | 闭源核心，体验绑定模型 | — |
+| **Codex / Codex Harness** | 固定核心（CLI 开源） | 仅 OpenAI | 沙箱化编程任务 | 云端 + 终端，绑定模型 | — |
+
+**第二梯队 · 构造器与编排 SDK**（给零件或发动机，整车自己装）
+
+| 框架 | 定位 | 与第一梯队的差距 | 本站覆盖 |
+| --- | --- | --- | --- |
+| **Hermes** | 跨平台 Harness 构造器 | 组件齐全，但要自己装配成运行时；沙箱与渠道需自建 | [工具实战](../tools/)2 篇 |
+| **LangGraph** | 图式编排 SDK | 只有「发动机」：无沙箱 / UI / 记忆成品——DeerFlow 的底座就是它 | — |
+| **CrewAI / AutoGen** | 多智能体协作框架 | 角色化编排开箱即用，状态持久化 / 沙箱 / 记忆薄弱 | — |
+| **OpenHands / Aider / Cline** | 编程垂类 Harness | 编程场景内完整，通用任务能力弱 | — |
+
+**第三梯队 · 平台类**（Harness 能力埋在低代码平台里）
+
+Dify、Coze、openJiuwen——运行时、工具、状态管理都在，但你面对的不是 Harness 本身，而是「应用编排界面」。分别见[知识库系列第 04 篇](../knowledge-base/04-dify)与[本系列第 08 篇](./08-openjiuwen-agentos)。
+
+回到「核心是否可替换」和「模型开放性」两根轴，可以看到清晰的阵营划分：
 
 - **开放派**（DeerFlow / DSH / OpenClaw / Hermes）：模型可换、核心可动、生态共建
 - **绑定派**（Claude Code / Codex）：模型即产品，Harness 是模型的延伸——体验极致，但你在哪个 Harness 里就用谁家的模型

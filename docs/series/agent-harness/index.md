@@ -1,8 +1,8 @@
 # 🧩 Agent Harness 研究
 
-「Agent = Model + Harness」——当模型能力逐渐趋同，竞争焦点转向模型外面那层运行时。本系列以字节 DeerFlow 2.0 和 DeepSeek Harness 为切入点，研究智能体运行时的两条设计路线：编排优先 vs 插件优先。
+「Agent = Model + Harness」——当模型能力逐渐趋同，竞争焦点转向模型外面那层运行时。本系列分两段弧线：**理论篇（01–05）**以字节 DeerFlow 2.0 和 DeepSeek Harness 为切入点，研究智能体运行时的两条设计路线；**实战篇（06–08）**把理论押进一个真实政务项目，从选型评估、运营中心设计到开源底座走读，完成从论文到工地的闭环。
 
-## 📚 系列大纲
+## 📚 理论篇（01–05）：把 Harness 研究透
 
 <div class="series-toc">
 <a class="toc-card" href="./01-what-is-harness">
@@ -23,13 +23,20 @@
 <a class="toc-card" href="./04-two-philosophies">
   <div class="toc-order">第 04 篇 · <span class="badge badge-done">已发布</span></div>
   <div class="toc-title">两条路线之争</div>
-  <div class="toc-desc">DeerFlow × DeepSeek Harness 正面对比，拉入 OpenClaw、Hermes、Claude Code、Codex 画 Harness 全景坐标系。</div>
+  <div class="toc-desc">DeerFlow × DeepSeek Harness 正面对比，再按完整度三梯队画 2026 Harness 全景地图（含 LangGraph、CrewAI、Dify 等定位与本站覆盖索引）。</div>
 </a>
 <a class="toc-card" href="./05-design-tradeoffs">
   <div class="toc-order">第 05 篇 · <span class="badge badge-done">已发布</span></div>
   <div class="toc-title">Harness 设计的关键取舍</div>
   <div class="toc-desc">状态管理、沙箱与审批、固定核心 vs 无特权核心——藏在架构背后的工程哲学。</div>
 </a>
+</div>
+
+## 🚀 实战篇（06–08）：把理论押进真实政务项目
+
+以一个真实需求（政务外网下的「自然资源一张图」智能门户）为靶子：06 做选型评估并建立「引擎 / 底座 / 市场」三层坐标系，07 把选型结论中「注定自研」的运营中心展开成完整设计，08 用 openJiuwen 仓群走读检验前两篇的判断。
+
+<div class="series-toc">
 <a class="toc-card" href="./06-gov-one-map-portal">
   <div class="toc-order">第 06 篇 · <span class="badge badge-done">已发布</span></div>
   <div class="toc-title">落地实战：政务一张图智能门户选型评估</div>
@@ -47,4 +54,4 @@
 </a>
 </div>
 
-> ✅ 本系列 01–05 篇于 2026-11-24 首发完成；06–07 篇为 2026-11-30 新增的落地实战与运营设计；08 篇为 2026-12-02 新增的开源底座走读。第 02、03、08 篇涉及具体产品细节，将随版本迭代定期刷新。
+> ✅ 理论篇（01–05）与实战篇（06–08）均已发布，2026-12-04 完成全系列结构梳理（两段弧线 + 篇间衔接对齐）。第 02、03、08 篇涉及具体产品细节，将随版本迭代定期刷新；08 篇待 openEuler 实机 POC 后补充实测数据。

@@ -1,6 +1,6 @@
 # 🛠️ 工具实战
 
-开源智能体框架的上手实录：OpenClaw 与 Hermes，从安装部署到真实业务落地。不讲故事，只记录能复现的操作路径和踩过的坑。
+开源 Harness 的上手实录：OpenClaw 与 Hermes，从安装部署到真实业务落地。按「Agent = Model + Harness」的定义（见 [Agent Harness 系列第 01 篇](../agent-harness/01-what-is-harness)），OpenClaw 是完整的 Harness（Gateway 中枢 + 渠道 + 技能生态），Hermes 是 Harness 构造器（跨平台组件装配）——只是它们成名时这个词还没流行。不讲故事，只记录能复现的操作路径和踩过的坑。
 
 ## 📚 系列大纲
 
