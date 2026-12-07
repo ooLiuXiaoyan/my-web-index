@@ -53,15 +53,15 @@ DeepSeek 的表述最干脆：
 
   <!-- 连接线（先画线，后画块） -->
   <g stroke="#9AA0A6" stroke-width="1.8">
-    <line x1="300" y1="182" x2="392" y2="226"/>
-    <line x1="660" y1="182" x2="568" y2="226"/>
-    <line x1="280" y1="260" x2="380" y2="252"/>
-    <line x1="680" y1="260" x2="580" y2="252"/>
+    <line x1="300" y1="182" x2="372" y2="226"/>
+    <line x1="660" y1="182" x2="588" y2="226"/>
+    <line x1="280" y1="260" x2="360" y2="252"/>
+    <line x1="680" y1="260" x2="600" y2="252"/>
     <line x1="480" y1="300" x2="480" y2="332"/>
   </g>
 
   <!-- 中心：模型 -->
-  <rect x="380" y="196" width="200" height="104" rx="16" fill="#202124" stroke="#9AA0A6" stroke-width="1.5"/>
+  <rect x="360" y="196" width="240" height="104" rx="16" fill="#202124" stroke="#9AA0A6" stroke-width="1.5"/>
   <text x="421" y="256" text-anchor="middle" font-size="36">🐎</text>
   <text x="462" y="232" font-size="17" font-weight="700" fill="#ffffff">模型 Model</text>
   <text x="462" y="254" font-size="11.5" fill="#E8EAED">理解 · 推理 · 生成</text>
@@ -121,7 +121,7 @@ DeepSeek 的表述最干脆：
 - **编排优先（DeerFlow 2.0）**：基于 LangGraph 的显式工作流，子代理编排、记忆、沙箱都是框架内置的一等公民——「给你一台装好系统的电脑」
 - **插件优先（DeepSeek Harness）**：基于 Cordis 的「一切皆插件」，连 Agent Loop 本身都可替换，没有特权核心——「给你一套乐高和图纸」
 
-**为什么主角只有这两家？** 2026 年的成熟 Harness 远不止两个，按完整度可分三梯队：完整产品级运行时（DeerFlow、DSH、Claude Code、Codex Harness、OpenClaw）、构造器与编排 SDK（Hermes、LangGraph、CrewAI、AutoGen）、平台类（Dify、Coze、openJiuwen）。本系列只深拆前两家，是三个标准卡出来的：① 它们站在架构哲学的**两个极端**——学透两极，中间的选手全是插值；② **开源且可私有化部署**——Claude Code / Codex 绑自家模型生态，先出局；③ 2026 年新发的**完整产品级**运行时，而非要自己组装的 SDK。其余各家不会缺席：第 04 篇会把它们全部画进全景坐标系，OpenClaw / Hermes 在[工具实战](../tools/)、Dify 在[知识库系列](../knowledge-base/)、openJiuwen 在第 08 篇各有专场。
+**为什么主角只有这两家？** 2026 年的成熟 Harness 远不止两个，按完整度可分三梯队：完整产品级运行时（DeerFlow、DSH、Claude Code、Codex Harness、OpenClaw）、构造器与编排 SDK（Hermes、LangGraph、CrewAI、AutoGen）、平台类（Dify、Coze、openJiuwen）。本系列只深拆前两家，是三个标准卡出来的：① 它们站在架构哲学的**两个极端**——学透两极，中间的选手全是插值；② **开源且可私有化部署**——Claude Code / Codex 绑自家模型生态，先出局；③ 2026 年新发的**完整产品级**运行时，而非要自己组装的 SDK。其余各家不会缺席：第 04 篇会把它们全部画进全景坐标系，OpenClaw / Hermes 在[工具实战](../tools/)、Dify 在[番外篇](./05b-dify-platform-harness)与[知识库系列](../knowledge-base/)、openJiuwen 在第 08 篇各有专场。
 
 哪种更好？没有标准答案，但有清晰的取舍逻辑——这正是第 04、05 篇要掰开揉碎的东西。
 

@@ -30,6 +30,11 @@
   <div class="toc-title">Harness 设计的关键取舍</div>
   <div class="toc-desc">状态管理、沙箱与审批、固定核心 vs 无特权核心——藏在架构背后的工程哲学。</div>
 </a>
+<a class="toc-card" href="./05b-dify-platform-harness">
+  <div class="toc-order">番外篇 · <span class="badge badge-done">已发布</span></div>
+  <div class="toc-title">Dify：平台类 Harness 的五层透视</div>
+  <div class="toc-desc">理论篇第三极补完：用五层透镜拆 Dify——Harness 全界面化之后长什么样，和 DeerFlow / DSH 的三极对照。</div>
+</a>
 </div>
 
 ## 🚀 实战篇（06–08）：把理论押进真实政务项目

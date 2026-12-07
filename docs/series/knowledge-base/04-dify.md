@@ -17,7 +17,7 @@ Dify 是这个系列里唯一的开源选手，也是「知识库作为工程问
 
 它的定位演变也印证了这一点：LLMOps 平台（调 prompt）→ LLM 应用开发平台（做应用）→ Agentic Workflow Builder（做智能体）。放到本博客的三层模型里，Dify 属于**底座层的「应用开发平台」**——给 builder 用的工作台；它不是 DeerFlow 那样的长任务执行引擎，也不是带流通机制的智能体市场（见 [Harness 第 06 篇](../agent-harness/06-gov-one-map-portal) 的分层分析）。
 
-本篇从知识库视角切入，是因为这个系列的主线是「企业知识怎么用起来」，而 RAG 恰好是 Dify 最成熟的一块。但评估 Dify 时请记住：**你得到的是一座 LLM 应用工厂，知识库管理只是其中一条产线。**
+本篇从知识库视角切入，是因为这个系列的主线是「企业知识怎么用起来」，而 RAG 恰好是 Dify 最成熟的一块。但评估 Dify 时请记住：**你得到的是一座 LLM 应用工厂，知识库管理只是其中一条产线。** 想从 Harness 视角看它的五层架构透视，见 [Agent Harness 系列番外篇](../agent-harness/05b-dify-platform-harness)。
 
 ## 产品定位：先想清楚一个词
 

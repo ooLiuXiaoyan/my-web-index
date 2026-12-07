@@ -49,7 +49,7 @@ status: 已发布
 
 **第三梯队 · 平台类**（Harness 能力埋在低代码平台里）
 
-Dify、Coze、openJiuwen——运行时、工具、状态管理都在，但你面对的不是 Harness 本身，而是「应用编排界面」。分别见[知识库系列第 04 篇](../knowledge-base/04-dify)与[本系列第 08 篇](./08-openjiuwen-agentos)。
+Dify、Coze、openJiuwen——运行时、工具、状态管理都在，但你面对的不是 Harness 本身，而是「应用编排界面」。Dify 已单设[番外篇「平台类 Harness 的五层透视」](./05b-dify-platform-harness)，另见[知识库系列第 04 篇](../knowledge-base/04-dify)与[本系列第 08 篇](./08-openjiuwen-agentos)。
 
 回到「核心是否可替换」和「模型开放性」两根轴，可以看到清晰的阵营划分：
 
@@ -57,6 +57,68 @@ Dify、Coze、openJiuwen——运行时、工具、状态管理都在，但你�
 - **绑定派**（Claude Code / Codex）：模型即产品，Harness 是模型的延伸——体验极致，但你在哪个 Harness 里就用谁家的模型
 
 有意思的是 WorkBuddy 式的「兼容打法」：直接兼容 OpenClaw 技能包（见 [WorkBuddy 深度体验](../desktop-ai/05-workbuddy)）——商业产品开始承认开源 Harness 生态的资产价值。
+
+## 两套分类如何拼合：横向分档 × 纵向分层
+
+读到这里常有一个疑问：本篇说 Dify 是「平台类」，[第 06 篇](./06-gov-one-map-portal) 又说它在「底座层」——矛盾吗？不矛盾，这是两个正交的维度：**梯队是按产品形态横向分档**（Harness 五层自带几层），**三层模型是按职责栈纵向分层**（一个平台从下到上的分工）。拼合起来，每个选手的位置是唯一的：
+
+<div style="max-width:720px;margin:24px auto;">
+<svg viewBox="0 0 960 520" width="100%" role="img" aria-label="三梯队与三层模型的拼合矩阵" font-family="var(--vp-font-family-base)">
+  <!-- 轴标注 -->
+  <text x="158" y="16" font-size="12" style="fill:var(--vp-c-text-2,#5F6368);">横向：产品形态分档 →</text>
+  <text x="14" y="266" font-size="12" style="fill:var(--vp-c-text-2,#5F6368);" transform="rotate(-90 14 266)" text-anchor="middle">纵向：职责栈分层（第 06 篇）</text>
+
+  <!-- 列头 -->
+  <rect x="158" y="28" width="250" height="38" rx="10" fill="#F1F3F4" stroke="#5F6368" stroke-width="1.3"/>
+  <text x="283" y="52" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1a1a1a">① 完整产品级 Harness</text>
+  <rect x="420" y="28" width="240" height="38" rx="10" fill="#F1F3F4" stroke="#5F6368" stroke-width="1.3"/>
+  <text x="540" y="52" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1a1a1a">② 构造器 / 编排 SDK</text>
+  <rect x="672" y="28" width="264" height="38" rx="10" fill="#F1F3F4" stroke="#5F6368" stroke-width="1.3"/>
+  <text x="804" y="52" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1a1a1a">③ 平台类</text>
+
+  <!-- 市场层 -->
+  <rect x="158" y="76" width="778" height="110" rx="12" fill="#FEF7E0" stroke="#E8710A" stroke-width="1.2"/>
+  <rect x="24" y="76" width="120" height="110" rx="12" fill="#FEF7E0" stroke="#E8710A" stroke-width="1.5"/>
+  <text x="84" y="124" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">🏪 市场层</text>
+  <text x="84" y="146" text-anchor="middle" font-size="11.5" fill="#3c4043">流通 · 计量</text>
+  <text x="409" y="136" text-anchor="middle" font-size="13.5" font-weight="600" fill="#8a4b00">可私有化世界 · 基本空缺 → 注定自研</text>
+  <rect x="686" y="92" width="236" height="36" rx="9" fill="#ffffff" stroke="#E8710A" stroke-width="1.3"/>
+  <text x="804" y="115" text-anchor="middle" font-size="13" fill="#1a1a1a">扣子商店 · AgentExchange</text>
+  <text x="804" y="152" text-anchor="middle" font-size="11.5" fill="#5F6368">仅公有云 SaaS 参照系</text>
+
+  <!-- 底座层 -->
+  <rect x="158" y="196" width="778" height="110" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
+  <rect x="24" y="196" width="120" height="110" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.5"/>
+  <text x="84" y="244" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">🏗️ 底座层</text>
+  <text x="84" y="266" text-anchor="middle" font-size="11.5" fill="#3c4043">多租户 · 权限</text>
+  <text x="283" y="258" text-anchor="middle" font-size="16" fill="#9AA0A6">—</text>
+  <text x="540" y="258" text-anchor="middle" font-size="16" fill="#9AA0A6">—</text>
+  <rect x="686" y="212" width="236" height="36" rx="9" fill="#ffffff" stroke="#1A73E8" stroke-width="1.3"/>
+  <text x="804" y="235" text-anchor="middle" font-size="13" fill="#1a1a1a">Dify · openJiuwen · ClawPro</text>
+  <text x="804" y="272" text-anchor="middle" font-size="11.5" fill="#5F6368">多租户 · 权限 · 资产库</text>
+
+  <!-- 引擎层 -->
+  <rect x="158" y="316" width="778" height="140" rx="12" fill="#F3E8FD" stroke="#9333EA" stroke-width="1.2"/>
+  <rect x="24" y="316" width="120" height="140" rx="12" fill="#F3E8FD" stroke="#9333EA" stroke-width="1.5"/>
+  <text x="84" y="378" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">⚙️ 引擎层</text>
+  <text x="84" y="400" text-anchor="middle" font-size="11.5" fill="#3c4043">任务执行</text>
+  <rect x="172" y="332" width="222" height="36" rx="9" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
+  <text x="283" y="355" text-anchor="middle" font-size="13" fill="#1a1a1a">DeerFlow · DeepSeek Harness</text>
+  <rect x="172" y="376" width="222" height="36" rx="9" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
+  <text x="283" y="399" text-anchor="middle" font-size="13" fill="#1a1a1a">Claude Code · Codex</text>
+  <rect x="434" y="332" width="212" height="36" rx="9" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
+  <text x="540" y="355" text-anchor="middle" font-size="13" fill="#1a1a1a">LangGraph · CrewAI</text>
+  <rect x="434" y="376" width="212" height="36" rx="9" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
+  <text x="540" y="399" text-anchor="middle" font-size="13" fill="#1a1a1a">Hermes · AutoGen</text>
+  <text x="540" y="436" text-anchor="middle" font-size="11.5" fill="#5F6368">引擎的零件供应商</text>
+  <text x="804" y="392" text-anchor="middle" font-size="16" fill="#9AA0A6">—</text>
+
+  <!-- 底部结论 -->
+  <text x="480" y="500" text-anchor="middle" font-size="13.5" font-weight="600" style="fill:var(--vp-c-text-1,#1a1a1a);">横向分档 × 纵向分层，拼起来才看得见：市场层空缺 →「注定自研」的推论来源</text>
+</svg>
+</div>
+
+**读图要点**：完整产品级选手全部落在引擎层；构造器与 SDK 是引擎层的零件供应商；平台类站在底座层（Dify 因此既叫「平台类」又叫「底座层」，各答一个问题）；市场层只剩公有云 SaaS 参照系。这张矩阵也是第 06 篇政务选型的地图。
 
 ## 选型决策树
 
