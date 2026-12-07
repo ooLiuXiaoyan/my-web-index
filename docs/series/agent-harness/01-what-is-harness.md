@@ -36,6 +36,70 @@ DeepSeek 的表述最干脆：
 | 沙箱与权限 | 控制执行边界，隔离风险 | Docker 沙箱、审批节点、权限分级 |
 | 编排与循环 | 驱动「感知-规划-执行-校验」循环 | Agent Loop、子代理编排 |
 
+一张图看清五层与模型的关系（中英文对照）：
+
+<div style="max-width:720px;margin:24px auto;">
+<svg viewBox="0 0 960 520" width="100%" role="img" aria-label="Harness 五层组成件结构图（中英文对照）" font-family="var(--vp-font-family-base)">
+  <defs>
+    <marker id="arrH" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9AA0A6"/>
+    </marker>
+  </defs>
+
+  <!-- Harness 容器（虚线框出的整体就是马具） -->
+  <rect x="24" y="56" width="912" height="400" rx="16" fill="none" stroke="#9AA0A6" stroke-width="1.4" stroke-dasharray="8 6"/>
+  <rect x="48" y="36" width="230" height="40" rx="20" fill="#F1F3F4" stroke="#5F6368" stroke-width="1.3"/>
+  <text x="163" y="62" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">🧩 Harness · 马具</text>
+
+  <!-- 连接线（先画线，后画块） -->
+  <g stroke="#9AA0A6" stroke-width="1.8">
+    <line x1="300" y1="182" x2="392" y2="226"/>
+    <line x1="660" y1="182" x2="568" y2="226"/>
+    <line x1="280" y1="260" x2="380" y2="252"/>
+    <line x1="680" y1="260" x2="580" y2="252"/>
+    <line x1="480" y1="300" x2="480" y2="332"/>
+  </g>
+
+  <!-- 中心：模型 -->
+  <rect x="380" y="196" width="200" height="104" rx="16" fill="#202124" stroke="#9AA0A6" stroke-width="1.5"/>
+  <text x="421" y="256" text-anchor="middle" font-size="36">🐎</text>
+  <text x="462" y="232" font-size="17" font-weight="700" fill="#ffffff">模型 Model</text>
+  <text x="462" y="254" font-size="11.5" fill="#E8EAED">理解 · 推理 · 生成</text>
+  <text x="462" y="274" font-size="11" fill="#BDC1C6">那匹马：决定能想出什么</text>
+
+  <!-- 五层 -->
+  <rect x="80" y="96" width="220" height="88" rx="12" fill="#F1F3F4" stroke="#3C4043" stroke-width="1.5"/>
+  <text x="190" y="126" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">🔄 编排与循环</text>
+  <text x="190" y="148" text-anchor="middle" font-size="11.5" fill="#5F6368">Orchestration &amp; Agent Loop</text>
+  <text x="190" y="168" text-anchor="middle" font-size="12" fill="#3c4043">感知 · 规划 · 执行 · 校验</text>
+
+  <rect x="660" y="96" width="220" height="88" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.5"/>
+  <text x="770" y="126" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">🎗️ 模型适配</text>
+  <text x="770" y="148" text-anchor="middle" font-size="11.5" fill="#5F6368">Model Adapter</text>
+  <text x="770" y="168" text-anchor="middle" font-size="12" fill="#3c4043">统一接口 · 多模型路由</text>
+
+  <rect x="60" y="216" width="220" height="88" rx="12" fill="#E6F4EA" stroke="#188038" stroke-width="1.5"/>
+  <text x="170" y="246" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">🛠️ 工具与技能</text>
+  <text x="170" y="268" text-anchor="middle" font-size="11.5" fill="#5F6368">Tools &amp; Skills</text>
+  <text x="170" y="288" text-anchor="middle" font-size="12" fill="#3c4043">文件 · 命令 · MCP</text>
+
+  <rect x="680" y="216" width="220" height="88" rx="12" fill="#F3E8FD" stroke="#9333EA" stroke-width="1.5"/>
+  <text x="790" y="246" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">🎒 会话与状态</text>
+  <text x="790" y="268" text-anchor="middle" font-size="11.5" fill="#5F6368">Session &amp; State</text>
+  <text x="790" y="288" text-anchor="middle" font-size="12" fill="#3c4043">上下文 · 记忆 · 进度</text>
+
+  <rect x="370" y="336" width="220" height="88" rx="12" fill="#FEF7E0" stroke="#E8710A" stroke-width="1.5"/>
+  <text x="480" y="366" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">🚧 沙箱与权限</text>
+  <text x="480" y="388" text-anchor="middle" font-size="11.5" fill="#5F6368">Sandbox &amp; Permissions</text>
+  <text x="480" y="408" text-anchor="middle" font-size="12" fill="#3c4043">执行边界 · 风险隔离</text>
+
+  <!-- 点题（颜色跟随主题，深浅模式均可读） -->
+  <text x="480" y="496" text-anchor="middle" font-size="15" font-weight="700" style="fill:var(--vp-c-text-1);">Agent = Model（马）+ Harness（马具）—— 模型决定能想出什么，Harness 决定能做成什么</text>
+</svg>
+</div>
+
+**读图要点**：模型居中，五层组成件环绕四周——虚线框出的整体就是 Harness（马具）。五层各配中英文名称：编排与循环（Orchestration & Agent Loop）、模型适配（Model Adapter）、工具与技能（Tools & Skills）、会话与状态（Session & State）、沙箱与权限（Sandbox & Permissions）。
+
 换个角度看本站的已有内容：[OpenClaw 实战](../tools/) 里的 Gateway、渠道、Agent 运行时，[Hermes 框架](../tools/) 的组件体系，其实都是 Harness——只是 2026 年之前，大家还没有统一用这个词。
 
 ## 为什么 2026 年所有人都在抢 Harness

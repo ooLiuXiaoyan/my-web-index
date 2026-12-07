@@ -1,5 +1,9 @@
 # 📋 更新日志
 
+## v3.6.3 · 2026-12-07
+
+🐎 **新图上线**：Harness 系列 01 篇「组成件」表格配结构图——模型居中、五层组成件环绕，虚线框出的整体即 Harness（马具）；每层中英文双语标注（Orchestration & Agent Loop / Model Adapter / Tools & Skills / Session & State / Sandbox & Permissions），深色模式适配
+
 ## v3.6.2 · 2026-12-05
 
 🗺️ **Harness 全景升级**：01 篇新增「为什么主角只有两家」选材说明（三梯队格局 + 三条选材标准）；04 篇全景坐标系从 6 款扩充为按完整度分梯队的「2026 Harness 全景地图」——第一梯队完整产品级（新增 Codex Harness）、第二梯队构造器与编排 SDK（新增 LangGraph / CrewAI / AutoGen / OpenHands 定位）、第三梯队平台类（Dify / Coze / openJiuwen），每款标注本站哪个专栏有深拆
