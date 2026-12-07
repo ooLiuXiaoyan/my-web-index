@@ -61,6 +61,65 @@ status: 已发布
 
 DeerFlow 的全部设计（Lead Agent + Sub Agent + Skills + MCP）都围绕**单次任务执行**，它没有也不打算有：多租户隔离、智能体生命周期管理、资产注册中心、计量计费、终端用户门户。拿它类比：是一台好发动机，但「市场底座」是整车厂的生产线加 4S 店体系。
 
+把这张职责栈和[第 04 篇](./04-two-philosophies)的横向分档拼起来，就是本门户选型的**定位地图**——每个候选在矩阵里的位置唯一，★ 标出本文的选型落点：
+
+<div style="max-width:720px;margin:24px auto;">
+<svg viewBox="0 0 960 548" width="100%" role="img" aria-label="政务一张图门户的候选定位矩阵" font-family="var(--vp-font-family-base)">
+  <!-- 轴标注 -->
+  <text x="158" y="16" font-size="12" style="fill:var(--vp-c-text-2,#5F6368);">横向：产品形态分档（第 04 篇）→</text>
+  <text x="14" y="280" font-size="12" style="fill:var(--vp-c-text-2,#5F6368);" transform="rotate(-90 14 280)" text-anchor="middle">纵向：职责栈分层（本篇）</text>
+
+  <!-- 列头 -->
+  <rect x="158" y="28" width="250" height="38" rx="10" fill="#F1F3F4" stroke="#5F6368" stroke-width="1.3"/>
+  <text x="283" y="52" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1a1a1a">① 完整产品级 Harness</text>
+  <rect x="420" y="28" width="240" height="38" rx="10" fill="#F1F3F4" stroke="#5F6368" stroke-width="1.3"/>
+  <text x="540" y="52" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1a1a1a">② 构造器 / 编排 SDK</text>
+  <rect x="672" y="28" width="264" height="38" rx="10" fill="#F1F3F4" stroke="#5F6368" stroke-width="1.3"/>
+  <text x="804" y="52" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1a1a1a">③ 平台类</text>
+
+  <!-- 市场层 -->
+  <rect x="158" y="76" width="778" height="110" rx="12" fill="#FEF7E0" stroke="#E8710A" stroke-width="1.2"/>
+  <rect x="24" y="76" width="120" height="110" rx="12" fill="#FEF7E0" stroke="#E8710A" stroke-width="1.5"/>
+  <text x="84" y="124" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">🏪 市场层</text>
+  <text x="84" y="146" text-anchor="middle" font-size="11.5" fill="#3c4043">流通 · 计量</text>
+  <text x="409" y="136" text-anchor="middle" font-size="13.5" font-weight="600" fill="#8a4b00">★ 可私有化世界基本空缺 → 自研运营中心</text>
+  <rect x="686" y="92" width="236" height="36" rx="9" fill="#ffffff" stroke="#E8710A" stroke-width="1.3"/>
+  <text x="804" y="115" text-anchor="middle" font-size="13" fill="#1a1a1a">扣子商店 · AgentExchange</text>
+  <text x="804" y="152" text-anchor="middle" font-size="11.5" fill="#5F6368">公有云 SaaS，政务外网出局</text>
+
+  <!-- 底座层 -->
+  <rect x="158" y="196" width="778" height="110" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
+  <rect x="24" y="196" width="120" height="110" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.5"/>
+  <text x="84" y="244" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">🏗️ 底座层</text>
+  <text x="84" y="266" text-anchor="middle" font-size="11.5" fill="#3c4043">多租户 · 权限</text>
+  <text x="283" y="258" text-anchor="middle" font-size="16" fill="#9AA0A6">—</text>
+  <text x="540" y="258" text-anchor="middle" font-size="16" fill="#9AA0A6">—</text>
+  <rect x="686" y="212" width="236" height="36" rx="9" fill="#ffffff" stroke="#1A73E8" stroke-width="1.3"/>
+  <text x="804" y="235" text-anchor="middle" font-size="13" fill="#1a1a1a">Dify · ★openJiuwen · ClawPro</text>
+  <text x="804" y="272" text-anchor="middle" font-size="11.5" fill="#5F6368">★ 短名单，重点实测资产流通</text>
+
+  <!-- 引擎层 -->
+  <rect x="158" y="316" width="778" height="140" rx="12" fill="#F3E8FD" stroke="#9333EA" stroke-width="1.2"/>
+  <rect x="24" y="316" width="120" height="140" rx="12" fill="#F3E8FD" stroke="#9333EA" stroke-width="1.5"/>
+  <text x="84" y="378" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">⚙️ 引擎层</text>
+  <text x="84" y="400" text-anchor="middle" font-size="11.5" fill="#3c4043">任务执行</text>
+  <rect x="172" y="332" width="222" height="36" rx="9" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
+  <text x="283" y="355" text-anchor="middle" font-size="13" fill="#1a1a1a">★ DeerFlow · DeepSeek Harness</text>
+  <rect x="172" y="376" width="222" height="36" rx="9" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
+  <text x="283" y="399" text-anchor="middle" font-size="13" fill="#1a1a1a">Claude Code · Codex</text>
+  <rect x="434" y="332" width="212" height="36" rx="9" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
+  <text x="540" y="355" text-anchor="middle" font-size="13" fill="#1a1a1a">LangGraph · CrewAI</text>
+  <rect x="434" y="376" width="212" height="36" rx="9" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
+  <text x="540" y="399" text-anchor="middle" font-size="13" fill="#1a1a1a">Hermes · AutoGen</text>
+  <text x="540" y="436" text-anchor="middle" font-size="11.5" fill="#5F6368">★ 备选：超图 AgentX（按 GIS 底座定）</text>
+  <text x="804" y="392" text-anchor="middle" font-size="16" fill="#9AA0A6">—</text>
+
+  <!-- 底部结论 -->
+  <text x="480" y="500" text-anchor="middle" font-size="13.5" font-weight="600" style="fill:var(--vp-c-text-1,#1a1a1a);">本门户 = 引擎层选一台 + 底座层选一家 + 市场层自己造</text>
+  <text x="480" y="528" text-anchor="middle" font-size="12" style="fill:var(--vp-c-text-2,#5F6368);">★ = 本文选型落点；矩阵横向分档的完整论证见第 04 篇</text>
+</svg>
+</div>
+
 **那市场上有没有现成的「市场底座」？** 盘了一遍，按可用性分三档：
 
 **国际 SaaS 市场（参考价值最高，政务外网用不了）**
