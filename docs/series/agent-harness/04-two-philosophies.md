@@ -63,10 +63,10 @@ Dify、Coze、openJiuwen——运行时、工具、状态管理都在，但你�
 读到这里常有一个疑问：本篇说 Dify 是「平台类」，[第 06 篇](./06-gov-one-map-portal) 又说它在「底座层」——矛盾吗？不矛盾，这是两个正交的维度：**梯队是按产品形态横向分档**（Harness 五层自带几层），**三层模型是按职责栈纵向分层**（一个平台从下到上的分工）。拼合起来，每个选手的位置是唯一的：
 
 <div style="max-width:720px;margin:24px auto;">
-<svg viewBox="0 0 960 520" width="100%" role="img" aria-label="三梯队与三层模型的拼合矩阵" font-family="var(--vp-font-family-base)">
+<svg viewBox="0 0 960 556" width="100%" role="img" aria-label="三梯队与三层模型的拼合矩阵" font-family="var(--vp-font-family-base)">
   <!-- 轴标注 -->
   <text x="158" y="16" font-size="12" style="fill:var(--vp-c-text-2,#5F6368);">横向：产品形态分档 →</text>
-  <text x="14" y="266" font-size="12" style="fill:var(--vp-c-text-2,#5F6368);" transform="rotate(-90 14 266)" text-anchor="middle">纵向：职责栈分层（第 06 篇）</text>
+  <text x="14" y="284" font-size="12" style="fill:var(--vp-c-text-2,#5F6368);" transform="rotate(-90 14 284)" text-anchor="middle">纵向：职责栈分层（第 06 篇）</text>
 
   <!-- 列头 -->
   <rect x="158" y="28" width="250" height="38" rx="10" fill="#F1F3F4" stroke="#5F6368" stroke-width="1.3"/>
@@ -82,9 +82,11 @@ Dify、Coze、openJiuwen——运行时、工具、状态管理都在，但你�
   <text x="84" y="124" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">🏪 市场层</text>
   <text x="84" y="146" text-anchor="middle" font-size="11.5" fill="#3c4043">流通 · 计量</text>
   <text x="409" y="136" text-anchor="middle" font-size="13.5" font-weight="600" fill="#8a4b00">可私有化世界 · 基本空缺 → 注定自研</text>
-  <rect x="686" y="92" width="236" height="36" rx="9" fill="#ffffff" stroke="#E8710A" stroke-width="1.3"/>
-  <text x="804" y="115" text-anchor="middle" font-size="13" fill="#1a1a1a">扣子商店 · AgentExchange</text>
-  <text x="804" y="152" text-anchor="middle" font-size="11.5" fill="#5F6368">仅公有云 SaaS 参照系</text>
+  <rect x="690" y="88" width="228" height="30" rx="8" fill="#ffffff" stroke="#E8710A" stroke-width="1.3"/>
+  <text x="804" y="107" text-anchor="middle" font-size="12.5" fill="#1a1a1a">扣子商店</text>
+  <rect x="690" y="126" width="228" height="30" rx="8" fill="#ffffff" stroke="#E8710A" stroke-width="1.3"/>
+  <text x="804" y="145" text-anchor="middle" font-size="12.5" fill="#1a1a1a">AgentExchange</text>
+  <text x="804" y="174" text-anchor="middle" font-size="11.5" fill="#5F6368">仅公有云 SaaS 参照系</text>
 
   <!-- 底座层 -->
   <rect x="158" y="196" width="778" height="110" rx="12" fill="#E8F0FE" stroke="#1A73E8" stroke-width="1.2"/>
@@ -93,28 +95,40 @@ Dify、Coze、openJiuwen——运行时、工具、状态管理都在，但你�
   <text x="84" y="266" text-anchor="middle" font-size="11.5" fill="#3c4043">多租户 · 权限</text>
   <text x="283" y="258" text-anchor="middle" font-size="16" fill="#9AA0A6">—</text>
   <text x="540" y="258" text-anchor="middle" font-size="16" fill="#9AA0A6">—</text>
-  <rect x="686" y="212" width="236" height="36" rx="9" fill="#ffffff" stroke="#1A73E8" stroke-width="1.3"/>
-  <text x="804" y="235" text-anchor="middle" font-size="13" fill="#1a1a1a">Dify · openJiuwen · ClawPro</text>
-  <text x="804" y="272" text-anchor="middle" font-size="11.5" fill="#5F6368">多租户 · 权限 · 资产库</text>
+  <rect x="690" y="202" width="228" height="26" rx="7" fill="#ffffff" stroke="#1A73E8" stroke-width="1.3"/>
+  <text x="804" y="219" text-anchor="middle" font-size="12" fill="#1a1a1a">Dify</text>
+  <rect x="690" y="232" width="228" height="26" rx="7" fill="#ffffff" stroke="#1A73E8" stroke-width="1.3"/>
+  <text x="804" y="249" text-anchor="middle" font-size="12" fill="#1a1a1a">openJiuwen</text>
+  <rect x="690" y="262" width="228" height="26" rx="7" fill="#ffffff" stroke="#1A73E8" stroke-width="1.3"/>
+  <text x="804" y="279" text-anchor="middle" font-size="12" fill="#1a1a1a">ClawPro</text>
+  <text x="804" y="300" text-anchor="middle" font-size="11.5" fill="#5F6368">多租户 · 权限 · 资产库</text>
 
   <!-- 引擎层 -->
-  <rect x="158" y="316" width="778" height="140" rx="12" fill="#F3E8FD" stroke="#9333EA" stroke-width="1.2"/>
-  <rect x="24" y="316" width="120" height="140" rx="12" fill="#F3E8FD" stroke="#9333EA" stroke-width="1.5"/>
-  <text x="84" y="378" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">⚙️ 引擎层</text>
-  <text x="84" y="400" text-anchor="middle" font-size="11.5" fill="#3c4043">任务执行</text>
-  <rect x="172" y="332" width="222" height="36" rx="9" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
-  <text x="283" y="355" text-anchor="middle" font-size="13" fill="#1a1a1a">DeerFlow · DeepSeek Harness</text>
-  <rect x="172" y="376" width="222" height="36" rx="9" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
-  <text x="283" y="399" text-anchor="middle" font-size="13" fill="#1a1a1a">Claude Code · Codex</text>
-  <rect x="434" y="332" width="212" height="36" rx="9" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
-  <text x="540" y="355" text-anchor="middle" font-size="13" fill="#1a1a1a">LangGraph · CrewAI</text>
-  <rect x="434" y="376" width="212" height="36" rx="9" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
-  <text x="540" y="399" text-anchor="middle" font-size="13" fill="#1a1a1a">Hermes · AutoGen</text>
-  <text x="540" y="436" text-anchor="middle" font-size="11.5" fill="#5F6368">引擎的零件供应商</text>
-  <text x="804" y="392" text-anchor="middle" font-size="16" fill="#9AA0A6">—</text>
+  <rect x="158" y="316" width="778" height="176" rx="12" fill="#F3E8FD" stroke="#9333EA" stroke-width="1.2"/>
+  <rect x="24" y="316" width="120" height="176" rx="12" fill="#F3E8FD" stroke="#9333EA" stroke-width="1.5"/>
+  <text x="84" y="396" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">⚙️ 引擎层</text>
+  <text x="84" y="418" text-anchor="middle" font-size="11.5" fill="#3c4043">任务执行</text>
+  <rect x="172" y="330" width="222" height="30" rx="8" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
+  <text x="283" y="349" text-anchor="middle" font-size="12.5" fill="#1a1a1a">DeerFlow</text>
+  <rect x="172" y="366" width="222" height="30" rx="8" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
+  <text x="283" y="385" text-anchor="middle" font-size="12.5" fill="#1a1a1a">DeepSeek Harness</text>
+  <rect x="172" y="402" width="222" height="30" rx="8" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
+  <text x="283" y="421" text-anchor="middle" font-size="12.5" fill="#1a1a1a">Claude Code</text>
+  <rect x="172" y="438" width="222" height="30" rx="8" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
+  <text x="283" y="457" text-anchor="middle" font-size="12.5" fill="#1a1a1a">Codex</text>
+  <rect x="434" y="330" width="212" height="30" rx="8" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
+  <text x="540" y="349" text-anchor="middle" font-size="12.5" fill="#1a1a1a">LangGraph</text>
+  <rect x="434" y="366" width="212" height="30" rx="8" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
+  <text x="540" y="385" text-anchor="middle" font-size="12.5" fill="#1a1a1a">CrewAI</text>
+  <rect x="434" y="402" width="212" height="30" rx="8" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
+  <text x="540" y="421" text-anchor="middle" font-size="12.5" fill="#1a1a1a">Hermes</text>
+  <rect x="434" y="438" width="212" height="30" rx="8" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
+  <text x="540" y="457" text-anchor="middle" font-size="12.5" fill="#1a1a1a">AutoGen</text>
+  <text x="540" y="484" text-anchor="middle" font-size="11.5" fill="#5F6368">引擎的零件供应商</text>
+  <text x="804" y="410" text-anchor="middle" font-size="16" fill="#9AA0A6">—</text>
 
   <!-- 底部结论 -->
-  <text x="480" y="500" text-anchor="middle" font-size="13.5" font-weight="600" style="fill:var(--vp-c-text-1,#1a1a1a);">横向分档 × 纵向分层，拼起来才看得见：市场层空缺 →「注定自研」的推论来源</text>
+  <text x="480" y="524" text-anchor="middle" font-size="13.5" font-weight="600" style="fill:var(--vp-c-text-1,#1a1a1a);">横向分档 × 纵向分层，拼起来才看得见：市场层空缺 →「注定自研」的推论来源</text>
 </svg>
 </div>
 
