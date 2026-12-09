@@ -64,10 +64,10 @@ DeerFlow 的全部设计（Lead Agent + Sub Agent + Skills + MCP）都围绕**�
 把这张职责栈和[第 04 篇](./04-two-philosophies)的横向分档拼起来，就是本门户选型的**定位地图**——每个候选在矩阵里的位置唯一，★ 标出本文的选型落点：
 
 <div style="max-width:720px;margin:24px auto;">
-<svg viewBox="0 0 960 584" width="100%" role="img" aria-label="政务一张图门户的候选定位矩阵" font-family="var(--vp-font-family-base)">
+<svg viewBox="0 0 960 654" width="100%" role="img" aria-label="政务一张图门户的候选定位矩阵" font-family="var(--vp-font-family-base)">
   <!-- 轴标注 -->
   <text x="158" y="16" font-size="12" style="fill:var(--vp-c-text-2,#5F6368);">横向：产品形态分档（第 04 篇）→</text>
-  <text x="14" y="284" font-size="12" style="fill:var(--vp-c-text-2,#5F6368);" transform="rotate(-90 14 284)" text-anchor="middle">纵向：职责栈分层（本篇）</text>
+  <text x="14" y="319" font-size="12" style="fill:var(--vp-c-text-2,#5F6368);" transform="rotate(-90 14 319)" text-anchor="middle">纵向：职责栈分层（本篇）</text>
 
   <!-- 列头 -->
   <rect x="158" y="28" width="250" height="38" rx="10" fill="#F1F3F4" stroke="#5F6368" stroke-width="1.3"/>
@@ -105,10 +105,10 @@ DeerFlow 的全部设计（Lead Agent + Sub Agent + Skills + MCP）都围绕**�
   <text x="804" y="300" text-anchor="middle" font-size="11.5" fill="#5F6368">★ 短名单，重点实测资产流通</text>
 
   <!-- 引擎层 -->
-  <rect x="158" y="316" width="778" height="176" rx="12" fill="#F3E8FD" stroke="#9333EA" stroke-width="1.2"/>
-  <rect x="24" y="316" width="120" height="176" rx="12" fill="#F3E8FD" stroke="#9333EA" stroke-width="1.5"/>
-  <text x="84" y="396" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">⚙️ 引擎层</text>
-  <text x="84" y="418" text-anchor="middle" font-size="11.5" fill="#3c4043">任务执行</text>
+  <rect x="158" y="316" width="778" height="246" rx="12" fill="#F3E8FD" stroke="#9333EA" stroke-width="1.2"/>
+  <rect x="24" y="316" width="120" height="246" rx="12" fill="#F3E8FD" stroke="#9333EA" stroke-width="1.5"/>
+  <text x="84" y="431" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">⚙️ 引擎层</text>
+  <text x="84" y="453" text-anchor="middle" font-size="11.5" fill="#3c4043">任务执行</text>
   <rect x="172" y="330" width="222" height="30" rx="8" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
   <text x="283" y="349" text-anchor="middle" font-size="12.5" fill="#1a1a1a">★ DeerFlow</text>
   <rect x="172" y="366" width="222" height="30" rx="8" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
@@ -117,6 +117,10 @@ DeerFlow 的全部设计（Lead Agent + Sub Agent + Skills + MCP）都围绕**�
   <text x="283" y="421" text-anchor="middle" font-size="12.5" fill="#1a1a1a">Claude Code</text>
   <rect x="172" y="438" width="222" height="30" rx="8" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
   <text x="283" y="457" text-anchor="middle" font-size="12.5" fill="#1a1a1a">Codex</text>
+  <rect x="172" y="474" width="222" height="30" rx="8" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
+  <text x="283" y="493" text-anchor="middle" font-size="12.5" fill="#1a1a1a">Kimi Work</text>
+  <rect x="172" y="510" width="222" height="30" rx="8" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
+  <text x="283" y="529" text-anchor="middle" font-size="12.5" fill="#1a1a1a">WorkBuddy</text>
   <rect x="434" y="330" width="212" height="30" rx="8" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
   <text x="540" y="349" text-anchor="middle" font-size="12.5" fill="#1a1a1a">LangGraph</text>
   <rect x="434" y="366" width="212" height="30" rx="8" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
@@ -125,12 +129,12 @@ DeerFlow 的全部设计（Lead Agent + Sub Agent + Skills + MCP）都围绕**�
   <text x="540" y="421" text-anchor="middle" font-size="12.5" fill="#1a1a1a">Hermes</text>
   <rect x="434" y="438" width="212" height="30" rx="8" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
   <text x="540" y="457" text-anchor="middle" font-size="12.5" fill="#1a1a1a">AutoGen</text>
-  <text x="540" y="484" text-anchor="middle" font-size="11.5" fill="#5F6368">★ 备选：超图 AgentX（按 GIS 底座定）</text>
-  <text x="804" y="410" text-anchor="middle" font-size="16" fill="#9AA0A6">—</text>
+  <text x="540" y="496" text-anchor="middle" font-size="11.5" fill="#5F6368">★ 备选：超图 AgentX（按 GIS 底座定）</text>
+  <text x="804" y="445" text-anchor="middle" font-size="16" fill="#9AA0A6">—</text>
 
   <!-- 底部结论 -->
-  <text x="480" y="524" text-anchor="middle" font-size="13.5" font-weight="600" style="fill:var(--vp-c-text-1,#1a1a1a);">本门户 = 引擎层选一台 + 底座层选一家 + 市场层自己造</text>
-  <text x="480" y="552" text-anchor="middle" font-size="12" style="fill:var(--vp-c-text-2,#5F6368);">★ = 本文选型落点；矩阵横向分档的完整论证见第 04 篇</text>
+  <text x="480" y="594" text-anchor="middle" font-size="13.5" font-weight="600" style="fill:var(--vp-c-text-1,#1a1a1a);">本门户 = 引擎层选一台 + 底座层选一家 + 市场层自己造</text>
+  <text x="480" y="622" text-anchor="middle" font-size="12" style="fill:var(--vp-c-text-2,#5F6368);">★ = 本文选型落点；矩阵横向分档的完整论证见第 04 篇</text>
 </svg>
 </div>
 

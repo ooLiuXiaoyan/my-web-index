@@ -5,6 +5,7 @@ import { nextTick, onMounted, watch } from 'vue'
 import { refreshVisitorCounts } from './visitor'
 import BookmarkPanel from './BookmarkPanel.vue'
 import ThemeBg from './ThemeBg.vue'
+import LoginGate from './LoginGate.vue'
 import { bmInit, highlightPage } from './bookmarks'
 
 const { Layout } = DefaultTheme
@@ -49,4 +50,7 @@ watch(
 
   <!-- 古风背景主题切换器 -->
   <ThemeBg />
+
+  <!-- 登录门禁 -->
+  <LoginGate />
 </template>

@@ -67,7 +67,8 @@ npm run dev -- --port 5173 --host 127.0.0.1
 
 ## 主题系统
 
-- 背景主题：`docs/public/bg/*.svg`（宣纸/远山/竹影/云水/簪花/星空），纯 SVG 手绘、单文件 ≤ 4 KB
+- **登录门禁**：`theme/auth.ts`（策略配置）+ `LoginGate.vue`（界面）。前端口令门禁，防爬虫不防黑客；改密码 = 换 salt + 重算 SHA-256 哈希（方法见 auth.ts 注释），默认值不可沿用
+- 背景主题：`docs/public/bg/*.svg`（宣纸/远山/竹影/云水/星空）+ `flower-girl.jpg`（AI 淡彩插画）
 - 新增背景三步：写 SVG → `ThemeBg.vue` 的 themes 数组加条目 → `custom.css` 加 `--bg-img` 变量和 `.tbg-<id>` 缩略图；深色底图（如星空）需单独调罩纱 `--bg-tint`
 - 书签系统、图片灯箱、访客统计都在 theme/ 下，改样式先看 custom.css 尾部
 

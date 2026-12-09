@@ -7,7 +7,7 @@ status: 已发布
 
 <span class="badge badge-done">已发布</span>
 
-前两篇分别拆解了 DeerFlow 2.0 和 DeepSeek Harness。这篇把它们放到同一张桌子上正面对比，再把视野拉宽——按完整度分三个梯队，把 OpenClaw、Hermes、Claude Code、Codex、LangGraph、CrewAI、Dify 等主流选手全部画进一张 2026 Harness 全景地图。
+前两篇分别拆解了 DeerFlow 2.0 和 DeepSeek Harness。这篇把它们放到同一张桌子上正面对比，再把视野拉宽——按完整度分三个梯队，把 OpenClaw、Hermes、Claude Code、Codex、Kimi Work、WorkBuddy、LangGraph、CrewAI、Dify 等主流选手全部画进一张 2026 Harness 全景地图。
 
 ## 正面对比：DeerFlow × DeepSeek Harness
 
@@ -37,6 +37,10 @@ status: 已发布
 | **OpenClaw** | Gateway 中枢 | 多模型 | IM 渠道接入 + 技能包生态 | 开源，技能包生态 | [工具实战](../tools/)3 篇 |
 | **Claude Code** | 固定内置 Loop | 仅 Claude | 编程 Agent 体验天花板 | 闭源核心，体验绑定模型 | — |
 | **Codex / Codex Harness** | 固定核心（CLI 开源） | 仅 OpenAI | 沙箱化编程任务 | 云端 + 终端，绑定模型 | — |
+| **Kimi Work** | 本地优先 Agent 运行时 | 绑 Kimi 模型 | 桌面办公：持久 Agent、定时任务、技能 + 插件 | 闭源商业，技能/插件生态 | 本站即运行于其上 |
+| **WorkBuddy** | 桌面 Agent 运行时 | 多模型 | 桌面办公，兼容 OpenClaw 技能包 | 商业产品，兼容开源生态 | — |
+
+商业 Harness 在这一梯队内部又分两条路线：**编程垂类**（Claude Code / Codex，体验绑死模型）与**桌面办公**（Kimi Work / WorkBuddy，把 Harness 从「代码助手的外壳」泛化成「桌面员工的身体」）。
 
 **第二梯队 · 构造器与编排 SDK**（给零件或发动机，整车自己装）
 
@@ -56,17 +60,17 @@ Dify、Coze、openJiuwen——运行时、工具、状态管理都在，但你�
 - **开放派**（DeerFlow / DSH / OpenClaw / Hermes）：模型可换、核心可动、生态共建
 - **绑定派**（Claude Code / Codex）：模型即产品，Harness 是模型的延伸——体验极致，但你在哪个 Harness 里就用谁家的模型
 
-有意思的是 WorkBuddy 式的「兼容打法」：直接兼容 OpenClaw 技能包（见 [WorkBuddy 深度体验](../desktop-ai/05-workbuddy)）——商业产品开始承认开源 Harness 生态的资产价值。
+有意思的是 WorkBuddy 式的「兼容打法」：直接兼容 OpenClaw 技能包（见 [WorkBuddy 深度体验](../desktop-ai/05-workbuddy)）——商业产品开始承认开源 Harness 生态的资产价值，和当年 Cursor 兼容 VS Code 插件是同一个剧本。
 
 ## 两套分类如何拼合：横向分档 × 纵向分层
 
 读到这里常有一个疑问：本篇说 Dify 是「平台类」，[第 06 篇](./06-gov-one-map-portal) 又说它在「底座层」——矛盾吗？不矛盾，这是两个正交的维度：**梯队是按产品形态横向分档**（Harness 五层自带几层），**三层模型是按职责栈纵向分层**（一个平台从下到上的分工）。拼合起来，每个选手的位置是唯一的：
 
 <div style="max-width:720px;margin:24px auto;">
-<svg viewBox="0 0 960 556" width="100%" role="img" aria-label="三梯队与三层模型的拼合矩阵" font-family="var(--vp-font-family-base)">
+<svg viewBox="0 0 960 626" width="100%" role="img" aria-label="三梯队与三层模型的拼合矩阵" font-family="var(--vp-font-family-base)">
   <!-- 轴标注 -->
   <text x="158" y="16" font-size="12" style="fill:var(--vp-c-text-2,#5F6368);">横向：产品形态分档 →</text>
-  <text x="14" y="284" font-size="12" style="fill:var(--vp-c-text-2,#5F6368);" transform="rotate(-90 14 284)" text-anchor="middle">纵向：职责栈分层（第 06 篇）</text>
+  <text x="14" y="319" font-size="12" style="fill:var(--vp-c-text-2,#5F6368);" transform="rotate(-90 14 319)" text-anchor="middle">纵向：职责栈分层（第 06 篇）</text>
 
   <!-- 列头 -->
   <rect x="158" y="28" width="250" height="38" rx="10" fill="#F1F3F4" stroke="#5F6368" stroke-width="1.3"/>
@@ -104,10 +108,10 @@ Dify、Coze、openJiuwen——运行时、工具、状态管理都在，但你�
   <text x="804" y="300" text-anchor="middle" font-size="11.5" fill="#5F6368">多租户 · 权限 · 资产库</text>
 
   <!-- 引擎层 -->
-  <rect x="158" y="316" width="778" height="176" rx="12" fill="#F3E8FD" stroke="#9333EA" stroke-width="1.2"/>
-  <rect x="24" y="316" width="120" height="176" rx="12" fill="#F3E8FD" stroke="#9333EA" stroke-width="1.5"/>
-  <text x="84" y="396" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">⚙️ 引擎层</text>
-  <text x="84" y="418" text-anchor="middle" font-size="11.5" fill="#3c4043">任务执行</text>
+  <rect x="158" y="316" width="778" height="246" rx="12" fill="#F3E8FD" stroke="#9333EA" stroke-width="1.2"/>
+  <rect x="24" y="316" width="120" height="246" rx="12" fill="#F3E8FD" stroke="#9333EA" stroke-width="1.5"/>
+  <text x="84" y="431" text-anchor="middle" font-size="15" font-weight="600" fill="#1a1a1a">⚙️ 引擎层</text>
+  <text x="84" y="453" text-anchor="middle" font-size="11.5" fill="#3c4043">任务执行</text>
   <rect x="172" y="330" width="222" height="30" rx="8" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
   <text x="283" y="349" text-anchor="middle" font-size="12.5" fill="#1a1a1a">DeerFlow</text>
   <rect x="172" y="366" width="222" height="30" rx="8" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
@@ -116,6 +120,10 @@ Dify、Coze、openJiuwen——运行时、工具、状态管理都在，但你�
   <text x="283" y="421" text-anchor="middle" font-size="12.5" fill="#1a1a1a">Claude Code</text>
   <rect x="172" y="438" width="222" height="30" rx="8" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
   <text x="283" y="457" text-anchor="middle" font-size="12.5" fill="#1a1a1a">Codex</text>
+  <rect x="172" y="474" width="222" height="30" rx="8" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
+  <text x="283" y="493" text-anchor="middle" font-size="12.5" fill="#1a1a1a">Kimi Work</text>
+  <rect x="172" y="510" width="222" height="30" rx="8" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
+  <text x="283" y="529" text-anchor="middle" font-size="12.5" fill="#1a1a1a">WorkBuddy</text>
   <rect x="434" y="330" width="212" height="30" rx="8" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
   <text x="540" y="349" text-anchor="middle" font-size="12.5" fill="#1a1a1a">LangGraph</text>
   <rect x="434" y="366" width="212" height="30" rx="8" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
@@ -124,11 +132,11 @@ Dify、Coze、openJiuwen——运行时、工具、状态管理都在，但你�
   <text x="540" y="421" text-anchor="middle" font-size="12.5" fill="#1a1a1a">Hermes</text>
   <rect x="434" y="438" width="212" height="30" rx="8" fill="#ffffff" stroke="#9333EA" stroke-width="1.3"/>
   <text x="540" y="457" text-anchor="middle" font-size="12.5" fill="#1a1a1a">AutoGen</text>
-  <text x="540" y="484" text-anchor="middle" font-size="11.5" fill="#5F6368">引擎的零件供应商</text>
-  <text x="804" y="410" text-anchor="middle" font-size="16" fill="#9AA0A6">—</text>
+  <text x="540" y="496" text-anchor="middle" font-size="11.5" fill="#5F6368">引擎的零件供应商</text>
+  <text x="804" y="445" text-anchor="middle" font-size="16" fill="#9AA0A6">—</text>
 
   <!-- 底部结论 -->
-  <text x="480" y="524" text-anchor="middle" font-size="13.5" font-weight="600" style="fill:var(--vp-c-text-1,#1a1a1a);">横向分档 × 纵向分层，拼起来才看得见：市场层空缺 →「注定自研」的推论来源</text>
+  <text x="480" y="594" text-anchor="middle" font-size="13.5" font-weight="600" style="fill:var(--vp-c-text-1,#1a1a1a);">横向分档 × 纵向分层，拼起来才看得见：市场层空缺 →「注定自研」的推论来源</text>
 </svg>
 </div>
 

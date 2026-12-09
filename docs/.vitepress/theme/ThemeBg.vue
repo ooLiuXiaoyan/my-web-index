@@ -9,7 +9,7 @@ const themes: BgTheme[] = [
   { id: 'landscape', name: '远山', icon: '⛰️', desc: '淡墨山水，归雁扁舟' },
   { id: 'bamboo', name: '竹影', icon: '🎋', desc: '虚心有节，清雅之最' },
   { id: 'mist', name: '云水', icon: '☁️', desc: '云雾水波，空灵流动' },
-  { id: 'flower-girl', name: '簪花', icon: '🌸', desc: '簪花女孩背影，梅枝落瓣' },
+  { id: 'flower-girl', name: '簪花', icon: '🌸', desc: '蟳埔女簪花围，淡彩手绘' },
   { id: 'jimmy', name: '星空', icon: '🌙', desc: '几米风绘本，陪你看月亮' },
 ]
 
