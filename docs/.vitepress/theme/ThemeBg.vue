@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted, onBeforeUnmount, ref } from 'vue'
+import { tbgOpen } from './dock'
 
 interface BgTheme { id: string; name: string; icon: string; desc: string }
 
@@ -14,8 +15,9 @@ const themes: BgTheme[] = [
 ]
 
 const KEY = 'aigo-bg-theme'
+const OP_KEY = 'aigo-bg-opacity'
 const current = ref('none')
-const open = ref(false)
+const opacity = ref(0) // 0 = 跟随主题默认
 const rootEl = ref<HTMLElement | null>(null)
 
 function apply(id: string) {
@@ -25,13 +27,23 @@ function apply(id: string) {
   try { localStorage.setItem(KEY, id) } catch {}
 }
 
+function applyOpacity(pct: number) {
+  opacity.value = pct
+  if (pct > 0) document.documentElement.style.setProperty('--bg-op', String(pct / 100))
+  else document.documentElement.style.removeProperty('--bg-op')
+  try {
+    if (pct > 0) localStorage.setItem(OP_KEY, String(pct))
+    else localStorage.removeItem(OP_KEY)
+  } catch {}
+}
+
 function pick(id: string) {
   apply(id)
-  open.value = false
+  tbgOpen.value = false
 }
 
 function onDocClick(e: MouseEvent) {
-  if (rootEl.value && !rootEl.value.contains(e.target as Node)) open.value = false
+  if (rootEl.value && !rootEl.value.contains(e.target as Node)) tbgOpen.value = false
 }
 
 onMounted(() => {
@@ -45,6 +57,11 @@ onMounted(() => {
   try { saved = localStorage.getItem(KEY) || 'none' } catch {}
   const want = param && themes.some((t) => t.id === param) ? param : saved
   if (themes.some((t) => t.id === want)) apply(want)
+  // 恢复用户保存的背景浓度
+  try {
+    const op = Number(localStorage.getItem(OP_KEY) || '0')
+    if (op >= 5 && op <= 100) applyOpacity(op)
+  } catch {}
   document.addEventListener('click', onDocClick, true)
 })
 
@@ -54,7 +71,7 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick, true))
 <template>
   <div ref="rootEl" class="tbg-root">
     <transition name="tbg-pop">
-      <div v-if="open" class="tbg-panel">
+      <div v-if="tbgOpen" class="tbg-panel">
         <div class="tbg-title">🎐 背景主题</div>
         <button
           v-for="t in themes"
@@ -70,10 +87,27 @@ onBeforeUnmount(() => document.removeEventListener('click', onDocClick, true))
           </span>
           <span v-if="current === t.id" class="tbg-check">✓</span>
         </button>
+        <div class="tbg-opacity" :class="{ off: current === 'none' }">
+          <div class="tbg-opacity-head">
+            <span>🫧 背景浓度</span>
+            <b>{{ opacity > 0 ? opacity + '%' : '默认' }}</b>
+          </div>
+          <input
+            type="range"
+            min="5"
+            max="100"
+            step="5"
+            :value="opacity > 0 ? opacity : 50"
+            :disabled="current === 'none'"
+            @input="applyOpacity(Number(($event.target as HTMLInputElement).value))"
+          />
+          <div class="tbg-opacity-foot">
+            <span>淡</span>
+            <button v-if="opacity > 0" class="tbg-opacity-reset" @click="applyOpacity(0)">恢复默认</button>
+            <span>浓</span>
+          </div>
+        </div>
       </div>
     </transition>
-    <button class="tbg-fab" :class="{ active: open }" title="切换背景主题" @click.stop="open = !open">
-      🏞️
-    </button>
   </div>
 </template>

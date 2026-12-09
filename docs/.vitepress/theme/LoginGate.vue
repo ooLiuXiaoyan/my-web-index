@@ -24,6 +24,10 @@ function tickLock() {
   }
 }
 
+function notifyAuth() {
+  window.dispatchEvent(new Event('aigo-auth'))
+}
+
 async function submit() {
   if (busy.value || locked.value || !password.value) return
   busy.value = true
@@ -33,6 +37,7 @@ async function submit() {
     if (r === 'ok') {
       authed.value = true
       password.value = ''
+      notifyAuth()
     } else if (r === 'locked') {
       tickLock()
       error.value = '尝试次数过多，已临时锁定'
@@ -52,25 +57,35 @@ function onLogout() {
   authed.value = false
   password.value = ''
   error.value = ''
+  notifyAuth()
 }
 
 onMounted(() => {
   enabled.value = authEnabled()
   authed.value = isAuthed()
+  // 仅开发环境：?gate=off 跳门禁，便于本地截图验证（构建产物中无效）
+  if (import.meta.env.DEV && new URLSearchParams(location.search).get('gate') === 'off') {
+    authed.value = true
+    enabled.value = false
+  }
+  window.addEventListener('aigo-logout', onLogout)
   timer = setInterval(() => {
-    if (enabled.value && authed.value && !isAuthed()) authed.value = false // 会话过期自动登出
+    if (enabled.value && authed.value && !isAuthed()) {
+      authed.value = false // 会话过期自动登出
+      notifyAuth()
+    }
     if (locked.value) tickLock()
   }, 1000)
 })
 
 onBeforeUnmount(() => {
   if (timer) clearInterval(timer)
+  window.removeEventListener('aigo-logout', onLogout)
 })
 </script>
 
 <template>
-  <!-- 已登录时的登出入口：悬停右下角小锁 -->
-  <button v-if="enabled && authed" class="lg-logout" title="退出登录" @click="onLogout">🔒</button>
+  <!-- 登出入口已收纳进 FabDock -->
 
   <!-- 门禁 -->
   <div v-if="enabled && !authed" class="lg-mask">

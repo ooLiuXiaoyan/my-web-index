@@ -164,10 +164,7 @@ onBeforeUnmount(() => {
 
 <template>
   <Teleport to="body">
-    <!-- 悬浮球 -->
-    <button class="bm-fab" :class="{ active: bmUi.open }" title="我的书签" @click="bmUi.open = !bmUi.open">
-      🔖<span v-if="bmState.bookmarks.length" class="bm-fab-count">{{ bmState.bookmarks.length }}</span>
-    </button>
+    <!-- 悬浮球已收纳进 FabDock，此处只保留抽屉与标注气泡 -->
 
     <!-- 选文标注气泡 -->
     <button

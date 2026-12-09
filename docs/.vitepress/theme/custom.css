@@ -615,26 +615,64 @@
 :root[data-bg='jimmy'] {
   --bg-img: url('/bg/jimmy.svg');
 }
-/* 几米星空是深色底：浅色模式罩更厚的白纱，深色模式罩薄纱即可 */
-:root[data-bg='jimmy'] {
-  --bg-tint: rgba(255, 255, 255, 0.72);
-}
-.dark:root[data-bg='jimmy'],
-:root.dark[data-bg='jimmy'] {
-  --bg-tint: rgba(20, 21, 26, 0.45);
-}
+/* 背景图独立图层：--bg-op 控制浓度（用户可调，默认等效旧罩纱效果） */
 :root[data-bg] {
-  --bg-tint: rgba(255, 255, 255, 0.5);
+  --bg-op: 0.5;
+}
+:root[data-bg='jimmy'] {
+  --bg-op: 0.28; /* 几米星空是深色底，浅色模式压得更淡 */
 }
 .dark:root[data-bg],
 :root.dark[data-bg] {
-  --bg-tint: rgba(20, 21, 26, 0.68);
+  --bg-op: 0.32;
+}
+.dark:root[data-bg='jimmy'],
+:root.dark[data-bg='jimmy'] {
+  --bg-op: 0.55;
 }
 :root[data-bg] body {
-  background:
-    linear-gradient(var(--bg-tint), var(--bg-tint)),
-    var(--bg-img) center / cover fixed no-repeat,
-    var(--vp-c-bg);
+  background: var(--vp-c-bg);
+}
+:root[data-bg] body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--bg-img) center / cover no-repeat;
+  opacity: var(--bg-op);
+  pointer-events: none;
+}
+
+/* 顶栏 / 侧栏 / 移动导航适配背景主题：半透明 + 毛玻璃 */
+:root[data-bg] .VPNavBar,
+:root[data-bg] .VPNavBar .wrapper,
+:root[data-bg] .VPLocalNav,
+:root[data-bg] .VPNavBarMenu .menu,
+:root[data-bg] .VPNavBarExtra .menu,
+:root[data-bg] .VPNavScreen {
+  background-color: color-mix(in srgb, var(--vp-c-bg) 78%, transparent);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+}
+:root[data-bg] .VPSidebar {
+  background-color: color-mix(in srgb, var(--vp-c-bg) 68%, transparent);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+}
+/* 首页顶部通栏保持全透明 */
+:root[data-bg] .VPNavBar.top,
+:root[data-bg] .VPNavBar.top .wrapper {
+  background-color: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+/* 右侧「本页目录」压在背景图上时加毛玻璃底，保证可读 */
+:root[data-bg] .VPDoc .aside-content {
+  background-color: color-mix(in srgb, var(--vp-c-bg) 62%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 12px 16px;
 }
 
 /* 切换器悬浮球：位于书签球（bottom:96px）上方 */
@@ -701,6 +739,48 @@
 .tbg-item.on {
   border-color: var(--vp-c-brand-1);
   background: var(--vp-c-bg-soft);
+}
+/* 背景浓度滑杆 */
+.tbg-opacity {
+  margin-top: 8px;
+  padding: 8px 8px 4px;
+  border-top: 1px solid var(--vp-c-divider);
+}
+.tbg-opacity.off {
+  opacity: 0.45;
+}
+.tbg-opacity-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--vp-c-text-2);
+  margin-bottom: 4px;
+}
+.tbg-opacity-head b {
+  color: var(--vp-c-text-1);
+  font-weight: 600;
+}
+.tbg-opacity input[type='range'] {
+  width: 100%;
+  accent-color: var(--vp-c-brand-1);
+  cursor: pointer;
+  margin: 0;
+}
+.tbg-opacity-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: var(--vp-c-text-3);
+}
+.tbg-opacity-reset {
+  border: none;
+  background: none;
+  color: var(--vp-c-brand-1);
+  font-size: 11px;
+  cursor: pointer;
+  padding: 2px 4px;
 }
 .tbg-swatch {
   flex: none;
@@ -936,5 +1016,125 @@
   .lg-logout {
     right: 16px;
     bottom: 28px;
+  }
+}
+
+/* ===== 右下角浮球收纳菜单 FabDock ===== */
+.dock-root {
+  position: fixed;
+  right: 24px;
+  bottom: 28px;
+  z-index: 70;
+}
+.dock-main {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  font-size: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s, box-shadow 0.15s, background 0.2s;
+}
+.dock-main:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
+}
+.dock-main.open {
+  background: var(--vp-c-brand-1);
+  transform: rotate(45deg);
+}
+.dock-items {
+  position: absolute;
+  bottom: 60px;
+  right: 2px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-end;
+}
+.dock-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+.dock-label {
+  font-size: 12px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: var(--vp-c-bg-elv);
+  border: 1px solid var(--vp-c-divider);
+  color: var(--vp-c-text-2);
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+.dock-ball {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.15s, box-shadow 0.15s, background 0.2s;
+}
+.dock-item:hover .dock-ball {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+.dock-item.active .dock-ball {
+  background: var(--vp-c-brand-1);
+}
+.dock-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  background: #e8710a;
+  color: #fff;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+  padding: 0 4px;
+}
+.dock-item-enter-active,
+.dock-item-leave-active {
+  transition: opacity 0.18s, transform 0.18s;
+  transition-delay: calc(var(--i) * 40ms);
+}
+.dock-item-leave-active {
+  transition-delay: 0ms;
+}
+.dock-item-enter-from,
+.dock-item-leave-to {
+  opacity: 0;
+  transform: translateY(10px) scale(0.85);
+}
+@media (max-width: 640px) {
+  .dock-root {
+    right: 16px;
+    bottom: 20px;
+  }
+  .dock-main {
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+  }
+  .dock-label {
+    display: none;
   }
 }

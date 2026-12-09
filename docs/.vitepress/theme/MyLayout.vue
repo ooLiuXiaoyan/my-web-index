@@ -6,6 +6,7 @@ import { refreshVisitorCounts } from './visitor'
 import BookmarkPanel from './BookmarkPanel.vue'
 import ThemeBg from './ThemeBg.vue'
 import LoginGate from './LoginGate.vue'
+import FabDock from './FabDock.vue'
 import { bmInit, highlightPage } from './bookmarks'
 
 const { Layout } = DefaultTheme
@@ -53,4 +54,5 @@ watch(
 
   <!-- 登录门禁 -->
   <LoginGate />
+  <FabDock />
 </template>
