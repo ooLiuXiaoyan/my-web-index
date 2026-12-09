@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f1ea"/>
+      <stop offset="1" stop-color="#eef0ee"/>
+    </linearGradient>
+    <filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
+    <filter id="blur5"><feGaussianBlur stdDeviation="5"/></filter>
+    <filter id="blur9"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+  <rect width="1440" height="900" fill="url(#sky)"/>
+
+  <!-- 远日 -->
+  <circle cx="1150" cy="200" r="46" fill="#e8c9a0" opacity="0.55" filter="url(#blur5)"/>
+
+  <!-- 最远的一重山：淡得几乎看不见 -->
+  <path d="M-40 620 Q 180 480 380 570 T 760 540 T 1140 560 T 1500 520 V 900 H -40 Z"
+        fill="#c3ccd4" opacity="0.35" filter="url(#blur9)"/>
+
+  <!-- 中景山 -->
+  <path d="M-60 700 Q 160 540 340 640 Q 470 720 640 600 Q 830 480 1000 620 Q 1180 740 1340 610 L 1500 660 V 900 H -60 Z"
+        fill="#a9b8c2" opacity="0.42" filter="url(#blur5)"/>
+
+  <!-- 近景山 -->
+  <path d="M-80 810 Q 140 660 330 760 Q 520 860 700 720 Q 900 590 1080 740 Q 1260 860 1520 720 V 900 H -80 Z"
+        fill="#8fa3b0" opacity="0.45" filter="url(#blur2)"/>
+
+  <!-- 山脚雾气 -->
+  <rect x="0" y="690" width="1440" height="60" fill="#f4f1ea" opacity="0.55" filter="url(#blur9)"/>
+
+  <!-- 两行归雁 -->
+  <g stroke="#7a8b96" stroke-width="3" fill="none" opacity="0.6" stroke-linecap="round">
+    <path d="M300 240 q 10 -10 20 0 q 10 -10 20 0"/>
+    <path d="M360 268 q 9 -9 18 0 q 9 -9 18 0"/>
+    <path d="M420 236 q 8 -8 16 0 q 8 -8 16 0"/>
+  </g>
+
+  <!-- 江面一叶扁舟 -->
+  <g opacity="0.55" filter="url(#blur2)">
+    <path d="M520 842 q 40 14 84 0 l -10 14 q -32 8 -64 0 Z" fill="#7a8b96"/>
+    <line x1="556" y1="842" x2="556" y2="812" stroke="#7a8b96" stroke-width="3"/>
+    <path d="M556 812 q 18 6 26 22" stroke="#7a8b96" stroke-width="2.5" fill="none"/>
+  </g>
+</svg>

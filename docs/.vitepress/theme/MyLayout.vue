@@ -4,6 +4,7 @@ import { useRoute } from 'vitepress'
 import { nextTick, onMounted, watch } from 'vue'
 import { refreshVisitorCounts } from './visitor'
 import BookmarkPanel from './BookmarkPanel.vue'
+import ThemeBg from './ThemeBg.vue'
 import { bmInit, highlightPage } from './bookmarks'
 
 const { Layout } = DefaultTheme
@@ -45,4 +46,7 @@ watch(
 
   <!-- 书签标注系统：悬浮球 + 抽屉面板 + 选文标注 -->
   <BookmarkPanel />
+
+  <!-- 古风背景主题切换器 -->
+  <ThemeBg />
 </template>

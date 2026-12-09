@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <filter id="bsoft"><feGaussianBlur stdDeviation="1.5"/></filter>
+  </defs>
+  <rect width="1440" height="900" fill="#f3f5f0"/>
+
+  <!-- 左下角竹丛 -->
+  <g stroke="#8aa68c" fill="none" opacity="0.5" filter="url(#bsoft)" stroke-linecap="round">
+    <!-- 竹竿 -->
+    <path d="M96 910 Q 86 640 106 380 Q 112 260 104 120" stroke-width="10"/>
+    <path d="M150 910 Q 156 680 142 460 Q 138 330 150 190" stroke-width="8"/>
+    <path d="M52 910 Q 48 720 60 540 Q 66 430 56 320" stroke-width="7"/>
+    <!-- 竹节 -->
+    <g stroke-width="3">
+      <line x1="90" y1="700" x2="118" y2="700"/>
+      <line x1="94" y1="520" x2="120" y2="520"/>
+      <line x1="100" y1="300" x2="122" y2="300"/>
+      <line x1="138" y1="640" x2="162" y2="640"/>
+      <line x1="136" y1="430" x2="160" y2="430"/>
+      <line x1="48" y1="640" x2="72" y2="640"/>
+    </g>
+  </g>
+  <!-- 竹叶 -->
+  <g fill="#8aa68c" opacity="0.45" filter="url(#bsoft)">
+    <path d="M104 240 q 60 -34 108 -20 q -52 26 -108 20 Z"/>
+    <path d="M100 250 q 26 -58 66 -76 q -20 56 -66 76 Z"/>
+    <path d="M150 330 q 64 -22 108 -2 q -56 16 -108 2 Z"/>
+    <path d="M146 344 q 14 -62 50 -88 q -8 60 -50 88 Z"/>
+    <path d="M58 470 q 54 -30 100 -18 q -48 24 -100 18 Z"/>
+    <path d="M120 560 q 60 -18 102 2 q -52 12 -102 -2 Z"/>
+    <path d="M60 470 q 20 -54 54 -74 q -12 52 -54 74 Z"/>
+  </g>
+
+  <!-- 右上角一枝斜竹 -->
+  <g stroke="#93ab90" fill="none" opacity="0.42" filter="url(#bsoft)" stroke-linecap="round">
+    <path d="M1450 40 Q 1290 90 1180 200 Q 1120 260 1080 330" stroke-width="8"/>
+    <g stroke-width="2.5">
+      <line x1="1300" y1="86" x2="1312" y2="104"/>
+      <line x1="1190" y1="192" x2="1204" y2="208"/>
+    </g>
+  </g>
+  <g fill="#93ab90" opacity="0.4" filter="url(#bsoft)">
+    <path d="M1230 160 q -70 6 -108 40 q 66 4 108 -40 Z"/>
+    <path d="M1240 150 q -40 -52 -86 -64 q 30 50 86 64 Z"/>
+    <path d="M1120 280 q -64 14 -96 52 q 62 -4 96 -52 Z"/>
+    <path d="M1130 270 q -32 -56 -74 -72 q 24 52 74 72 Z"/>
+  </g>
+</svg>

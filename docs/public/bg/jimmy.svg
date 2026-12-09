@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="jsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#46548c"/>
+      <stop offset="0.55" stop-color="#333f6e"/>
+      <stop offset="1" stop-color="#232c50"/>
+    </linearGradient>
+    <filter id="j-blur2"><feGaussianBlur stdDeviation="2"/></filter>
+    <filter id="j-blur6"><feGaussianBlur stdDeviation="6"/></filter>
+    <filter id="j-tex">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="11" result="t"/>
+      <feColorMatrix in="t" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.04 0"/>
+    </filter>
+    <g id="star4">
+      <path d="M0 -7 L 1.8 -1.8 L 7 0 L 1.8 1.8 L 0 7 L -1.8 1.8 L -7 0 L -1.8 -1.8 Z"/>
+    </g>
+  </defs>
+  <rect width="1440" height="900" fill="url(#jsky)"/>
+
+  <!-- 大月亮（右上） -->
+  <circle cx="1180" cy="170" r="150" fill="#f7d774" opacity="0.25" filter="url(#j-blur6)"/>
+  <circle cx="1180" cy="170" r="104" fill="#f9e4a0"/>
+  <circle cx="1150" cy="150" r="16" fill="#efd084" opacity="0.8"/>
+  <circle cx="1210" cy="196" r="10" fill="#efd084" opacity="0.8"/>
+  <circle cx="1188" cy="128" r="7" fill="#efd084" opacity="0.8"/>
+
+  <!-- 星星 -->
+  <g fill="#fdf3c8">
+    <use href="#star4" x="140" y="120"/>
+    <use href="#star4" x="330" y="220" transform="scale(0.7) translate(141 94)"/>
+    <use href="#star4" x="520" y="90" opacity="0.8"/>
+    <use href="#star4" x="700" y="180" transform="scale(0.6) translate(466 120)"/>
+    <use href="#star4" x="880" y="80" opacity="0.7"/>
+    <use href="#star4" x="240" y="330" transform="scale(0.8) translate(60 82)"/>
+    <use href="#star4" x="620" y="300" opacity="0.6"/>
+    <circle cx="440" cy="150" r="2.6"/>
+    <circle cx="780" cy="240" r="2.2"/>
+    <circle cx="960" cy="300" r="2.6"/>
+    <circle cx="180" cy="430" r="2.2"/>
+    <circle cx="560" cy="400" r="2"/>
+    <circle cx="1060" cy="360" r="2.4"/>
+    <circle cx="1320" cy="330" r="2.2"/>
+    <circle cx="70" cy="260" r="2"/>
+  </g>
+
+  <!-- 流星 -->
+  <path d="M360 110 L 460 170" stroke="#fdf3c8" stroke-width="2.5" stroke-linecap="round" opacity="0.7" filter="url(#j-blur2)"/>
+  <circle cx="360" cy="110" r="3.5" fill="#fdf3c8"/>
+
+  <!-- 远处屋顶与松树剪影 -->
+  <g fill="#1a2242">
+    <path d="M0 900 L 0 780 L 60 780 L 90 736 L 120 780 L 200 780 L 200 900 Z"/>
+    <path d="M260 900 L 260 800 L 330 800 L 366 752 L 402 800 L 470 800 L 470 900 Z"/>
+    <path d="M1240 900 L 1240 790 L 1310 790 L 1346 742 L 1382 790 L 1440 790 L 1440 900 Z"/>
+    <path d="M560 900 L 586 800 L 612 900 Z"/>
+    <path d="M640 900 L 672 770 L 704 900 Z"/>
+    <path d="M740 900 L 766 806 L 792 900 Z"/>
+  </g>
+  <!-- 屋顶亮窗 -->
+  <g fill="#ffd98a">
+    <rect x="36" y="800" width="14" height="18" rx="2" opacity="0.9"/>
+    <rect x="300" y="816" width="13" height="16" rx="2" opacity="0.85"/>
+    <rect x="342" y="816" width="13" height="16" rx="2" opacity="0.6"/>
+    <rect x="1300" y="806" width="14" height="18" rx="2" opacity="0.9"/>
+  </g>
+
+  <!-- 小山坡：看月亮的小孩和猫 -->
+  <path d="M840 900 Q 1000 780 1180 800 Q 1330 816 1440 770 L 1440 900 Z" fill="#141a36"/>
+  <g fill="#0d1230">
+    <!-- 小孩：圆头、围巾、坐着 -->
+    <circle cx="1108" cy="772" r="15"/>
+    <path d="M1092 786 Q 1108 778 1124 786 L 1130 824 Q 1108 832 1086 824 Z"/>
+    <path d="M1122 780 Q 1140 782 1142 796 L 1128 796 Q 1128 788 1120 788 Z"/>
+    <!-- 猫 -->
+    <path d="M1152 806 q -2 -14 8 -18 l 4 -8 4 8 q 10 4 8 18 l 0 12 q -12 4 -24 0 Z"/>
+    <path d="M1174 812 q 14 -2 16 10 q -10 4 -16 -2 Z"/>
+  </g>
+  <!-- 围巾一点红 -->
+  <path d="M1096 784 Q 1108 790 1120 784 L 1122 792 Q 1108 798 1094 792 Z" fill="#d96a5f" opacity="0.9"/>
+
+  <!-- 左下一只兔子望着月亮 -->
+  <g fill="#1a2242">
+    <ellipse cx="180" cy="850" rx="26" ry="20"/>
+    <circle cx="204" cy="830" r="13"/>
+    <path d="M198 820 q -4 -26 6 -34 q 8 12 4 34 Z"/>
+    <path d="M210 820 q 2 -26 12 -32 q 6 14 -2 34 Z"/>
+  </g>
+
+  <!-- 彩色铅笔肌理 -->
+  <rect width="1440" height="900" filter="url(#j-tex)"/>
+</svg>

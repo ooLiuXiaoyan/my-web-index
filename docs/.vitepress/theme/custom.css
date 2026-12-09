@@ -595,3 +595,183 @@
 .bm-btn-primary:hover {
   filter: brightness(1.1);
 }
+
+/* ===== 古风背景主题（宣纸 / 远山 / 竹影 / 云水） ===== */
+:root[data-bg='paper'] {
+  --bg-img: url('/bg/paper.svg');
+}
+:root[data-bg='landscape'] {
+  --bg-img: url('/bg/landscape.svg');
+}
+:root[data-bg='bamboo'] {
+  --bg-img: url('/bg/bamboo.svg');
+}
+:root[data-bg='mist'] {
+  --bg-img: url('/bg/mist.svg');
+}
+:root[data-bg='flower-girl'] {
+  --bg-img: url('/bg/flower-girl.svg');
+}
+:root[data-bg='jimmy'] {
+  --bg-img: url('/bg/jimmy.svg');
+}
+/* 几米星空是深色底：浅色模式罩更厚的白纱，深色模式罩薄纱即可 */
+:root[data-bg='jimmy'] {
+  --bg-tint: rgba(255, 255, 255, 0.72);
+}
+.dark:root[data-bg='jimmy'],
+:root.dark[data-bg='jimmy'] {
+  --bg-tint: rgba(20, 21, 26, 0.45);
+}
+:root[data-bg] {
+  --bg-tint: rgba(255, 255, 255, 0.5);
+}
+.dark:root[data-bg],
+:root.dark[data-bg] {
+  --bg-tint: rgba(20, 21, 26, 0.68);
+}
+:root[data-bg] body {
+  background:
+    linear-gradient(var(--bg-tint), var(--bg-tint)),
+    var(--bg-img) center / cover fixed no-repeat,
+    var(--vp-c-bg);
+}
+
+/* 切换器悬浮球：位于书签球（bottom:96px）上方 */
+.tbg-root {
+  position: fixed;
+  right: 24px;
+  bottom: 156px;
+  z-index: 60;
+}
+.tbg-fab {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  font-size: 20px;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+  display: block;
+}
+.tbg-fab:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+}
+.tbg-fab.active {
+  outline: 2px solid var(--vp-c-brand-1);
+}
+
+/* 主题选择面板 */
+.tbg-panel {
+  position: absolute;
+  right: 0;
+  bottom: 58px;
+  width: 232px;
+  background: var(--vp-c-bg-elv);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+  padding: 10px;
+}
+.tbg-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--vp-c-text-2);
+  padding: 2px 6px 8px;
+}
+.tbg-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 8px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.12s;
+}
+.tbg-item:hover {
+  background: var(--vp-c-bg-soft);
+}
+.tbg-item.on {
+  border-color: var(--vp-c-brand-1);
+  background: var(--vp-c-bg-soft);
+}
+.tbg-swatch {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--vp-c-divider);
+  background-color: #f6f4ee;
+  background-size: cover;
+  background-position: center;
+}
+.tbg-none .tbg-swatch {
+  background: var(--vp-c-bg);
+}
+.tbg-paper .tbg-swatch {
+  background-image: url('/bg/paper.svg');
+}
+.tbg-landscape .tbg-swatch {
+  background-image: url('/bg/landscape.svg');
+}
+.tbg-bamboo .tbg-swatch {
+  background-image: url('/bg/bamboo.svg');
+}
+.tbg-mist .tbg-swatch {
+  background-image: url('/bg/mist.svg');
+}
+.tbg-flower-girl .tbg-swatch {
+  background-image: url('/bg/flower-girl.svg');
+}
+.tbg-jimmy .tbg-swatch {
+  background-image: url('/bg/jimmy.svg');
+}
+.tbg-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.tbg-meta b {
+  font-size: 13px;
+  color: var(--vp-c-text-1);
+  font-weight: 600;
+}
+.tbg-meta i {
+  font-style: normal;
+  font-size: 11.5px;
+  color: var(--vp-c-text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tbg-check {
+  color: var(--vp-c-brand-1);
+  font-weight: 700;
+}
+
+/* 弹出动画 */
+.tbg-pop-enter-active,
+.tbg-pop-leave-active {
+  transition: opacity 0.15s, transform 0.15s;
+}
+.tbg-pop-enter-from,
+.tbg-pop-leave-to {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+/* 移动端：避免遮挡，略微收小 */
+@media (max-width: 640px) {
+  .tbg-root {
+    right: 16px;
+    bottom: 148px;
+  }
+}

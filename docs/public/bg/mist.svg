@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="msky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2f3f0"/>
+      <stop offset="1" stop-color="#eef2f3"/>
+    </linearGradient>
+    <filter id="mblur8"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="mblur14"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="mblur22"><feGaussianBlur stdDeviation="22"/></filter>
+  </defs>
+  <rect width="1440" height="900" fill="url(#msky)"/>
+
+  <!-- 高空流云 -->
+  <g fill="#dfe7ea" filter="url(#mblur14)">
+    <ellipse cx="300" cy="150" rx="300" ry="42" opacity="0.8"/>
+    <ellipse cx="1050" cy="110" rx="340" ry="38" opacity="0.7"/>
+    <ellipse cx="720" cy="230" rx="260" ry="30" opacity="0.6"/>
+  </g>
+
+  <!-- 山间雾带：一明一暗相间 -->
+  <g filter="url(#mblur22)">
+    <ellipse cx="240" cy="470" rx="380" ry="54" fill="#cfd9dc" opacity="0.65"/>
+    <ellipse cx="900" cy="430" rx="420" ry="60" fill="#d8e0e2" opacity="0.7"/>
+    <ellipse cx="560" cy="560" rx="460" ry="50" fill="#c6d2d6" opacity="0.55"/>
+    <ellipse cx="1260" cy="600" rx="360" ry="56" fill="#d3dcdf" opacity="0.65"/>
+  </g>
+
+  <!-- 雾里远山尖 -->
+  <g fill="#b4c2c8" filter="url(#mblur8)" opacity="0.5">
+    <path d="M180 520 Q 260 420 340 520 Z"/>
+    <path d="M1020 480 Q 1120 360 1220 480 Z"/>
+  </g>
+
+  <!-- 近水波纹 -->
+  <g stroke="#b9c7cd" stroke-width="2.5" fill="none" opacity="0.55" filter="url(#mblur8)" stroke-linecap="round">
+    <path d="M120 760 q 60 -12 120 0 t 120 0"/>
+    <path d="M520 800 q 60 -12 120 0 t 120 0"/>
+    <path d="M980 770 q 60 -12 120 0 t 120 0"/>
+    <path d="M300 850 q 60 -10 120 0 t 120 0"/>
+    <path d="M880 860 q 60 -10 120 0 t 120 0"/>
+  </g>
+</svg>
