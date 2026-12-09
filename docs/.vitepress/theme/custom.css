@@ -675,11 +675,11 @@
   padding: 12px 16px;
 }
 
-/* 切换器悬浮球：位于书签球（bottom:96px）上方 */
+/* 面板锚点：贴着 ✿ 主球（bottom:28+48=76）上方 */
 .tbg-root {
   position: fixed;
   right: 24px;
-  bottom: 156px;
+  bottom: 96px;
   z-index: 60;
 }
 .tbg-fab {
@@ -706,8 +706,11 @@
 .tbg-panel {
   position: absolute;
   right: 0;
-  bottom: 58px;
+  bottom: 0;
   width: 232px;
+  max-height: calc(100vh - 176px); /* 锚点 96 + 顶栏留白 80，矮窗口下不出顶、可滚动 */
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--vp-c-bg-elv);
   border: 1px solid var(--vp-c-divider);
   border-radius: 12px;
@@ -852,7 +855,7 @@
 @media (max-width: 640px) {
   .tbg-root {
     right: 16px;
-    bottom: 148px;
+    bottom: 80px;
   }
 }
 
@@ -1017,6 +1020,31 @@
     right: 16px;
     bottom: 28px;
   }
+}
+
+/* ===== 全局滚动条美化：细、圆角、半透明，深色自动适配 ===== */
+:root {
+  --scrollbar-thumb: color-mix(in srgb, var(--vp-c-text-3) 45%, transparent);
+  --scrollbar-thumb-hover: color-mix(in srgb, var(--vp-c-text-2) 65%, transparent);
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
 }
 
 /* ===== 右下角浮球收纳菜单 FabDock ===== */
