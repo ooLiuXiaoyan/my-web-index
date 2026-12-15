@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+  <!-- 标题 -->
+  <text x="480" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#374151">知识库 RAG 流程原理：建库一次，问答无数次</text>
+
+  <!-- ===== 上行：建库（离线） ===== -->
+  <rect x="20" y="52" width="120" height="30" rx="15" fill="#eef2ff"/>
+  <text x="80" y="72" text-anchor="middle" font-size="13" font-weight="600" fill="#4f46e5">① 建库 · 离线</text>
+
+  <!-- 建库四个框 -->
+  <g font-size="14" font-weight="600" fill="#1f2937">
+    <rect x="20" y="100" width="180" height="64" rx="12" fill="#ffffff" stroke="#c7c9e8" stroke-width="1.5"/>
+    <text x="110" y="126" text-anchor="middle">📄 原始资料</text>
+    <text x="110" y="148" text-anchor="middle" font-size="11.5" font-weight="400" fill="#6b7280">PDF / 合同 / 规范 / 代码</text>
+
+    <rect x="270" y="100" width="180" height="64" rx="12" fill="#ffffff" stroke="#c7c9e8" stroke-width="1.5"/>
+    <text x="360" y="126" text-anchor="middle">✂️ 切分</text>
+    <text x="360" y="148" text-anchor="middle" font-size="11.5" font-weight="400" fill="#6b7280">按语义切成知识块</text>
+
+    <rect x="520" y="100" width="180" height="64" rx="12" fill="#ffffff" stroke="#c7c9e8" stroke-width="1.5"/>
+    <text x="610" y="126" text-anchor="middle">🧮 向量化</text>
+    <text x="610" y="148" text-anchor="middle" font-size="11.5" font-weight="400" fill="#6b7280">Embedding 模型编码</text>
+
+    <rect x="770" y="100" width="170" height="64" rx="12" fill="#eef2ff" stroke="#6366f1" stroke-width="1.8"/>
+    <text x="855" y="126" text-anchor="middle" fill="#4338ca">🗄️ 向量库</text>
+    <text x="855" y="148" text-anchor="middle" font-size="11.5" font-weight="400" fill="#6366f1">沉淀为单位知识资产</text>
+  </g>
+
+  <!-- 建库箭头 -->
+  <g stroke="#9ca3af" stroke-width="2" fill="none" marker-end="url(#arr)">
+    <line x1="200" y1="132" x2="264" y2="132"/>
+    <line x1="450" y1="132" x2="514" y2="132"/>
+    <line x1="700" y1="132" x2="764" y2="132"/>
+  </g>
+
+  <!-- 向量库 → 检索 的虚线连接 -->
+  <path d="M 855 164 C 855 205, 480 190, 360 236" stroke="#6366f1" stroke-width="2" stroke-dasharray="6 5" fill="none" marker-end="url(#arrB)"/>
+  <text x="640" y="200" text-anchor="middle" font-size="11.5" fill="#6366f1">相似度检索</text>
+
+  <!-- ===== 下行：问答（在线） ===== -->
+  <rect x="20" y="222" width="120" height="30" rx="15" fill="#fdf2e3"/>
+  <text x="80" y="242" text-anchor="middle" font-size="13" font-weight="600" fill="#b45309">② 问答 · 在线</text>
+
+  <!-- 问答五个框 -->
+  <g font-size="14" font-weight="600" fill="#1f2937">
+    <rect x="20" y="270" width="150" height="64" rx="12" fill="#ffffff" stroke="#e5c9a0" stroke-width="1.5"/>
+    <text x="95" y="296" text-anchor="middle">💬 用户提问</text>
+    <text x="95" y="318" text-anchor="middle" font-size="11.5" font-weight="400" fill="#6b7280">自然语言</text>
+
+    <rect x="222" y="270" width="150" height="64" rx="12" fill="#ffffff" stroke="#e5c9a0" stroke-width="1.5"/>
+    <text x="297" y="296" text-anchor="middle">🔍 检索召回</text>
+    <text x="297" y="318" text-anchor="middle" font-size="11.5" font-weight="400" fill="#6b7280">向量 + 关键词混合</text>
+
+    <rect x="424" y="270" width="150" height="64" rx="12" fill="#ffffff" stroke="#e5c9a0" stroke-width="1.5"/>
+    <text x="499" y="296" text-anchor="middle">⚖️ 重排</text>
+    <text x="499" y="318" text-anchor="middle" font-size="11.5" font-weight="400" fill="#6b7280">Rerank 精选 Top 片段</text>
+
+    <rect x="626" y="270" width="150" height="64" rx="12" fill="#ffffff" stroke="#e5c9a0" stroke-width="1.5"/>
+    <text x="701" y="296" text-anchor="middle">🤖 增强生成</text>
+    <text x="701" y="318" text-anchor="middle" font-size="11.5" font-weight="400" fill="#6b7280">片段+问题交给 LLM</text>
+
+    <rect x="810" y="270" width="130" height="64" rx="12" fill="#fdf2e3" stroke="#d97706" stroke-width="1.8"/>
+    <text x="875" y="296" text-anchor="middle" fill="#b45309">✅ 回答</text>
+    <text x="875" y="318" text-anchor="middle" font-size="11.5" font-weight="400" fill="#b45309">附原文出处</text>
+  </g>
+
+  <!-- 问答箭头 -->
+  <g stroke="#d6a55c" stroke-width="2" fill="none" marker-end="url(#arrC)">
+    <line x1="170" y1="302" x2="216" y2="302"/>
+    <line x1="372" y1="302" x2="418" y2="302"/>
+    <line x1="574" y1="302" x2="620" y2="302"/>
+    <line x1="776" y1="302" x2="804" y2="302"/>
+  </g>
+
+  <!-- 底部注脚 -->
+  <text x="480" y="378" text-anchor="middle" font-size="12" fill="#9ca3af">私有化部署时，整条链路（切分 / 向量模型 / 向量库 / LLM）都可离线运行——这是涉密内网选型的关键</text>
+
+  <!-- 箭头定义 -->
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#9ca3af"/>
+    </marker>
+    <marker id="arrB" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#6366f1"/>
+    </marker>
+    <marker id="arrC" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#d6a55c"/>
+    </marker>
+  </defs>
+</svg>

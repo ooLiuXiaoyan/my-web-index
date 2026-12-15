@@ -33,7 +33,13 @@ async function submit() {
   busy.value = true
   error.value = ''
   try {
-    const r = await login(password.value)
+    let r: Awaited<ReturnType<typeof login>>
+    try {
+      r = await login(password.value)
+    } catch {
+      error.value = '当前浏览器环境不支持登录组件，请换用系统浏览器或最新版 Chrome / Safari 再试'
+      return
+    }
     if (r === 'ok') {
       authed.value = true
       password.value = ''
