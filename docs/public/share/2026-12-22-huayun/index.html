@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 应用——知识库与智能体的实操分享</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; background: #2b3441; overflow: hidden;
+    font-family: 'PingFang SC', 'Microsoft YaHei', 'Source Han Sans SC', sans-serif; }
+  body { display: flex; align-items: center; justify-content: center; }
+  #stage { width: 1280px; height: 720px; flex: none; position: relative;
+    background: #fbfbfd; box-shadow: 0 20px 80px rgba(0,0,0,.5); }
+  .slide { position: absolute; inset: 0; display: none; flex-direction: column;
+    padding: 56px 72px 64px; background: #fbfbfd; }
+  .slide.active { display: flex; }
+
+  /* ===== 简约政务语言：藏青标题 + 政务红点缀 + 细线 ===== */
+  :root {
+    --ink: #16375c;      /* 藏青 */
+    --red: #c8372d;      /* 政务红 */
+    --gray: #5b6b7c;
+    --line: #d8dfe8;
+    --bg-soft: #f2f5f9;
+  }
+  .kicker { font-size: 15px; letter-spacing: 6px; color: var(--red); font-weight: 600; margin-bottom: 12px; }
+  h1.title { font-size: 36px; color: var(--ink); font-weight: 700; letter-spacing: 1px; }
+  h1.title em { font-style: normal; color: var(--red); }
+  .rule { width: 64px; height: 4px; background: var(--red); margin: 16px 0 24px; border-radius: 2px; }
+  .lead { font-size: 19px; color: var(--gray); line-height: 1.85; }
+
+  .footer { position: absolute; left: 72px; right: 72px; bottom: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12.5px; color: #96a3b3; border-top: 1px solid var(--line); padding-top: 12px; }
+
+  /* 卡片 */
+  .cards { display: flex; gap: 20px; margin-top: 6px; }
+  .card { flex: 1; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--ink);
+    border-radius: 6px; padding: 20px 20px; }
+  .card.red { border-top-color: var(--red); }
+  .card h3 { font-size: 19px; color: var(--ink); margin-bottom: 10px; }
+  .card p, .card li { font-size: 15px; color: var(--gray); line-height: 1.8; }
+  .card ul { padding-left: 20px; }
+  .card b { color: var(--ink); }
+
+  /* 编号列表 */
+  .steps { margin-top: 4px; }
+  .step { display: flex; gap: 16px; margin-bottom: 18px; align-items: flex-start; }
+  .step .no { flex: none; width: 38px; height: 38px; border-radius: 50%;
+    background: var(--ink); color: #fff; font-size: 16px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; }
+  .step.red .no { background: var(--red); }
+  .step .body h3 { font-size: 18px; color: var(--ink); margin-bottom: 3px; }
+  .step .body p { font-size: 14.5px; color: var(--gray); line-height: 1.7; }
+  .step .body b { color: var(--ink); }
+
+  /* 表格 */
+  table.cmp { width: 100%; border-collapse: collapse; margin-top: 6px; }
+  .cmp th { background: var(--ink); color: #fff; font-size: 15px; padding: 10px 14px; text-align: left; font-weight: 600; }
+  .cmp th:first-child { background: var(--red); width: 120px; }
+  .cmp td { font-size: 14px; color: #3c4a5a; padding: 9px 14px; border-bottom: 1px solid var(--line); line-height: 1.6; }
+  .cmp tr:nth-child(even) td { background: var(--bg-soft); }
+  .cmp td b { color: var(--ink); }
+
+  /* 图文分栏 */
+  .split { display: flex; gap: 26px; align-items: flex-start; margin-top: 4px; }
+  .split .txt { flex: 1.15; min-width: 0; }
+  .split .pic { flex: 0.85; min-width: 0; }
+  .split .pic img { width: 100%; border: 1px solid var(--line); border-radius: 8px;
+    box-shadow: 0 6px 24px rgba(22,55,92,.10); background: #fff; }
+  .split .pic .cap { margin-top: 8px; font-size: 12.5px; color: #96a3b3; text-align: center; }
+  .pic-row { display: flex; gap: 14px; }
+  .pic-row img { width: 50%; max-height: 430px; object-fit: contain; }
+
+  /* 大字金句 */
+  .quote-slide { align-items: center; justify-content: center; text-align: center; }
+  .quote-slide .big { font-size: 44px; color: var(--ink); font-weight: 700; line-height: 1.6; letter-spacing: 2px; }
+  .quote-slide .big em { font-style: normal; color: var(--red); }
+  .quote-slide .sub { margin-top: 26px; font-size: 18px; color: var(--gray); letter-spacing: 2px; }
+
+  /* 封面 */
+  .cover { justify-content: center; }
+  .cover .dept { font-size: 17px; color: var(--gray); letter-spacing: 3px; margin-bottom: 34px; }
+  .cover h1 { font-size: 50px; color: var(--ink); font-weight: 700; letter-spacing: 2px; line-height: 1.5; }
+  .cover h1 em { font-style: normal; color: var(--red); }
+  .cover .sub2 { margin-top: 26px; font-size: 20px; color: var(--gray); letter-spacing: 4px; }
+  .cover .meta { margin-top: 56px; font-size: 16px; color: #7c8a99; letter-spacing: 2px; line-height: 2; }
+  .cover .topline { position: absolute; top: 0; left: 0; right: 0; height: 8px;
+    background: linear-gradient(90deg, var(--red) 0 35%, var(--ink) 35% 100%); }
+
+  .part-no { font-size: 15px; color: var(--red); letter-spacing: 6px; font-weight: 600; }
+  .diagram { margin: 6px auto 0; }
+  .note { margin-top: 14px; font-size: 13.5px; color: #96a3b3; }
+
+  /* 进度与页码 */
+  #progress { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--red);
+    width: 0; transition: width .25s; z-index: 5; }
+  #pageno { position: absolute; right: 18px; bottom: 8px; font-size: 12px; color: #8b98a8; z-index: 5;
+    font-family: 'Consolas', monospace; }
+  #hint { position: absolute; left: 18px; bottom: 8px; font-size: 12px; color: #8b98a8; z-index: 5; opacity: .7; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1 封面 -->
+  <section class="slide cover active">
+    <div class="topline"></div>
+    <div class="dept">浙江华云电力工程设计咨询有限公司 · 交流分享</div>
+    <h1>AI 应用——<br><em>知识库</em>与<em>智能体</em>的实操分享</h1>
+    <div class="sub2">从「查知识、写报告」到「AI 员工上岗」</div>
+    <div class="meta">分享人：刘校妍（浙江启真）<br>2026 年 12 月 22 日</div>
+  </section>
+
+  <!-- 2 议程 -->
+  <section class="slide" style="justify-content:center;">
+    <div class="kicker">AGENDA</div>
+    <div class="steps" style="margin-top:36px;">
+      <div class="step">
+        <div class="no">1</div>
+        <div class="body">
+          <h3>知识库：把资料变成「可问的资产」</h3>
+          <p>ima 个人知识库 1 小时上手 · 小团队共享知识库 · 进阶玩法：蒸馏一个「专家」。</p>
+        </div>
+      </div>
+      <div class="step red">
+        <div class="no">2</div>
+        <div class="body">
+          <h3>智能体：从「会回答」到「会干活」</h3>
+          <p>政务一张图门户为什么选 DeerFlow？ · 「土地项目通」智能体。</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer"><span>让 AI 真正用起来 · 刘校妍</span><span>议程</span></div>
+  </section>
+
+  <!-- 3 现状共鸣 -->
+  <section class="slide">
+    <div class="kicker">WHERE WE ARE</div>
+    <h1 class="title">我们现在用 AI 辅助办公的一些场景</h1>
+    <div class="rule"></div>
+    <div class="cards">
+      <div class="card">
+        <h3>🔍 知识查询</h3>
+        <p><b>通用大模型不知道内部资料</b>：企业标准、历史项目、专业口径——不懂，或者似懂非懂。</p>
+      </div>
+      <div class="card red">
+        <h3>📝 出报告</h3>
+        <p><b>AI 写的「不像我们的话」</b>：格式不对、口径不对、语气不对，还有点啰嗦。</p>
+      </div>
+      <div class="card">
+        <h3>🔎 检查文档</h3>
+        <p>检查报告：<b>push 一下检查一下</b>——但总不能指望一次到位。</p>
+      </div>
+    </div>
+    <div class="note" style="font-size:16px;color:#5b6b7c;margin-top:24px;">这些痛点的药方是同一个：<b style="color:#16375c">把「我们的知识」喂给 AI</b>——这就是知识库；再进一步，让 AI 拿着知识去干活——这就是智能体。</div>
+    <div class="footer"><span>让 AI 真正用起来 · 刘校妍</span><span>现状</span></div>
+  </section>
+
+  <!-- 4 部分一隔页 -->
+  <section class="slide quote-slide">
+    <div class="part-no">第一部分 · PART 1</div>
+    <div class="big" style="margin-top:22px;">知识库<br>把资料变成<em>可问的资产</em></div>
+    <div class="sub">个人库 · 团队库 · 蒸馏「专家」</div>
+  </section>
+
+  <!-- 5 RAG 原理 -->
+  <section class="slide">
+    <div class="kicker">HOW IT WORKS</div>
+    <h1 class="title">知识库的原理，一张图就够了</h1>
+    <div class="rule"></div>
+    <svg class="diagram" viewBox="0 0 1080 330" width="1000" role="img" aria-label="RAG 原理">
+      <defs>
+        <marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#96a3b3"/></marker>
+      </defs>
+      <rect x="10" y="16" width="130" height="28" rx="14" fill="#eef2f7"/>
+      <text x="75" y="35" text-anchor="middle" font-size="13" fill="#16375c" font-weight="600">建库 · 一次性</text>
+      <g font-size="14" font-weight="600" fill="#16375c">
+        <rect x="10" y="58" width="220" height="58" rx="8" fill="#fff" stroke="#d8dfe8" stroke-width="1.5"/>
+        <text x="120" y="82" text-anchor="middle">📄 资料传进去</text>
+        <text x="120" y="103" text-anchor="middle" font-size="11.5" font-weight="400" fill="#5b6b7c">规范 / 制度 / 项目文档 / 讲话稿</text>
+        <rect x="300" y="58" width="220" height="58" rx="8" fill="#fff" stroke="#d8dfe8" stroke-width="1.5"/>
+        <text x="410" y="82" text-anchor="middle">✂️ 切分 + 向量化</text>
+        <text x="410" y="103" text-anchor="middle" font-size="11.5" font-weight="400" fill="#5b6b7c">平台自动完成，不用管</text>
+        <rect x="590" y="58" width="220" height="58" rx="8" fill="#eef2f7" stroke="#16375c" stroke-width="1.8"/>
+        <text x="700" y="82" text-anchor="middle">🗄️ 知识库</text>
+        <text x="700" y="103" text-anchor="middle" font-size="11.5" font-weight="400" fill="#5b6b7c">单位的专属资产</text>
+      </g>
+      <g stroke="#96a3b3" stroke-width="2" marker-end="url(#ah)">
+        <line x1="230" y1="87" x2="294" y2="87"/><line x1="520" y1="87" x2="584" y2="87"/>
+      </g>
+      <rect x="10" y="150" width="130" height="28" rx="14" fill="#fbeeec"/>
+      <text x="75" y="169" text-anchor="middle" font-size="13" fill="#c8372d" font-weight="600">问答 · 每一次</text>
+      <g font-size="14" font-weight="600" fill="#16375c">
+        <rect x="10" y="192" width="180" height="58" rx="8" fill="#fff" stroke="#d8dfe8" stroke-width="1.5"/>
+        <text x="100" y="216" text-anchor="middle">💬 自然语言提问</text>
+        <text x="100" y="237" text-anchor="middle" font-size="11.5" font-weight="400" fill="#5b6b7c">像问同事一样问</text>
+        <rect x="240" y="192" width="180" height="58" rx="8" fill="#fff" stroke="#d8dfe8" stroke-width="1.5"/>
+        <text x="330" y="216" text-anchor="middle">🔍 检索相关片段</text>
+        <text x="330" y="237" text-anchor="middle" font-size="11.5" font-weight="400" fill="#5b6b7c">从知识库里找依据</text>
+        <rect x="470" y="192" width="220" height="58" rx="8" fill="#fff" stroke="#d8dfe8" stroke-width="1.5"/>
+        <text x="580" y="216" text-anchor="middle">🤖 AI 组织回答</text>
+        <text x="580" y="237" text-anchor="middle" font-size="11.5" font-weight="400" fill="#5b6b7c">只依据检索到的材料说</text>
+        <rect x="740" y="192" width="180" height="58" rx="8" fill="#fbeeec" stroke="#c8372d" stroke-width="1.8"/>
+        <text x="830" y="216" text-anchor="middle" fill="#c8372d">✅ 回答带出处</text>
+        <text x="830" y="237" text-anchor="middle" font-size="11.5" font-weight="400" fill="#c8372d">可核对、可追溯</text>
+      </g>
+      <g stroke="#96a3b3" stroke-width="2" marker-end="url(#ah)">
+        <line x1="190" y1="221" x2="234" y2="221"/><line x1="420" y1="221" x2="464" y2="221"/><line x1="690" y1="221" x2="734" y2="221"/>
+      </g>
+      <path d="M 700 116 C 700 150, 380 150, 332 188" stroke="#c8372d" stroke-width="1.8" stroke-dasharray="6 5" fill="none" marker-end="url(#ah)"/>
+      <text x="560" y="146" font-size="11.5" fill="#c8372d">回答前先查库</text>
+      <text x="540" y="300" text-anchor="middle" font-size="13" fill="#96a3b3">和「直接问大模型」的区别只有一句话：先查你的资料，再开口回答</text>
+    </svg>
+    <div class="footer"><span>让 AI 真正用起来 · 刘校妍</span><span>RAG 原理</span></div>
+  </section>
+
+  <!-- 6 案例一：ima 个人库 -->
+  <section class="slide">
+    <div class="kicker">CASE 1 · 个人</div>
+    <h1 class="title">案例一：ima 个人知识库，<em>一小时</em>上手</h1>
+    <div class="rule"></div>
+    <div class="split">
+      <div class="txt">
+        <div class="steps">
+          <div class="step">
+            <div class="no">1</div>
+            <div class="body"><h3>装客户端，建一个库</h3><p>腾讯 ima（免费），新建知识库——比如「测量标志知识库」。</p></div>
+          </div>
+          <div class="step">
+            <div class="no">2</div>
+            <div class="body"><h3>把资料拖进去</h3><p>政策、法规、标准、浙江省文件、系统文档、业务数据（月报），PDF / Word / txt / md 直接拖。<br><b>提醒</b>：扫描类 PDF 的解析效果因文件质量而异——垃圾进、垃圾出。</p></div>
+          </div>
+          <div class="step">
+            <div class="no">3</div>
+            <div class="body"><h3>个性化：重要又出彩的一环</h3><p>蒸馏一个自己或者某个专家，形成<b>写作风格、写作模板</b>。</p></div>
+          </div>
+          <div class="step">
+            <div class="no">4</div>
+            <div class="body"><h3>出成果</h3><p>「总结一下今年测量标志巡查维护情况，字数控制在 500 字以内」——按指定专家风格生成，<b>结果标注来源文件</b>。</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="pic">
+        <img src="../images/ima.png" alt="ima 知识库实测截图">
+        <div class="cap">ima 实测：答案按专家风格生成，并标注来源文件</div>
+      </div>
+    </div>
+    <div class="footer"><span>让 AI 真正用起来 · 刘校妍</span><span>案例一 · ima 个人库</span></div>
+  </section>
+
+  <!-- 7 案例二：团队库 -->
+  <section class="slide">
+    <div class="kicker">CASE 2 · 团队</div>
+    <h1 class="title">案例二：小团队共享知识库</h1>
+    <div class="rule"></div>
+    <div class="split">
+      <div class="txt" style="flex:1.25;">
+        <table class="cmp">
+          <tr><th>做法</th><td><b>ima 共享知识库</b>：一人建库、组员共用，<b>微信里就能问</b></td></tr>
+          <tr><th>放什么</th><td>部门制度、常用规范、典型项目模板、常见问题答疑——放「每个人都要反复查」的东西</td></tr>
+          <tr><th>谁来管</th><td>指定 1 名「知识管家」：每周补新、清理过期——<b>库不维护就会烂掉</b></td></tr>
+          <tr><th>价值</th><td>新人上手快、口径全组统一；<b>知识库价值随共享人数指数增长</b></td></tr>
+          <tr><th>边界</th><td>云端 SaaS，<b>涉密、合同、未公开项目资料不要放</b></td></tr>
+        </table>
+      </div>
+      <div class="pic" style="flex:0.75;">
+        <div class="pic-row">
+          <img src="../images/ima-weixin1.jpg" alt="微信中使用共享知识库 1">
+          <img src="../images/ima-weixin2.jpg" alt="微信中使用共享知识库 2">
+        </div>
+        <div class="cap">共享知识库：微信里直接问</div>
+      </div>
+    </div>
+    <div class="footer"><span>让 AI 真正用起来 · 刘校妍</span><span>案例二 · 团队共享库</span></div>
+  </section>
+
+  <!-- 8 案例三：蒸馏领导/专家 -->
+  <section class="slide">
+    <div class="kicker">CASE 3 · 进阶</div>
+    <h1 class="title">案例三：蒸馏一个「领导/专家」</h1>
+    <div class="rule"></div>
+    <p class="lead" style="margin-bottom:18px;">报告最难的不是写，是<b style="color:#16375c">写到领导心里去</b>。把领导的<b style="color:#16375c">行文风格、语言表达习惯</b>沉淀成知识库，让 AI 按他的口径起草：</p>
+    <div class="steps">
+      <div class="step red">
+        <div class="no">1</div>
+        <div class="body"><h3>收素材</h3><p>领导近年的讲话稿、批示修改痕迹、审定通过的报告——<b>修改痕迹是最值钱的</b>，改前改后都是教材。</p></div>
+      </div>
+      <div class="step red">
+        <div class="no">2</div>
+        <div class="body"><h3>建成「风格库」</h3><p>单独建一个知识库只放这些素材，和业务资料库分开，边界干净。</p></div>
+      </div>
+      <div class="step red">
+        <div class="no">3</div>
+        <div class="body"><h3>这样用</h3><p>「按王总的口径，把这段汇报改一下」→ AI 出稿 → <b>人工把关</b>。几轮下来，AI 的稿子越来越「像那么回事」。</p></div>
+      </div>
+    </div>
+    <div class="note">合规提醒：素材限内部使用，产出必须人工审核；蒸馏的是「文风与口径」，不是让人工智能代替领导签字。</div>
+    <div class="footer"><span>让 AI 真正用起来 · 刘校妍</span><span>案例三 · 蒸馏专家</span></div>
+  </section>
+
+  <!-- 9 落地路线 -->
+  <section class="slide">
+    <div class="kicker">ROADMAP</div>
+    <h1 class="title">知识库落地三步走</h1>
+    <div class="rule"></div>
+    <div class="cards">
+      <div class="card">
+        <h3>第一步 · SaaS 验证</h3>
+        <ul><li>ima，一小时出结果</li><li>回答「<b>要不要做、效果如何</b>」</li><li>成本几乎为零</li></ul>
+      </div>
+      <div class="card">
+        <h3>第二步 · 团队共用</h3>
+        <ul><li>共享库 + 知识管家</li><li>口径统一、新人快上手</li><li>回答「怎么用起来」</li></ul>
+      </div>
+      <div class="card red">
+        <h3>第三步 · 私有化</h3>
+        <ul><li>Dify、RAGFlow 等开源自部署</li><li>数据不出内网、全链路可控</li><li>回答「<b>敏感场景怎么办</b>」</li></ul>
+      </div>
+    </div>
+    <div style="margin-top:18px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:6px;padding:14px 20px;">
+      <div style="font-size:15.5px;font-weight:700;color:var(--ink);margin-bottom:8px;">⚠️ 建库时的三个高频坑</div>
+      <div style="display:flex;gap:22px;">
+        <div style="flex:1;font-size:13.5px;color:var(--gray);line-height:1.65;"><b style="color:var(--red);">① 表格</b>：直接切就是灾难——表头与数据分离。解法：先转 Markdown 表格再入库，或用 RAGFlow 这类带表格结构解析的工具。</div>
+        <div style="flex:1;font-size:13.5px;color:var(--gray);line-height:1.65;"><b style="color:var(--red);">② 扫描件 / 图片</b>：需要 OCR 前置；老旧扫描件识别率低，重要文档建议人工校对一遍再入库。</div>
+        <div style="flex:1;font-size:13.5px;color:var(--gray);line-height:1.65;"><b style="color:var(--red);">③ 元数据缺失</b>：每个片段都该带来源文件、章节、日期——模型分不清出处时，回答就会张冠李戴。</div>
+      </div>
+    </div>
+    <div class="note" style="font-size:15px;color:#5b6b7c;margin-top:16px;">原则：<b style="color:#c8372d">公开资料走 SaaS 图省事，内部资料走私有化保安全</b>——两条线并行，互不耽误。</div>
+    <div class="footer"><span>让 AI 真正用起来 · 刘校妍</span><span>落地路线</span></div>
+  </section>
+
+  <!-- 10 部分二隔页 -->
+  <section class="slide quote-slide">
+    <div class="part-no">第二部分 · PART 2</div>
+    <div class="big" style="margin-top:22px;">智能体<br>从「会回答」到<em>「会干活」</em></div>
+    <div class="sub">DeerFlow 选型 · 土地项目通实战</div>
+  </section>
+
+  <!-- 11 Harness 概念 -->
+  <section class="slide">
+    <div class="kicker">CONCEPT</div>
+    <h1 class="title">大模型是发动机，Harness 是整车</h1>
+    <div class="rule"></div>
+    <div class="split">
+      <div class="txt" style="flex:1.05;">
+        <div class="cards" style="flex-direction:column;gap:14px;margin-top:0;">
+          <div class="card">
+            <h3>只有大模型</h3>
+            <p>会聊天、会写稿，但<b>够不到</b>：查不了数据库、打不开业务系统、交付不了完整成果。</p>
+          </div>
+          <div class="card red">
+            <h3>大模型 + Harness</h3>
+            <p>Harness（智能体框架）给模型装上「身体」：<b>工具、记忆、权限、流程编排</b>——AI 能拆解任务、调用系统、交付成果。</p>
+          </div>
+          <div class="card">
+            <h3>意义</h3>
+            <p>可以出成果：<b>查数、制图、核对、成稿一条龙</b>。审核交给自己。</p>
+          </div>
+        </div>
+      </div>
+      <div class="pic" style="flex:0.95;">
+        <img src="../images/llm+harness.png" alt="大模型与 Harness 关系图">
+        <div class="cap">发动机与整车：LLM × Harness</div>
+      </div>
+    </div>
+    <div class="footer"><span>让 AI 真正用起来 · 刘校妍</span><span>Harness 概念</span></div>
+  </section>
+
+  <!-- 12 DeerFlow 选型 -->
+  <section class="slide">
+    <div class="kicker">SELECTION</div>
+    <h1 class="title">政务一张图门户的底座，为什么选 <em>DeerFlow</em></h1>
+    <div class="rule"></div>
+    <div class="split">
+      <div class="txt" style="flex:1.3;">
+        <table class="cmp">
+          <tr><th>理由一</th><td><b>开源可私有化</b>：MIT 协议、Docker 部署，整套跑在<b>政务外网</b>，数据不出域——政务项目的入场券</td></tr>
+          <tr><th>理由二</th><td><b>流程可控可审计</b>：LangGraph 显式编排，每一步怎么走都看得见、查得回——过得了审查关</td></tr>
+          <tr><th>理由三</th><td><b>子代理并行</b>：一张图查询天然多源（矢量 / 影像 / 文档 / 审批库），子代理分头查、汇总成稿</td></tr>
+          <tr><th>理由四</th><td><b>技能包沉淀业务</b>：术语、查询流程写成 Markdown 技能包，<b>地市可复用、可上架共享</b></td></tr>
+        </table>
+      </div>
+      <div class="pic" style="flex:0.7;">
+        <img src="../images/deerflow.png" alt="DeerFlow 架构">
+        <div class="cap">DeerFlow：字节开源的深度研究 / 智能体框架</div>
+      </div>
+    </div>
+    <div class="footer"><span>让 AI 真正用起来 · 刘校妍</span><span>DeerFlow 选型</span></div>
+  </section>
+
+  <!-- 13 土地项目通 -->
+  <section class="slide">
+    <div class="kicker">SHOWCASE</div>
+    <h1 class="title">实战：「土地项目通」智能体</h1>
+    <div class="rule"></div>
+    <div class="split">
+      <div class="txt" style="flex:1.1;">
+        <div class="cards" style="flex-direction:column;gap:12px;margin-top:0;">
+          <div class="card" style="border-top-color:#c8372d;">
+            <h3>解决什么</h3>
+            <p>问地块、问项目、问进度——<b>一句自然语言</b>，代替登多个系统翻半天。</p>
+          </div>
+          <div class="card">
+            <h3>怎么搭的</h3>
+            <p>① 业务口径沉淀成<b>技能包</b> ② 通过 <b>MCP</b> 接入 GIS 与审批系统 ③ 子代理分工并行（查库 / 查图 / 写摘要）</p>
+          </div>
+          <div class="card">
+            <h3>关键经验</h3>
+            <p><b>回答必须带依据出处</b>，用户才敢采信；先把一个高频场景做透，再谈平台化。</p>
+          </div>
+        </div>
+      </div>
+      <div class="pic" style="flex:0.9;">
+        <img src="../images/ai-onemap.png" alt="土地项目通智能体界面">
+        <div class="cap">「土地项目通」：自然语言问地块、问项目、问进度</div>
+      </div>
+    </div>
+    <div class="footer"><span>让 AI 真正用起来 · 刘校妍</span><span>土地项目通</span></div>
+  </section>
+
+  <!-- 14 对电力双碳的启发 -->
+  <section class="slide">
+    <div class="kicker">INSPIRATION</div>
+    <h1 class="title">这套打法，在电力与双碳怎么用</h1>
+    <div class="rule"></div>
+    <div class="cards" style="flex-wrap:wrap;">
+      <div class="card" style="flex:1 1 44%;">
+        <h3>📚 标准规范问答库</h3>
+        <p>国标行标企标 + 设计规程入库，设计师随问随查，答案带条款出处。</p>
+      </div>
+      <div class="card" style="flex:1 1 44%;">
+        <h3>📝 可研 / 汇报起草</h3>
+        <p>模板库 + 「领导风格库」双库驱动，AI 出初稿，人只做修改把关。</p>
+      </div>
+      <div class="card" style="flex:1 1 44%;">
+        <h3>🌱 双碳数据助手</h3>
+        <p>碳核算因子库、政策库入库；进一步让智能体跑「收集数据 → 套公式 → 出表」的流程。</p>
+      </div>
+      <div class="card" style="flex:1 1 44%;">
+        <h3>🗂️ 图档项目检索</h3>
+        <p>历史图纸、项目档案建索引，「类似工程做过哪些」一句话问出来。</p>
+      </div>
+    </div>
+    <div class="footer"><span>让 AI 真正用起来 · 刘校妍</span><span>电力与双碳场景</span></div>
+  </section>
+
+  <!-- 15 行动建议 -->
+  <section class="slide">
+    <div class="kicker">ACTION</div>
+    <h1 class="title">立马上手就能做的三件事</h1>
+    <div class="rule"></div>
+    <div class="steps" style="margin-top:14px;">
+      <div class="step">
+        <div class="no">1</div>
+        <div class="body"><h3>建一个自己的 ima 库</h3><p>放你最常查的文件，今天就用起来。</p></div>
+      </div>
+      <div class="step">
+        <div class="no">2</div>
+        <div class="body"><h3>部门共用一个共享库</h3><p>选一名知识管家，先把「人人都要查」的制度和模板放进去。</p></div>
+      </div>
+      <div class="step">
+        <div class="no">3</div>
+        <div class="body"><h3>挑一个场景试智能体</h3><p>从「查得最多、写得最多」的高频事项开始，<b>搭知识库 + 建智能体同步开展</b>，小步快跑。</p></div>
+      </div>
+    </div>
+    <div class="footer"><span>让 AI 真正用起来 · 刘校妍</span><span>行动建议</span></div>
+  </section>
+
+  <!-- 16 结尾 -->
+  <section class="slide quote-slide">
+    <div class="big">工具会迭代<br><em>方法</em>和<em>素材</em>才是自己的</div>
+    <div class="sub">谢谢大家 · 欢迎交流</div>
+    <div class="note" style="margin-top:40px;">分享人：刘校妍 · 浙江启真</div>
+  </section>
+
+  <!-- 17 补充案例：地震安全性评价知识库 -->
+  <section class="slide">
+    <div class="kicker">EXTRA · 补充案例</div>
+    <h1 class="title">地震安全性评价知识库：一个<em>「小而全」</em>的库</h1>
+    <div class="rule"></div>
+    <p class="lead" style="margin-bottom:16px;font-size:16.5px;">
+      库里装了什么：<b style="color:#16375c">报告、矢量数据库、表格数据库、文档数据库、原始计算数据、原始设备测试数据</b>——门类齐全，规模可控。<br>
+      谁在用：<b style="color:#16375c">本部门技术人员</b>（新员工查着学、老员工查着用）、其他部门工作人员、业主。
+    </p>
+    <div class="cards">
+      <div class="card red">
+        <h3>🗂️ 项目知识库</h3>
+        <ul>
+          <li>项目资料库</li>
+          <li>专业资料库</li>
+          <li>专业知识库</li>
+          <li>专家意见库</li>
+          <li>规范库</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>📖 学习资料库</h3>
+        <ul>
+          <li>工作流程、工作内容</li>
+          <li>软件操作手册</li>
+          <li>单专业知识学习</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🏢 日常运行库</h3>
+        <ul>
+          <li>公司资料</li>
+          <li>项目报价</li>
+          <li>项目招投标</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note" style="font-size:15px;color:#5b6b7c;">启示：知识库不一定从「大平台」开始——<b style="color:#16375c">把一个专业方向的资料收全、管好、问得动</b>，就是很好的第一步。</div>
+    <div class="footer"><span>让 AI 真正用起来 · 刘校妍</span><span>补充案例</span></div>
+  </section>
+
+  <div id="progress"></div>
+  <div id="hint">← → 翻页 · F 全屏</div>
+  <div id="pageno">1 / 17</div>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'))
+  let cur = 0
+  const total = slides.length
+  function show(i) {
+    cur = Math.max(0, Math.min(total - 1, i))
+    slides.forEach((s, k) => s.classList.toggle('active', k === cur))
+    document.getElementById('pageno').textContent = (cur + 1) + ' / ' + total
+    document.getElementById('progress').style.width = ((cur + 1) / total * 100) + '%'
+    history.replaceState(null, '', '#/' + (cur + 1))
+  }
+  function fit() {
+    const s = Math.min(innerWidth / 1280, innerHeight / 720)
+    document.getElementById('stage').style.transform = 'scale(' + s + ')'
+  }
+  addEventListener('resize', fit)
+  addEventListener('keydown', (e) => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); show(cur + 1) }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); show(cur - 1) }
+    else if (e.key === 'Home') show(0)
+    else if (e.key === 'End') show(total - 1)
+    else if (e.key === 'f' || e.key === 'F') {
+      document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()
+    }
+  })
+  document.getElementById('stage').addEventListener('click', (e) => {
+    if (e.clientX > innerWidth * 0.66) show(cur + 1)
+    else if (e.clientX < innerWidth * 0.33) show(cur - 1)
+  })
+  const m = location.hash.match(/#\/(\d+)/)
+  fit()
+  show(m ? parseInt(m[1]) - 1 : 0)
+</script>
+</body>
+</html>

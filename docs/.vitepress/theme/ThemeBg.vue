@@ -5,7 +5,7 @@ import { tbgOpen } from './dock'
 interface BgTheme { id: string; name: string; icon: string; desc: string }
 
 const themes: BgTheme[] = [
-  { id: 'none', name: '素白', icon: '⬜', desc: '默认无背景' },
+  { id: 'none', name: '天青', icon: '🩵', desc: '默认淡青，澄澈如洗' },
   { id: 'paper', name: '宣纸', icon: '📜', desc: '纸纹肌理，最百搭' },
   { id: 'landscape', name: '远山', icon: '⛰️', desc: '淡墨山水，归雁扁舟' },
   { id: 'bamboo', name: '竹影', icon: '🎋', desc: '虚心有节，清雅之最' },

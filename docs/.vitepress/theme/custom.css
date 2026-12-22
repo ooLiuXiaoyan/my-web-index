@@ -20,6 +20,16 @@
   --vp-font-family-base: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Inter', system-ui, sans-serif;
 }
 
+/* 默认底色：淡青 #ecf6fe，配套表面色（仅浅色模式，:not(.dark) 防止压掉深色变量） */
+:root:not(.dark) {
+  --vp-c-bg: #ecf6fe; /* 页面底 */
+  --vp-c-bg-soft: #f6fbff; /* 卡片、引用块：比页面略亮 */
+  --vp-c-bg-elv: #ffffff; /* 浮层、面板：保持纯白，浮在淡青上 */
+  --vp-c-bg-alt: #ddeefc; /* 更沉一级的表面 */
+  --vp-c-divider: #d2e3f2; /* 分割线偏蓝灰 */
+  --vp-c-gutter: #d2e3f2;
+}
+
 .dark {
   --vp-c-brand-1: #818cf8;
   --vp-c-brand-2: #6366f1;
