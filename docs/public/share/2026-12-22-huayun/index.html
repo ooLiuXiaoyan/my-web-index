@@ -24,10 +24,10 @@
     --bg-soft: #f2f5f9;
   }
   .kicker { font-size: 15px; letter-spacing: 6px; color: var(--red); font-weight: 600; margin-bottom: 12px; }
-  h1.title { font-size: 36px; color: var(--ink); font-weight: 700; letter-spacing: 1px; }
+  h1.title { font-size: 40px; color: var(--ink); font-weight: 700; letter-spacing: 1px; }
   h1.title em { font-style: normal; color: var(--red); }
   .rule { width: 64px; height: 4px; background: var(--red); margin: 16px 0 24px; border-radius: 2px; }
-  .lead { font-size: 19px; color: var(--gray); line-height: 1.85; }
+  .lead { font-size: 21px; color: var(--gray); line-height: 1.85; }
 
   .footer { position: absolute; left: 72px; right: 72px; bottom: 24px;
     display: flex; justify-content: space-between; align-items: center;
@@ -38,8 +38,8 @@
   .card { flex: 1; background: #fff; border: 1px solid var(--line); border-top: 4px solid var(--ink);
     border-radius: 6px; padding: 20px 20px; }
   .card.red { border-top-color: var(--red); }
-  .card h3 { font-size: 19px; color: var(--ink); margin-bottom: 10px; }
-  .card p, .card li { font-size: 15px; color: var(--gray); line-height: 1.8; }
+  .card h3 { font-size: 21px; color: var(--ink); margin-bottom: 10px; }
+  .card p, .card li { font-size: 17px; color: var(--gray); line-height: 1.8; }
   .card ul { padding-left: 20px; }
   .card b { color: var(--ink); }
 
@@ -50,15 +50,15 @@
     background: var(--ink); color: #fff; font-size: 16px; font-weight: 700;
     display: flex; align-items: center; justify-content: center; }
   .step.red .no { background: var(--red); }
-  .step .body h3 { font-size: 18px; color: var(--ink); margin-bottom: 3px; }
-  .step .body p { font-size: 14.5px; color: var(--gray); line-height: 1.7; }
+  .step .body h3 { font-size: 20px; color: var(--ink); margin-bottom: 3px; }
+  .step .body p { font-size: 16.5px; color: var(--gray); line-height: 1.7; }
   .step .body b { color: var(--ink); }
 
   /* 表格 */
   table.cmp { width: 100%; border-collapse: collapse; margin-top: 6px; }
-  .cmp th { background: var(--ink); color: #fff; font-size: 15px; padding: 10px 14px; text-align: left; font-weight: 600; }
-  .cmp th:first-child { background: var(--red); width: 120px; }
-  .cmp td { font-size: 14px; color: #3c4a5a; padding: 9px 14px; border-bottom: 1px solid var(--line); line-height: 1.6; }
+  .cmp th { background: var(--ink); color: #fff; font-size: 16.5px; padding: 11px 14px; text-align: left; font-weight: 600; }
+  .cmp th:first-child { background: var(--red); width: 128px; }
+  .cmp td { font-size: 16px; color: #3c4a5a; padding: 10px 14px; border-bottom: 1px solid var(--line); line-height: 1.6; }
   .cmp tr:nth-child(even) td { background: var(--bg-soft); }
   .cmp td b { color: var(--ink); }
 
@@ -68,7 +68,7 @@
   .split .pic { flex: 0.85; min-width: 0; }
   .split .pic img { width: 100%; border: 1px solid var(--line); border-radius: 8px;
     box-shadow: 0 6px 24px rgba(22,55,92,.10); background: #fff; }
-  .split .pic .cap { margin-top: 8px; font-size: 12.5px; color: #96a3b3; text-align: center; }
+  .split .pic .cap { margin-top: 8px; font-size: 14px; color: #96a3b3; text-align: center; }
   .pic-row { display: flex; gap: 14px; }
   .pic-row img { width: 50%; max-height: 430px; object-fit: contain; }
 
@@ -90,7 +90,7 @@
 
   .part-no { font-size: 15px; color: var(--red); letter-spacing: 6px; font-weight: 600; }
   .diagram { margin: 6px auto 0; }
-  .note { margin-top: 14px; font-size: 13.5px; color: #96a3b3; }
+  .note { margin-top: 14px; font-size: 15.5px; color: #96a3b3; }
 
   /* 进度与页码 */
   #progress { position: absolute; left: 0; bottom: 0; height: 3px; background: var(--red);
@@ -153,7 +153,10 @@
         <p>检查报告：<b>push 一下检查一下</b>——但总不能指望一次到位。</p>
       </div>
     </div>
-    <div class="note" style="font-size:16px;color:#5b6b7c;margin-top:24px;">这些痛点的药方是同一个：<b style="color:#16375c">把「我们的知识」喂给 AI</b>——这就是知识库；再进一步，让 AI 拿着知识去干活——这就是智能体。</div>
+    <div style="margin-top:34px;background:linear-gradient(90deg,#fbeeec 0%,#eef2f7 100%);border:1px solid #e8c8c4;border-left:6px solid var(--red);border-radius:10px;padding:24px 30px;box-shadow:0 8px 28px -12px rgba(200,55,45,.25);">
+      <div style="font-size:13px;letter-spacing:5px;color:var(--red);font-weight:700;margin-bottom:10px;">★ 本次分享的主线</div>
+      <div style="font-size:23px;color:var(--ink);line-height:1.85;font-weight:600;">这些痛点的药方是同一个：<span style="color:var(--red);">把「我们的知识」喂给 AI</span>——这就是<span style="border-bottom:3px solid var(--red);padding-bottom:2px;">知识库</span>；<br>再进一步，<span style="color:var(--red);">让 AI 拿着知识去干活</span>——这就是<span style="border-bottom:3px solid var(--red);padding-bottom:2px;">智能体</span>。</div>
+    </div>
     <div class="footer"><span>让 AI 真正用起来 · 刘校妍</span><span>现状</span></div>
   </section>
 
@@ -167,7 +170,7 @@
   <!-- 5 RAG 原理 -->
   <section class="slide">
     <div class="kicker">HOW IT WORKS</div>
-    <h1 class="title">知识库的原理，一张图就够了</h1>
+    <h1 class="title">知识库的原理</h1>
     <div class="rule"></div>
     <svg class="diagram" viewBox="0 0 1080 330" width="1000" role="img" aria-label="RAG 原理">
       <defs>
@@ -319,11 +322,11 @@
       </div>
     </div>
     <div style="margin-top:18px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:6px;padding:14px 20px;">
-      <div style="font-size:15.5px;font-weight:700;color:var(--ink);margin-bottom:8px;">⚠️ 建库时的三个高频坑</div>
+      <div style="font-size:17px;font-weight:700;color:var(--ink);margin-bottom:8px;">⚠️ 建库时的三个高频坑</div>
       <div style="display:flex;gap:22px;">
-        <div style="flex:1;font-size:13.5px;color:var(--gray);line-height:1.65;"><b style="color:var(--red);">① 表格</b>：直接切就是灾难——表头与数据分离。解法：先转 Markdown 表格再入库，或用 RAGFlow 这类带表格结构解析的工具。</div>
-        <div style="flex:1;font-size:13.5px;color:var(--gray);line-height:1.65;"><b style="color:var(--red);">② 扫描件 / 图片</b>：需要 OCR 前置；老旧扫描件识别率低，重要文档建议人工校对一遍再入库。</div>
-        <div style="flex:1;font-size:13.5px;color:var(--gray);line-height:1.65;"><b style="color:var(--red);">③ 元数据缺失</b>：每个片段都该带来源文件、章节、日期——模型分不清出处时，回答就会张冠李戴。</div>
+        <div style="flex:1;font-size:15px;color:var(--gray);line-height:1.65;"><b style="color:var(--red);">① 表格</b>：直接切就是灾难——表头与数据分离。解法：先转 Markdown 表格再入库，或用 RAGFlow 这类带表格结构解析的工具。</div>
+        <div style="flex:1;font-size:15px;color:var(--gray);line-height:1.65;"><b style="color:var(--red);">② 扫描件 / 图片</b>：需要 OCR 前置；老旧扫描件识别率低，重要文档建议人工校对一遍再入库。</div>
+        <div style="flex:1;font-size:15px;color:var(--gray);line-height:1.65;"><b style="color:var(--red);">③ 元数据缺失</b>：每个片段都该带来源文件、章节、日期——模型分不清出处时，回答就会张冠李戴。</div>
       </div>
     </div>
     <div class="note" style="font-size:15px;color:#5b6b7c;margin-top:16px;">原则：<b style="color:#c8372d">公开资料走 SaaS 图省事，内部资料走私有化保安全</b>——两条线并行，互不耽误。</div>
@@ -430,16 +433,16 @@
         <p>国标行标企标 + 设计规程入库，设计师随问随查，答案带条款出处。</p>
       </div>
       <div class="card" style="flex:1 1 44%;">
+        <h3>🗂️ 图档项目检索</h3>
+        <p>历史图纸、项目档案建索引，「类似工程做过哪些」一句话问出来。</p>
+      </div>
+      <div class="card" style="flex:1 1 44%;">
         <h3>📝 可研 / 汇报起草</h3>
         <p>模板库 + 「领导风格库」双库驱动，AI 出初稿，人只做修改把关。</p>
       </div>
       <div class="card" style="flex:1 1 44%;">
         <h3>🌱 双碳数据助手</h3>
         <p>碳核算因子库、政策库入库；进一步让智能体跑「收集数据 → 套公式 → 出表」的流程。</p>
-      </div>
-      <div class="card" style="flex:1 1 44%;">
-        <h3>🗂️ 图档项目检索</h3>
-        <p>历史图纸、项目档案建索引，「类似工程做过哪些」一句话问出来。</p>
       </div>
     </div>
     <div class="footer"><span>让 AI 真正用起来 · 刘校妍</span><span>电力与双碳场景</span></div>
@@ -479,7 +482,7 @@
     <div class="kicker">EXTRA · 补充案例</div>
     <h1 class="title">地震安全性评价知识库：一个<em>「小而全」</em>的库</h1>
     <div class="rule"></div>
-    <p class="lead" style="margin-bottom:16px;font-size:16.5px;">
+    <p class="lead" style="margin-bottom:16px;font-size:18px;">
       库里装了什么：<b style="color:#16375c">报告、矢量数据库、表格数据库、文档数据库、原始计算数据、原始设备测试数据</b>——门类齐全，规模可控。<br>
       谁在用：<b style="color:#16375c">本部门技术人员</b>（新员工查着学、老员工查着用）、其他部门工作人员、业主。
     </p>
