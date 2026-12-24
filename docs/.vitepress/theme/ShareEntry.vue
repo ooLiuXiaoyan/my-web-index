@@ -20,7 +20,9 @@ onMounted(async () => {
 
 <template>
   <div v-if="visible" class="share-entry-wrap">
-    <a class="share-entry" href="/share/index.html">
+    <!-- target="_blank"：VitePress SPA 会拦截站内 <a> 点击并按路由渲染，
+         /share/ 是纯静态页不在路由表里，会被渲染成 404；新标签整页加载绕开 -->
+    <a class="share-entry" href="/share/index.html" target="_blank" rel="noopener">
       <span class="share-entry-icon">🎤</span>
       <span class="share-entry-body">
         <b>分享专栏</b>
@@ -34,7 +36,7 @@ onMounted(async () => {
 <style scoped>
 .share-entry-wrap {
   max-width: 1152px;
-  margin: 0 auto;
+  margin: 24px auto 0; /* VPFeatures 的 items 容器带 -8px 下边距，这里补足间距避免与卡片相叠 */
   padding: 0 24px 8px;
 }
 .share-entry {

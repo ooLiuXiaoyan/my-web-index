@@ -72,6 +72,17 @@
   .pic-row { display: flex; gap: 14px; }
   .pic-row img { width: 50%; max-height: 430px; object-fit: contain; }
 
+  /* 无截图模式：?noimg=1 时配图替换为虚线占位框，文字布局保持不变，便于后期手动补图 */
+  body.noimg .split .pic img,
+  body.noimg .split .pic .pic-row { display: none; }
+  body.noimg .split .pic {
+    border: 2px dashed #c3ccd8; border-radius: 8px; background: #f7f9fc;
+    min-height: 430px; display: flex; align-items: center; justify-content: center;
+    box-shadow: none;
+  }
+  body.noimg .split .pic .cap { position: static; margin-top: 0; font-size: 17px; color: #96a3b3; padding: 0 24px; line-height: 1.7; }
+  body.noimg .split .pic .cap::before { content: '📷 截图占位 · '; font-weight: 600; }
+
   /* 大字金句 */
   .quote-slide { align-items: center; justify-content: center; text-align: center; }
   .quote-slide .big { font-size: 44px; color: var(--ink); font-weight: 700; line-height: 1.6; letter-spacing: 2px; }
@@ -109,7 +120,7 @@
     <div class="dept">浙江华云电力工程设计咨询有限公司 · 交流分享</div>
     <h1>AI 应用——<br><em>知识库</em>与<em>智能体</em>的实操分享</h1>
     <div class="sub2">从「查知识、写报告」到「AI 员工上岗」</div>
-    <div class="meta">分享人：刘校妍（浙江启真）<br>2026 年 12 月 22 日</div>
+    <div class="meta">分享人：刘校妍 · 浙江启真<br>2026 年 12 月 22 日</div>
   </section>
 
   <!-- 2 议程 -->
@@ -553,6 +564,7 @@
     else if (e.clientX < innerWidth * 0.33) show(cur - 1)
   })
   const m = location.hash.match(/#\/(\d+)/)
+  if (location.search.includes('noimg')) document.body.classList.add('noimg')
   fit()
   show(m ? parseInt(m[1]) - 1 : 0)
 </script>
