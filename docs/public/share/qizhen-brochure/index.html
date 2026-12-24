@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>启真宣传册 · AI 知识库与智能体</title>
+<style>
+  :root {
+    --teal: #1abc9c;
+    --teal-dk: #0e8a72;
+    --ink: #1a2433;
+    --gray: #5b6b7c;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; background: #22303f; }
+  body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; overflow: hidden; }
+
+  /* 舞台：1280×720 等比缩放居中 */
+  #stage { width: 1280px; height: 720px; position: absolute; left: 50%; top: 50%; transform-origin: center; }
+  .slide { width: 1280px; height: 720px; position: absolute; inset: 0; display: none;
+    padding: 44px 56px 34px; background: #ffffff; color: var(--ink); }
+  .slide.on { display: block; }
+
+  .corp { position: absolute; top: 46px; right: 56px; color: var(--teal-dk); font-size: 15px; font-weight: 600; letter-spacing: 1px; line-height: 40px; }
+  h1 { font-size: 40px; line-height: 40px; letter-spacing: 1px; }
+  h1 em { font-style: normal; color: var(--teal-dk); }
+  .sub { margin-top: 8px; font-size: 16.5px; color: var(--gray); line-height: 1.6; }
+  .sub b { color: var(--teal-dk); font-weight: 600; }
+
+  .foot { position: absolute; left: 56px; right: 56px; bottom: 24px; text-align: center;
+    font-size: 13px; color: #9aa0a6; letter-spacing: 1px; }
+  .foot b { color: var(--ink); font-weight: 600; }
+
+  /* 图片框 */
+  .pic { border: 1px solid #dce5ee; border-radius: 10px; background: #fff; padding: 6px;
+    box-shadow: 0 4px 14px rgba(22,55,92,.08); }
+  .pic img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 6px; }
+  .cap { font-size: 12.5px; color: #7a8794; margin-top: 6px; text-align: center; line-height: 1.5; }
+
+  /* 高亮条 */
+  .hl { background: #eefaf7; border-left: 3px solid var(--teal); border-radius: 0 8px 8px 0;
+    padding: 11px 15px; font-size: 14px; color: #14574a; line-height: 1.7; }
+  .hl b { color: var(--teal-dk); }
+
+  /* ============ P1 知识库 ============ */
+  .p1-grid { display: grid; grid-template-columns: 1fr 580px; gap: 32px; margin-top: 26px; }
+  .p1-grid > div { display: flex; flex-direction: column; }
+  .p1-grid > div > .hl:last-child, .p1-grid .case:last-child { margin-top: auto; }
+  .p1-grid h3 { color: var(--teal-dk); font-size: 19px; margin-bottom: 12px; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .step { background: #f4fbf9; border: 1px solid #cdeee5; border-radius: 9px; padding: 13px 14px; position: relative; }
+  .step:not(:last-child)::after { content: '→'; position: absolute; right: -12px; top: 50%; transform: translateY(-50%);
+    color: var(--teal); font-size: 14px; z-index: 1; }
+  .step b { display: block; color: var(--teal-dk); font-size: 16px; margin-bottom: 4px; }
+  .step span { font-size: 13.5px; color: #4c5a68; line-height: 1.6; }
+
+  .scenes1 { margin-top: 24px; }
+  .scene-row { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px dashed #e3eaf1; }
+  .scene-row:last-of-type { border-bottom: none; }
+  .scene-row b { flex: 0 0 124px; color: var(--teal-dk); font-size: 16.5px; padding-top: 1px; }
+  .scene-row span { font-size: 14.5px; color: #3c4043; line-height: 1.7; }
+
+  .p1-right .img-row { display: grid; grid-template-columns: 336px 1fr; gap: 16px; align-items: start; }
+  .p1-right .img-row .pic:first-child { height: 330px; }
+  .p1-right .img-row .pic:last-child { height: 330px; }
+  .case { margin-top: 20px; }
+  .case .hl { font-size: 14.5px; padding: 13px 16px; display: flex; gap: 14px; align-items: center; }
+  .case .hl .thumb { flex: 0 0 196px; height: 110px; border: 1px solid #cdeee5; border-radius: 6px;
+    object-fit: cover; object-position: top; background: #fff; }
+
+  /* ============ P2 智能体 ============ */
+  .p2-grid { display: grid; grid-template-columns: 272px 1fr; gap: 28px; margin-top: 24px; }
+  .p2-grid > div { display: flex; flex-direction: column; }
+  .p2-grid > div > .hl:last-child { margin-top: auto; }
+  .p2-grid .col h3 { color: var(--teal-dk); font-size: 17.5px; margin: 18px 0 6px; }
+  .p2-grid .col h3:first-child { margin-top: 0; }
+  .p2-grid .col p { font-size: 14.3px; color: #3c4043; line-height: 1.8; }
+  .p2-grid .col .hl { margin-top: 14px; font-size: 13.8px; }
+
+  .layers-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+  .layer { border-radius: 10px; padding: 15px 14px; text-align: center; position: relative; }
+  .layer + .layer::before { content: '→'; position: absolute; left: -21px; top: 50%; transform: translateY(-50%);
+    font-size: 15px; color: #9aa7b4; }
+  .layer b { display: block; font-size: 16.5px; margin-bottom: 4px; }
+  .layer span { font-size: 13.2px; line-height: 1.55; display: block; }
+  .l-app { background: #FEF7E0; border: 1.5px solid #E8710A; }
+  .l-app b { color: #8a4b00; } .l-app span { color: #7a5a20; }
+  .l-base { background: #E8F0FE; border: 1.5px solid #1A73E8; }
+  .l-base b { color: #1A73E8; } .l-base span { color: #33507e; }
+  .l-eng { background: #F3E8FD; border: 1.5px solid #9333EA; }
+  .l-eng b { color: #9333EA; } .l-eng span { color: #5e3a86; }
+  .layers-note { margin-top: 8px; font-size: 12.5px; color: #9aa0a6; text-align: center; }
+
+  .p2-imgs { display: grid; grid-template-columns: 1fr 300px; gap: 18px; margin-top: 20px; align-items: start; }
+  .p2-imgs .pic.big { height: 316px; }
+  .p2-imgs .pic.small { height: 232px; }
+  .p2-right .hl { margin-top: 12px; font-size: 13.5px; }
+  .p2-right .cap { margin-bottom: 12px; }
+
+  /* 页码提示 */
+  #pager { position: fixed; right: 18px; bottom: 10px; color: #aab6c2; font-size: 13px; z-index: 9;
+    background: rgba(0,0,0,.35); padding: 4px 12px; border-radius: 999px; }
+
+  @media print {
+    html, body { background: #fff; overflow: visible; }
+    * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    #stage { position: static; transform: none !important; }
+    .slide { display: block; position: relative; page-break-after: always; overflow: hidden; }
+    #pager { display: none; }
+  }
+  @page { size: 1280px 720px; margin: 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- ============ P1 知识库专题 ============ -->
+  <section class="slide">
+    <div class="corp">浙江启真信息科技有限公司</div>
+    <h1>企业<em>知识库</em>：让知识可查、可用、可沉淀</h1>
+    <p class="sub">把「我们的知识」喂给 AI——这就是知识库。<b>句句有出处，经验变资产。</b></p>
+
+    <div class="p1-grid">
+      <div>
+        <h3>工作原理 · 三步走</h3>
+        <div class="steps">
+          <div class="step"><b>资料入库</b><span>文档、报告、微信文章一键导入，自动切分与向量化</span></div>
+          <div class="step"><b>语义检索</b><span>按意思找内容，不再依赖精确关键词</span></div>
+          <div class="step"><b>生成作答</b><span>基于检索结果生成，附引用出处</span></div>
+        </div>
+
+        <div class="scenes1">
+          <h3>三类建设场景</h3>
+          <div class="scene-row"><b>个人知识库</b><span>笔记、网页、微信文章随手入库，个人经验随问随取</span></div>
+          <div class="scene-row"><b>团队共享知识库</b><span>共享空间 + 权限管理，制度、图档、报告一处沉淀、全组复用，口径统一</span></div>
+          <div class="scene-row"><b>专家蒸馏</b><span>把专家 / 领导的行文风格与语言表达习惯「蒸」进知识库，初稿即成稿</span></div>
+        </div>
+
+        <div class="hl" style="padding:13px 16px; font-size:14.5px;"><b>一次沉淀，全员复用</b>——查知识、写报告、做检索，一个入口；新人上手快，经验不随人走。</div>
+      </div>
+
+      <div class="p1-right">
+        <div class="img-row">
+          <div>
+            <div class="pic"><img src="../images/ima.png" alt="知识库工作台"></div>
+            <div class="cap">知识库工作台：资料集中管理，提问即答</div>
+          </div>
+          <div>
+            <div class="pic"><img src="../images/ima-weixin2.jpg" alt="微信文章入库"></div>
+            <div class="cap">手机、平板、电脑多端同步，知识库随时随地触达</div>
+          </div>
+        </div>
+        <div class="case">
+          <div class="hl">
+            <img class="thumb" src="../images/nr-platform.png" alt="自然资源大模型平台">
+            <div><b>落地案例 · 行业知识库</b><br>地震安全性评价知识库、自然资源测量标志管护知识库——规范、判例、报告模板「小而全」一库装下；其中测量标志知识库已同步上架<b>自然资源大模型平台</b>。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="foot"><b>浙江启真信息科技有限公司</b>　·　AI 知识库与智能体</div>
+  </section>
+
+  <!-- ============ P2 智能体专题 ============ -->
+  <section class="slide">
+    <div class="corp">浙江启真信息科技有限公司</div>
+    <h1><em>智能体</em>（Agent）平台</h1>
+    <p class="sub">大模型是引擎，Harness 是底盘与整车——选型选好「车」，业务才能跑起来。</p>
+
+    <div class="p2-grid">
+      <div class="col">
+        <h3>什么是 Harness</h3>
+        <p>让大模型真正干活的「外壳」：规划、工具调用、记忆、多智能体协作的完整运行时。模型决定上限，Harness 决定下限。</p>
+        <h3>选型逻辑</h3>
+        <p>先看生态位：引擎层做研发、底座层做平台、市场层做应用；政务场景优先可私有化、可审计、可持续迭代的开源底座。</p>
+        <h3>生态梯队速览</h3>
+        <p>构造器与 SDK：LangGraph、Deep&nbsp;Agents<br>完整产品级：DeerFlow<br>平台类：Dify</p>
+        <div class="hl"><b>政务智能门户</b>选型开源 DeerFlow：深度研究 + 多智能体开箱即用。</div>
+      </div>
+
+      <div>
+        <div class="layers-row">
+          <div class="layer l-eng"><b>引擎层 · 大模型</b><span>国产开源 / 商用大模型，按场景灵活替换</span></div>
+          <div class="layer l-base"><b>底座层 · Agent Harness</b><span>DeerFlow（开源多智能体）｜ Dify（可视化编排）</span></div>
+          <div class="layer l-app"><b>应用层 · 智能体应用</b><span>土地项目通智能体 ｜ 政务智能门户</span></div>
+        </div>
+
+        <div class="p2-imgs">
+          <div>
+            <div class="pic big"><img src="../images/ai-onemap.png" alt="政务智能门户"></div>
+            <div class="cap">政务智能门户：对话即查图、查数</div>
+          </div>
+          <div class="p2-right">
+            <div class="pic small"><img src="../images/deerflow.png" alt="DeerFlow"></div>
+            <div class="cap">DeerFlow 深度研究：规划、检索、成稿全自动</div>
+            <div class="hl"><b>土地项目通</b>：政策问答、材料生成、流程指引一站完成。</div>
+          </div>
+        </div>
+
+        <div class="hl"><b>底座自研可控</b>，应用快速长出来——知识库与智能体共用同一套企业数据底座。</div>
+      </div>
+    </div>
+
+    <div class="foot"><b>浙江启真信息科技有限公司</b>　·　AI 知识库与智能体</div>
+  </section>
+
+</div>
+<div id="pager">← → 翻页 · F 全屏 · 1 / 2</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide')
+  const stage = document.getElementById('stage')
+  const pager = document.getElementById('pager')
+  let cur = 0
+  function fit() {
+    const s = Math.min(innerWidth / 1280, innerHeight / 720)
+    stage.style.transform = `translate(-50%,-50%) scale(${s})`
+  }
+  function show(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i))
+    slides.forEach((el, j) => el.classList.toggle('on', j === cur))
+    pager.textContent = `← → 翻页 · F 全屏 · ${cur + 1} / ${slides.length}`
+    history.replaceState(null, '', '#/' + (cur + 1))
+  }
+  addEventListener('resize', fit)
+  addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === ' ') show(cur + 1)
+    else if (e.key === 'ArrowLeft') show(cur - 1)
+    else if (e.key === 'f' || e.key === 'F') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()
+  })
+  addEventListener('click', e => {
+    if (e.clientX > innerWidth * 0.67) show(cur + 1)
+    else if (e.clientX < innerWidth * 0.33) show(cur - 1)
+  })
+  const m = location.hash.match(/#\/(\d+)/)
+  fit()
+  show(m ? parseInt(m[1]) - 1 : 0)
+</script>
+</body>
+</html>
